@@ -1,0 +1,101 @@
+/* Rørkassa 8.2 – ny logo, forside i reklamens drakt og bilde av Torbjørn & Magnus. */
+:root{--rk-green:#203b34;--rk-green-2:#2b4a41;--rk-orange:#d97a3a;--rk-orange-2:#f2a365;--rk-cream:#f4eee2;--rk-ink:#13241f}
+
+/* ---------- Logo: rør over dråpe + ordmerke med oransje ø ---------- */
+.brand-logo .brand-drop{fill:#f2f4ed}
+.tabs a.side-brand .brand-logo{width:36px;height:36px}
+.tabs a.side-brand .brand-name{font-weight:850;letter-spacing:-.04em}
+.side-brand .brand-o{color:#e6a77b}
+.mobile-brand .brand-word{font-weight:850;letter-spacing:-.04em}
+.mobile-brand .brand-o{color:var(--accent)}
+.mobile-brand .brand-logo .brand-drop{fill:var(--ink)}
+
+/* ---------- Forsidens søkefelt: mørk grønn som reklamen ---------- */
+:root .search-hero,:root[data-theme="dark"] .search-hero{background:var(--rk-green);border-color:var(--rk-green);color:var(--rk-cream);padding:34px 34px 30px}
+:root[data-theme="dark"] .search-hero{border-color:#2f4c43}
+:root .search-hero .eyebrow,:root[data-theme="dark"] .search-hero .eyebrow{color:var(--rk-orange-2);font-weight:800;letter-spacing:.2em;margin-bottom:14px;position:relative;z-index:1}
+:root .search-hero h2,:root[data-theme="dark"] .search-hero h2{color:var(--rk-cream);font-size:46px;line-height:.95;font-weight:850;letter-spacing:-.045em;max-width:480px}
+.search-hero h2 .hero-accent{color:var(--rk-orange-2)}
+:root .search-hero .hero-copy,:root[data-theme="dark"] .search-hero .hero-copy{color:#dfe6dc;font-size:14px;line-height:1.6;max-width:430px;margin:16px 0 0}
+.hero-suppliers{list-style:none;margin:16px 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:6px;max-width:520px;position:relative;z-index:1}
+.hero-suppliers li{font-size:11px;font-weight:700;line-height:1;color:var(--rk-cream);border:1.5px solid rgba(244,238,226,.35);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.search-hero .search-modes{margin-top:22px}
+:root .search-hero .search input,:root[data-theme="dark"] .search-hero .search input{background:#fff;color:var(--rk-ink);border-color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+:root .search-hero .search input::placeholder{color:#6d7a72}
+:root .search-hero .search>svg{color:#6d7a72}
+:root .search-hero .search-submit{background:var(--rk-orange);color:var(--rk-ink);font-weight:800}
+:root .search-hero .search-submit:hover{background:var(--rk-orange-2)}
+:root .search-hero .search-examples>span,:root[data-theme="dark"] .search-hero .search-examples>span{color:#b8c8bc}
+:root .search-hero .example-chip,:root[data-theme="dark"] .search-hero .example-chip{color:var(--rk-cream);border-color:rgba(244,238,226,.3);background:transparent}
+:root .search-hero .example-chip:hover,:root[data-theme="dark"] .search-hero .example-chip:hover{background:rgba(244,238,226,.1);border-color:rgba(244,238,226,.55)}
+.search-hero .needs-hint,.search-hero .needs-interpretation{color:#dfe6dc}
+.search-hero .needs-interpretation b{color:var(--rk-cream)}
+.search-hero .text-button{color:var(--rk-orange-2)}
+.search-hero .search-examples,.search-hero .search-modes,.search-hero .search{position:relative;z-index:2}
+
+/* Rør over dråpe, samme motiv som logoen */
+:root .search-hero .hero-pipe,:root[data-theme="dark"] .search-hero .hero-pipe{position:absolute;right:0;top:26px;width:210px;height:190px;opacity:1;pointer-events:none;z-index:0}
+.hero-pipe .drop{transform-box:fill-box;transform-origin:50% 0;animation:rk-drip 3.6s ease-in 1.2s infinite}
+@keyframes rk-drip{0%,55%{transform:translateY(0) scale(.9);opacity:1}80%{transform:translateY(16px) scale(1);opacity:1}100%{transform:translateY(34px) scale(1);opacity:0}}
+
+/* ---------- Torbjørn & Magnus: de tegnede figurene (størrelser fra index.html) ---------- */
+.crew-signature>span{color:var(--accent)}
+.crew-signature>p{font-weight:650;color:var(--ink)}
+
+@media(max-width:1150px){
+ :root .search-hero h2,:root[data-theme="dark"] .search-hero h2{font-size:40px;max-width:400px}
+ :root .search-hero .hero-pipe,:root[data-theme="dark"] .search-hero .hero-pipe{width:160px;height:145px;top:22px}
+ :root .search-hero .hero-copy,:root[data-theme="dark"] .search-hero .hero-copy{max-width:360px}
+ .hero-suppliers{max-width:430px}
+}
+@media(max-width:800px){
+ :root .search-hero .hero-pipe,:root[data-theme="dark"] .search-hero .hero-pipe{width:132px;height:120px;top:20px}
+}
+@media(max-width:650px){
+ :root .search-hero,:root[data-theme="dark"] .search-hero{padding:26px 22px 24px}
+ :root .search-hero h2,:root[data-theme="dark"] .search-hero h2{font-size:34px;max-width:240px}
+ :root .search-hero .hero-copy,:root[data-theme="dark"] .search-hero .hero-copy{font-size:13px;max-width:none!important}
+ :root .search-hero .hero-pipe,:root[data-theme="dark"] .search-hero .hero-pipe{width:84px;height:76px;top:50px}
+ .search-hero .eyebrow{max-width:210px}
+ .hero-suppliers li{font-size:10px;padding:5px 9px}
+}
+@media(max-width:375px){
+ :root .search-hero h2,:root[data-theme="dark"] .search-hero h2{font-size:31px}
+ :root .search-hero .hero-pipe,:root[data-theme="dark"] .search-hero .hero-pipe{width:72px;height:65px;top:52px}
+}
+@media(prefers-reduced-motion:reduce){.hero-pipe .drop{animation:none}}
+
+/* ---------- 8.3: grossister, leverandører og favoritter ---------- */
+.wall-tile{position:relative;display:grid}
+.wall-tile>.supplier-tile{width:100%;height:100%;padding-right:42px}
+.wall-tile.no-fav>.supplier-tile{padding-right:12px}
+.wall-tile .catalog-logo{height:26px;width:auto;max-width:100%;padding:3px 6px;border-radius:5px;object-fit:contain}
+.wall-tile .supplier-tile>span{line-height:1.25}
+.wall-tile .supplier-tile.no-logo{justify-content:center}
+.wall-tile .supplier-tile.no-logo>span{font-size:14px}
+.wall-fav{position:absolute;top:5px;right:5px;width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer}
+.wall-fav svg{width:20px;height:20px;transition:transform .15s ease}
+.wall-fav:hover{color:var(--accent);background:var(--accent-soft)}
+.wall-fav:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.wall-fav[aria-pressed="true"]{color:var(--rk-orange)}
+.wall-fav[aria-pressed="true"] svg{fill:currentColor}
+.wall-fav[aria-pressed="true"]:hover{background:transparent}
+.wall-fav:active svg{transform:scale(.85)}
+.wall-tile.is-fav>.supplier-tile{border-color:color-mix(in srgb,var(--rk-orange) 45%,var(--line))}
+.wall-favs{display:grid;gap:12px}
+.wall-fav-hint{display:flex;align-items:center;gap:8px;margin:0;font-size:12px;line-height:1.4;color:var(--muted)}
+.wall-fav-hint svg{width:16px;height:16px;flex:none;color:var(--rk-orange)}
+/* Navn uten logo: stjerne inne i samme pille */
+.brand-chip-wrap{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.brand-chip-wrap:hover{border-color:var(--accent)}
+.brand-chip-wrap.is-fav{border-color:color-mix(in srgb,var(--rk-orange) 45%,var(--line))}
+.brand-chip-wrap .brand-name-chip{border:0;background:transparent;padding:0 4px 0 12px}
+.wall-fav.in-chip{position:static;width:30px;height:32px;border-radius:0 999px 999px 0;margin-right:2px}
+.wall-fav.in-chip svg{width:15px;height:15px}
+@media(max-width:650px){
+ .wall-tile>.supplier-tile{min-height:70px;padding:10px 40px 10px 10px;gap:7px}
+ .wall-tile .catalog-logo{height:24px}
+ .wall-fav{top:3px;right:3px}
+ .wall-tile.no-fav>.supplier-tile{padding-right:10px}
+}
+@media(prefers-reduced-motion:reduce){.wall-fav svg{transition:none}}

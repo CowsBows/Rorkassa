@@ -1,0 +1,134 @@
+/* Rørkassa 9.9.18 – monteringshøyder, HC-regler, overganger og «Høyder og regler» ved delene. */
+.hy-group{margin:0 0 26px}
+.hy-group-title{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:18px}
+.hy-group-title span{font-size:12px;font-weight:700;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:2px 8px}
+.hy-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.hy-card{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--surface);min-width:0}
+.hy-card.is-hc{border-color:color-mix(in srgb,#1f6fb2 40%,var(--line))}
+.hy-card h3{margin:0;font-size:17px}
+.hy-card p{margin:0;font-size:14px;line-height:1.5}
+.hy-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hy-cat{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hy-type,.hy-hc{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.hy-type.is-rule{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad)}
+.hy-type.is-advice{background:color-mix(in srgb,var(--water) 14%,transparent);color:var(--water)}
+.hy-type.is-practice{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
+.hy-type.is-product{background:var(--accent-soft);color:var(--accent)}
+.hy-hc{background:#1f6fb2;color:#fff}
+.hy-card .hy-value{font:750 30px/1.05 var(--f-display);letter-spacing:-.02em;color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.hy-card .hy-value.is-text{font-size:22px}
+.hy-card .hy-value small{font:500 13px/1.3 var(--f-body);color:var(--muted);letter-spacing:0}
+.hy-card .hy-scope{font-weight:600;color:var(--ink)}
+.hy-fig{margin:2px 0;padding:10px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
+.hy-fig svg{display:block;width:100%;height:auto;max-height:190px}
+.hy-fig figcaption{font-size:11px;color:var(--muted);margin-top:4px}
+.hy-views{display:inline-flex;gap:2px;padding:3px;margin:0 0 6px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.hy-view{min-height:34px;padding:0 12px;border:0;border-radius:7px;background:transparent;color:var(--muted);font:650 13px var(--f-body);cursor:pointer}
+.hy-view[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink)}
+.hy-view:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.hy-fig[data-view="side"] .hy-pane-top,.hy-fig[data-view="top"] .hy-pane-side{display:none}
+.hy-pane{animation:hy-in .25s ease-out}
+@keyframes hy-in{from{opacity:0;transform:translateY(4px)}}
+/* Strekene i tegningene */
+.hy-fig .hy-w{fill:none;stroke:var(--muted);stroke-width:3;stroke-linecap:round}
+.hy-fig .hy-o{fill:color-mix(in srgb,var(--surface) 85%,transparent);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.hy-fig .hy-acc{fill:color-mix(in srgb,var(--accent) 22%,var(--surface));stroke:var(--accent)}
+.hy-fig .hy-p{fill:none;stroke:var(--water);stroke-width:2.2;stroke-linecap:round}
+.hy-fig circle.hy-p{fill:color-mix(in srgb,var(--water) 20%,transparent)}
+.hy-fig .hy-x{fill:none;stroke:var(--accent);stroke-width:1;stroke-dasharray:3 3}
+.hy-fig .hy-d{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round}
+.hy-fig .hy-z{fill:color-mix(in srgb,#1f6fb2 7%,transparent);stroke:#1f6fb2;stroke-width:1.4;stroke-dasharray:5 4}
+.hy-fig .hy-t{fill:var(--ink);font:700 13px var(--f-body)}
+.hy-fig .hy-sm{font-size:11px;font-weight:650}
+.hy-why{border-top:1px solid var(--line);padding-top:8px}
+.hy-why summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--accent);list-style:none;display:flex;align-items:center;gap:6px;min-height:36px}
+.hy-why summary::-webkit-details-marker{display:none}
+.hy-why summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+.hy-why[open] summary::before{transform:rotate(45deg)}
+.hy-why p{margin:4px 0 8px}
+.hy-check{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.hy-check li{position:relative;padding-left:24px;font-size:14px;line-height:1.4}
+.hy-check li::before{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:4px;border:1.6px solid var(--good)}
+.hy-check li::after{content:"";position:absolute;left:6px;top:5px;width:4px;height:7px;border-right:2px solid var(--good);border-bottom:2px solid var(--good);transform:rotate(45deg)}
+.hy-src{display:flex;flex-direction:column;gap:3px;margin-top:auto;padding-top:8px;font-size:13px}
+.hy-src a{color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+.hy-src span{color:var(--muted)}
+.hy-src small{color:var(--muted);font-size:11px}
+
+/* Overganger og mål */
+.hy-ov{margin:0 0 18px}
+.hy-ov h3{margin:0 0 8px;font-size:16px}
+.hy-ov-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.hy-ov-table{width:100%;border-collapse:collapse;font-size:14px}
+.hy-ov-table th,.hy-ov-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.hy-ov-table tr:last-child th,.hy-ov-table tr:last-child td{border-bottom:0}
+.hy-ov-table th{font:750 15px var(--f-mono,ui-monospace,monospace);white-space:nowrap;color:var(--ink)}
+.hy-ov-table td:nth-child(2){font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:650}
+.hy-ov-table td:last-child{color:var(--muted)}
+.hy-ov .hint{margin:6px 2px 0}
+
+/* Knappen ved delene i varesøket */
+.hy-chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:var(--accent-soft);color:var(--accent);font:650 13px var(--f-body);cursor:pointer;margin:4px 6px 0 0}
+.hy-chip svg{width:16px;height:16px}
+.hy-chip.is-hc{border-color:color-mix(in srgb,#1f6fb2 45%,var(--line));background:color-mix(in srgb,#1f6fb2 10%,transparent);color:#1f6fb2}
+.hy-chip:hover{filter:brightness(.97)}
+.hy-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Arket med reglene for en del */
+.hy-sheet{width:min(980px,calc(100vw - 24px));max-height:min(88vh,900px);padding:0;border:1px solid var(--line);border-radius:24px;background:var(--bg);color:var(--ink);box-shadow:var(--pop);overflow:auto}
+.hy-sheet::backdrop{background:rgba(10,15,12,.45);backdrop-filter:blur(4px)}
+.hy-sheet-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px 12px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hy-sheet-head h2{margin:0;font-size:19px}
+.hy-sheet-head .eyebrow{margin:0 0 2px}
+.hy-sheet-head .hint{margin:2px 0 0}
+.hy-sheet-cards{padding:16px 20px}
+.hy-sheet .guide-footnote{padding:0 20px 18px;margin:0}
+@media(max-width:650px){
+ .hy-cards{grid-template-columns:1fr}
+ .hy-sheet{width:100vw;max-width:100vw;max-height:92vh;margin:auto 0 0;border-radius:22px 22px 0 0}
+ .hy-sheet-cards{padding:12px}
+ .hy-card .hy-value{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){.hy-pane{animation:none}.hy-why summary::before{transition:none}}
+
+/* Glass-temaene: frostede kort, tegninger på glass og lysende HC-kant */
+html:root[data-glass][data-tema] .hy-card{background:color-mix(in srgb,var(--surface) 62%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-color:var(--gl-edge);box-shadow:inset 0 1px 0 var(--gl-shine),0 10px 30px rgba(15,25,20,.07)}
+html:root[data-glass][data-tema][data-theme="dark"] .hy-card{background:color-mix(in srgb,var(--surface) 55%,transparent);box-shadow:inset 0 1px 0 var(--gl-shine),0 10px 30px rgba(0,0,0,.25)}
+html:root[data-glass][data-tema] .hy-card.is-hc{box-shadow:inset 0 1px 0 var(--gl-shine),0 0 0 1px color-mix(in srgb,#1f6fb2 35%,transparent),0 10px 30px rgba(31,111,178,.12)}
+html:root[data-glass][data-tema] .hy-fig{background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 70%,transparent),color-mix(in srgb,var(--surface-2) 55%,transparent));border-color:var(--gl-edge);box-shadow:inset 0 1px 0 var(--gl-shine)}
+html:root[data-glass][data-tema] .hy-views{background:color-mix(in srgb,var(--surface) 55%,transparent);border-color:var(--gl-edge)}
+html:root[data-glass][data-tema] .hy-ov-scroll{background:color-mix(in srgb,var(--surface) 62%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--gl-edge)}
+html:root[data-glass][data-tema] .hy-sheet{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);border-color:var(--gl-edge)}
+html:root[data-glass][data-tema] .hy-sheet-head{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+html:root[data-glass="jul"][data-tema] .hy-card{border-color:color-mix(in srgb,#e5b850 35%,var(--gl-edge))}
+.hy-ov-table.is-two td{font-weight:400;white-space:normal;color:var(--muted)}
+
+/* =========================================================
+   9.9.19: Apples retningslinjer – bunnmeny med høyst fem faner,
+   trykkflater på minst 44 punkter og plass til hjemlinja
+   ========================================================= */
+.tabs a.nav-more{display:none}
+@media(max-width:800px){
+ html.mm-on .tabs-in{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ html.mm-on .tabs-in>a.nav-item:not([data-v="sok"]):not([data-v="jobber"]):not([data-v="timer"]):not([data-v="handbok"]):not(.nav-more){display:none!important}
+ html.mm-on .tabs a.nav-more{display:flex}
+ html.mm-on .tabs a.nav-item{font-size:11px!important}
+ html.mm-on .tabs a.nav-more.is-current{color:var(--accent)}
+}
+.mm-sheet{width:min(560px,100vw);max-width:100vw;margin:auto auto 0;padding:0 0 calc(16px + env(safe-area-inset-bottom));border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink);box-shadow:var(--pop)}
+.mm-sheet[open]{animation:mm-up .32s cubic-bezier(.22,1,.36,1)}
+.mm-sheet::backdrop{background:rgba(10,15,12,.4);backdrop-filter:blur(3px)}
+@keyframes mm-up{from{transform:translateY(40px);opacity:0}}
+.mm-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 6px}
+.mm-head h2{margin:0;font-size:20px}
+.mm-head::before{content:"";position:absolute;left:50%;top:8px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:var(--line-2)}
+.mm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:10px 16px 4px}
+.mm-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:88px;padding:12px 6px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);font:600 13px/1.25 var(--f-body);text-align:center;text-decoration:none;cursor:pointer}
+.mm-tile svg{width:26px;height:26px;stroke-width:1.7;color:var(--accent)}
+.mm-tile.is-current{border-color:var(--accent);background:var(--accent-soft)}
+.mm-tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html:root[data-glass][data-tema] .mm-sheet{background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);border-color:var(--gl-edge)}
+html:root[data-glass][data-tema] .mm-tile{background:color-mix(in srgb,var(--surface) 60%,transparent);border-color:var(--gl-edge);box-shadow:inset 0 1px 0 var(--gl-shine)}
+@media(pointer:coarse){.hy-chip,.hy-view{min-height:44px}}
+@media(max-width:650px){.hy-sheet{padding-bottom:env(safe-area-inset-bottom)}}
+@media(prefers-reduced-motion:reduce){.mm-sheet[open]{animation:none}}

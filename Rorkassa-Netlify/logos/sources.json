@@ -1,0 +1,186 @@
+{
+  "checked": "2026-11-09",
+  "logos": [
+    {
+      "name": "FM Mattsson",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/739b7f46435b2105d9ba71df7d82848c82d24d2c-2000x475.png?w=480&fit=max&auto=format",
+      "file": "logos/brand-fmmattsson.webp"
+    },
+    {
+      "name": "Villeroy & Boch",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/19535232d08bfdbd981a0a2e665c059465d35bbf-500x151.png?w=480&fit=max&auto=format",
+      "file": "logos/brand-villeroyboch.webp"
+    },
+    {
+      "name": "Gustavsberg",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/462c3bfa5cc16c746f4ad5d02fb5373dcfd4cea0-500x500.jpg?w=480&fit=max&auto=format",
+      "file": "logos/brand-gustavsberg.webp"
+    },
+    {
+      "name": "Oras",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/2b60a8e7514c36024edaafb7f700aca793b4d8dd-205x188.png?w=480&fit=max&auto=format",
+      "file": "logos/brand-oras.webp"
+    },
+    {
+      "name": "Grohe",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/2078176a67072bda11759a795278d150f872eedc-225x88.png?w=480&fit=max&auto=format",
+      "file": "logos/brand-grohe.webp"
+    },
+    {
+      "name": "Hansgrohe",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/4e48feb5ca211558df320a4c00f1627823174afb-974x150.jpg?w=480&fit=max&auto=format",
+      "file": "logos/brand-hansgrohe.webp"
+    },
+    {
+      "name": "Geberit",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/4bb367a7439fa726f77c10534f2386dd86756619-125x18.png?w=480&fit=max&auto=format",
+      "file": "logos/brand-geberit.webp"
+    },
+    {
+      "name": "Duravit",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/68fdbd9f97086650950813105d84c8fc31901cf4-500x151.png?w=480&fit=max&auto=format",
+      "file": "logos/brand-duravit.webp"
+    },
+    {
+      "name": "Porsgrund",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/7760e5d00ca88438ebe819a2e42b7d86f96c88bc-500x98.jpg?w=480&fit=max&auto=format",
+      "file": "logos/brand-porsgrund.webp"
+    },
+    {
+      "name": "Intra",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/d27e013378652de0096accf753a0d700edee626f-1667x1667.jpg?w=480&fit=max&auto=format",
+      "file": "logos/brand-intra.webp"
+    },
+    {
+      "name": "Macro Design",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/900f3568fb71d1c75808c7768f619adef049261a-859x158.png?w=480&fit=max&auto=format",
+      "file": "logos/brand-macrodesign.webp"
+    },
+    {
+      "name": "Dansani",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/35e979e85bfa99082496b8b943ee5c0f8634cd91-500x215.png?w=480&fit=max&auto=format",
+      "file": "logos/brand-dansani.webp"
+    },
+    {
+      "name": "Laufen",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/705e726324fc0b179a44b273d7df6e325ee78df7-206x41.png?w=480&fit=max&auto=format",
+      "file": "logos/brand-laufen.webp"
+    },
+    {
+      "name": "Pax",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/9d12bacd56d204e1d0d58c17037fe94c5d182dab-500x151.png?w=480&fit=max&auto=format",
+      "file": "logos/brand-pax.webp"
+    },
+    {
+      "name": "Pressalit",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/a4500c37921b9fc37214e8c3f5bc93539ebc3334-500x151.png?w=480&fit=max&auto=format",
+      "file": "logos/brand-pressalit.webp"
+    },
+    {
+      "name": "Froster",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/1664ba6a06102939b461fa14ea6a7edd2f6afcf2-500x111.jpg?w=480&fit=max&auto=format",
+      "file": "logos/brand-froster.webp"
+    },
+    {
+      "name": "OSO Hotwater",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/d7871359968200722144554853ad88c5d6a9183b-183x84.png?w=480&fit=max&auto=format",
+      "file": "logos/brand-osohotwater.webp"
+    },
+    {
+      "name": "Uponor",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/8c31436c324ef8f717bea70a570f94372a7703c4-600x600.png?w=480&fit=max&auto=format",
+      "file": "logos/brand-uponor.webp"
+    },
+    {
+      "name": "Roth",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/519cbff981b9c50059b6d386452c8961fda39ebf-600x600.png?w=480&fit=max&auto=format",
+      "file": "logos/brand-roth.webp"
+    },
+    {
+      "name": "Armaturjonsson",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/27ed65809c9c5e0dffe30b0fea0bf3e1e82db311-600x600.png?w=480&fit=max&auto=format",
+      "file": "logos/brand-armaturjonsson.webp"
+    },
+    {
+      "name": "CTC",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/49bad1a9c4e229d29fce3ad300cf029f16898119-600x600.png?w=480&fit=max&auto=format",
+      "file": "logos/brand-ctc.webp"
+    },
+    {
+      "name": "Wilo",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/1165a18ab3537ac2b3288cc427c3037f0d90d145-198x90.png?w=480&fit=max&auto=format",
+      "file": "logos/brand-wilo.webp"
+    },
+    {
+      "name": "Frico",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/e411bb400bc6e4b570479ca1c54dbba51b220895-251x128.svg?w=480&fit=max&auto=format",
+      "file": "logos/brand-frico.svg"
+    },
+    {
+      "name": "IMI",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/c4c3ab0be735c80d0b2d07add5e21ea9572c3f9a-155x82.png?w=480&fit=max&auto=format",
+      "file": "logos/brand-imi.webp"
+    },
+    {
+      "name": "Purmo",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/8d062eae8d224102325b8de7928e9fd02016fdd3-125x75.svg?w=480&fit=max&auto=format",
+      "file": "logos/brand-purmo.svg"
+    },
+    {
+      "name": "Grundfos",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/2d58e0913fbb036243b79cef7fbbddb5e1e45d3b-600x600.png?w=480&fit=max&auto=format",
+      "file": "logos/brand-grundfos.webp"
+    },
+    {
+      "name": "LK Systems",
+      "source": "https://cdn.sanity.io/images/pioomdy4/production/0d0821db36399434900d31b554659aeb925bd826-400x300.jpg?w=480&fit=max&auto=format",
+      "file": "logos/brand-lksystems.webp"
+    },
+    {
+      "name": "a-collection",
+      "source": "https://www.ahlsell.no/contentassets/9aa13928f238477a819843a94befe3dc/ac-500.jpg",
+      "file": "logos/brand-acollection.webp"
+    },
+    {
+      "name": "Tsurumi Pump",
+      "source": "https://www.ahlsell.no/contentassets/9aa13928f238477a819843a94befe3dc/tsurumi-500.jpg",
+      "file": "logos/brand-tsurumipump.webp"
+    },
+    {
+      "name": "Ahlsell",
+      "source": "https://www.ahlsell.no/globalassets/site-images/logo_ahlsell.svg",
+      "file": "logos/supplier-ahlsell.svg"
+    },
+    {
+      "name": "Kruge",
+      "source": "https://res.cloudinary.com/kruge-no-no/image/upload/d_standard_placeholder.png,f_auto,q_auto/g_logo_default_1",
+      "file": "logos/supplier-kruge.webp"
+    },
+    {
+      "name": "Armatec",
+      "source": "https://www.armatec.com/globalassets/global/logo/logo_armatec_get_into_the_flow.svg",
+      "file": "logos/supplier-armatec.svg"
+    },
+    {
+      "name": "ABK-Qviller",
+      "source": "https://www.abkqviller.no/globalassets/logo/abk-qviller-logo.png",
+      "file": "logos/supplier-abkqviller.webp"
+    },
+    {
+      "name": "supplier-heidenreich",
+      "source": "https://www.heidenreich.no/sanitaer",
+      "file": "logos/supplier-heidenreich.svg"
+    },
+    {
+      "name": "supplier-dahl",
+      "source": "https://www.dahl.no/merker",
+      "file": "logos/supplier-dahl.svg"
+    },
+    {
+      "name": "Tyco",
+      "source": "https://docs.johnsoncontrols.com/tycofire/api/khub/documents/F27KK0vMLKam0RXAWhG5kA/content",
+      "file": "logos/supplier-tyco.webp",
+      "note": "Logo extracted from the publisher’s document header."
+    }
+  ]
+}

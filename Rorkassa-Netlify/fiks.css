@@ -1,0 +1,23 @@
+/* Rørkassa 9.9.15 – fikser for hele siden.
+   1) Siden kunne skyves sidelengs på telefon (julepynt stakk 10 px utenfor) og på iPad
+      (bunnteksten la seg på rad og ble 130 px for bred). Nå holder alt seg innenfor skjermen.
+   2) Toppfeltet på iPad og smale PC-vinduer: tekstene krymper i stedet for å presse knappene ut. */
+
+/* Ingen sidelengs skyving. «clip» lager ikke rullefelt, så faste og klebrige felt virker som før. */
+html{overflow-x:hidden}
+@supports (overflow:clip){html{overflow-x:clip}body{overflow-x:clip}}
+
+/* Bunnteksten: bilde og signatur på én linje, tilbakemelding under */
+html .bottom-note.crew-footer{flex-wrap:wrap}
+html .crew-footer .crew-signature{flex:1 1 200px;min-width:0}
+html .crew-footer .fb-foot{flex:1 1 100%;min-width:0;box-sizing:border-box}
+
+/* Toppfeltet krymper pent */
+html .top{min-width:0}
+html .top .breadcrumb{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+html .top .breadcrumb b{overflow:hidden;text-overflow:ellipsis}
+html .top-right{min-width:0;flex-shrink:0}
+@media(min-width:801px) and (max-width:1100px){
+ html .top .crew-names{display:none}
+ html .top .sync{display:none}
+}

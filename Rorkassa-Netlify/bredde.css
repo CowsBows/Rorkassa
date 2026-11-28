@@ -1,0 +1,20 @@
+/* =========================================================
+   Rørkassa 9.9.33 – full bredde, alle temaer
+   Innholdet bruker hele skjermen: mindre marger, ingen smale
+   spalter, og sidemenyen foldes til ikoner på iPad/små PC-er
+   (glass.js) så arbeidsflaten får plassen.
+   ========================================================= */
+@media(min-width:801px){
+ html:root[data-tema] .workspace{padding-left:clamp(20px,2vw,32px)!important;padding-right:clamp(20px,2vw,32px)!important;max-width:none!important;width:auto!important}
+ html:root[data-tema] .top{padding-left:clamp(16px,1.6vw,28px)!important;padding-right:clamp(16px,1.6vw,28px)!important;max-width:none!important}
+ html:root[data-tema] :is(#view,.view,main,.page,.container,.wrap){max-width:none!important}
+ html .spor-root{max-width:none!important}
+ html .asm-start{max-width:none!important}
+}
+/* Mobil: litt luft til kanten, men ikke mer */
+@media(max-width:800px){
+ html:root[data-tema] .workspace{padding-left:14px!important;padding-right:14px!important;max-width:none!important}
+}
+/* «Ny jobb» i «I dag» legger seg til høyre som de andre knappene */
+.idag-first .idag-txt{flex:1;min-width:0}
+.idag-first .idag-new{margin-left:auto;flex:none}

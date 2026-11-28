@@ -1,0 +1,29 @@
+# These fixed public catalogue proxies are required for the built-in product search.
+/_catalog/heidenreich       https://www.heidenreich.no/api/multi-index-search  200
+/_catalog/ahlsell           https://www.ahlsell.no/api/search                  200
+/_catalog/ahlsell-variants  https://www.ahlsell.no/api/search/variants         200
+/_catalog/dahl              https://www.dahl.no/sok                            200
+/_catalog/dahl-exact        https://www.dahl.no/sok/autocomplete               200
+
+# Public supplier catalogues and product variants.
+/_catalog/kruge             https://www.kruge.no/ajax                       200
+/_catalog/kruge-product     https://www.kruge.no/product                    200
+/_catalog/kruge-variants    https://www.kruge.no/pro-variant-list-ajax      200
+/_catalog/armatec           https://www.armatec.com/no/search/              200
+/_catalog/armatec-product/* https://www.armatec.com/no/produkter/:splat     200
+/_catalog/abkqviller        https://www.abkqviller.no/nb-NO/api/search/products  200
+/_catalog/tyco-register     https://www.tyco-fire.com/sitemap.xml           200
+
+# Public technical specifications for the concrete pump variant.
+/_catalog/abk-technical/* https://www.abkqviller.no/no/api/product/:splat 200
+/_catalog/heiden-technical/* https://www.heidenreich.no/produkt/:splat 200
+
+# Photos are read only from public product pages on these fixed suppliers.
+/_catalog/image/heidenreich/* https://www.heidenreich.no/:splat 200
+/_catalog/image/heidenreich-cdn/* https://heidenreich.cdn-norce.tech/:splat 200
+/_catalog/image/ahlsell/* https://www.ahlsell.no/:splat 200
+/_catalog/image/dahl/* https://www.dahl.no/:splat 200
+/_catalog/image/kruge/* https://www.kruge.no/:splat 200
+/_catalog/image/armatec/* https://www.armatec.com/:splat 200
+/_catalog/image/abkqviller/* https://www.abkqviller.no/:splat 200
+/_catalog/image/tyco/* https://www.tyco-fire.com/:splat 200

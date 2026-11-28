@@ -1,0 +1,1597 @@
+RØRKASSA – KLAR FOR NETLIFY
+===========================
+
+SLIK LASTER DU OPP
+1. Pakk ut ZIP-filen.
+2. Logg inn på Netlify og åpne https://app.netlify.com/drop
+3. Last opp HELE mappen Rorkassa-Netlify. Den skal inneholde
+   index.html, app.js, catalogue.js, delebank.js, suppliers.js, catalogue-images.js,
+   search-cache.js, needs.js, brands.js, logos.js, logo-finder.js,
+   handbook.js, navigation.js, timer.js, timer.css,
+   notater.js, delfoto.js, feedback.js, feedback.css, v87.css, sw.js,
+   aktivitet.js, jobbdeling.js, nyheter.js, v91.css,
+   auth-config.js, auth.js, auth.css,
+   assembly-data.js, assembly.js, assembly-3d.js, assembly.css,
+   spor.js, spor.css, fiks.css,
+   ui-additions.css, brand.css, ren.css, glass.css, glass.js, glass-bakgrunn.webp, glass-dashbord.webp, hoyder.js, hoyder.css, mobilmeny.js, begge bildene av Torbjørn og Magnus
+   (torbjorn-og-magnus*.webp), apple-touch-icon.png, de fire
+   rorkassa-ikon-*.png, manifest.webmanifest, mappene logos
+   og vendor, _redirects, _headers og veiledningen.
+4. Åpne Netlify-adressen du får. Søk etter for eksempel kobber.
+
+Du trenger ingen byggekommando, API-nøkler eller ekstra server.
+Netlify håndterer oppslagene via de medfølgende _redirects-reglene.
+Ikke last opp bare HTML-filen. Behold _redirects-navnet nøyaktig.
+Ved en senere oppdatering laster du opp hele den oppdaterte mappen.
+
+
+NYTT I VERSJON 9.9.33 – «DYPT GLASS» ER STANDARD, FULL BREDDE
+- Nytt standardtema «Dypt glass» (retning C fra designlerretet): mørkt petrol
+  med frostet bilde bak, ekte glass med lys kant og kobber som eneste aksent.
+  Alltid mørkt. Alle glassfunksjonene er med: glassmenyene, linsen i fanelinja,
+  sidemenyen som kan foldes inn, fjæra og fly-til-jobben.
+- Alle får «Dypt glass» én gang ved neste besøk (flagg rorkassa.dypt.v1).
+  Minimal og de andre temaene kan fortsatt velges i Innstillinger.
+- Minimal har fått glassfunksjonene (svart glass-toppfelt, hvit glassmeny,
+  glasskapsel med linse nederst på mobil).
+- Full bredde i alle temaer: mindre marger, Spør Rørkassa og Bygg sammen er
+  ikke lenger låst til en smal spalte. På iPad og små PC-er (801–1279 px)
+  foldes sidemenyen til ikoner, så innholdet får plassen. Pilen viser den igjen.
+- Kontrast sjekket på pikslene over fotobakgrunnen (4,5:1), 44 pt trykkflater,
+  feilsjekk av alle temaer på mobil og PC: 0 feil.
+- Nye filer: dypt.css, bredde.css, dypt-bg-d.webp, dypt-bg-m.webp.
+
+NYTT I VERSJON 9.9.32 – «MINIMAL» ER STANDARD, JULETEMAENE ER FJERNET
+- Nytt tema «Minimal», standard for alle (alle får det én gang etter
+  oppdateringen, og valget huskes hvis de bytter): svart toppfelt, hvit flate,
+  tynne skillelinjer, svarte knapper og ingen pynt. Lys og mørk modus.
+  Søkeresultatene vises som i en nettbutikk: bilde til venstre, navn i fet skrift,
+  NRF under og «Velg størrelse» som knapp.
+- Alle juletemaene er tatt bort fra listen (Jul – liquid, landsby, rørglass,
+  glass, lusekofte, Koselig jul, Last Christmas, Neon, Memphis, VHS og Arcade).
+  Nedtellingen til jul, julekalenderen og «Julepynt»-bryteren vises ikke lenger.
+  De som hadde et juletema får Minimal.
+- Igjen å velge under Innstillinger → Fargetema: Minimal, Liquid, Lys, Apple,
+  Glass, 80-tall, Fjord og Klassisk grønn.
+- Minimal følger Apples krav: alt som kan trykkes er minst 44 × 44, og all tekst
+  har kontrast minst 4,5:1 i lys og mørk modus.
+- Ny fil: minimal.css. Endret: app.js, index.html, _headers.
+
+
+NYTT I VERSJON 9.9.31 – APPLES KRAV I ALLE 18 TEMAER
+- Alt som kan trykkes er nå minst 44 × 44 punkter i alle temaer (ny fil hig.css,
+  lastes sist). Utseendet er det samme; bare for små knapper, brikker, lenker,
+  avkrysningsbokser og ikonknapper er gjort større.
+- Små trykkbare figurer i julelandsbyen i Koselig jul har fått større usynlig
+  trykkflate (hig.js).
+- Kontrast minst 4,5:1 i lys og mørk modus: litt mørkere aksentfarge for tekst i
+  Lys, Klassisk grønn, 80-tall, VHS-jul, Arcade-jul, Memphis-jul og Liquid, og
+  lysere i Koselig jul mørk. Enhetene i feltetiketter, som (m) og (min), har fått
+  nok kontrast.
+- Toppfeltet på mobil: logoen og Torbjørn & Magnus krymper litt når det er trangt,
+  så menyknappen ikke havner utenfor skjermen (VHS-jul).
+- Endret: hig.css (ny), hig.js, index.html, _headers.
+
+
+NYTT I VERSJON 9.9.30 – «LIQUID» (RETNING D) OG «JUL – LIQUID» SOM STANDARD
+- Nytt tema «Liquid»: lyst flytende glass over et varmt rom med et blankt
+  kobberrør. Hvite glassbobler viser hva som er valgt, hovedknappene er blanke
+  piller, og både lys og mørk modus er ferdige.
+- Nytt juletema «Jul – liquid», standard for alle (én gang etter oppdateringen,
+  valget huskes):
+  * samme glass over den interaktive julelandsbyen fra før (dybde når du beveger
+    musa eller vipper telefonen, snø som virvler, vinduer som tennes,
+    stjerneskudd og glitter når du trykker, nordlys),
+  * julelys som henger ned langs kantene og blinker, og lysstrengen over arket,
+  * julekalenderen og nedtellingen til julaften på forsiden,
+  * knappen «Last Christmas», som åpner sangen i Spotify.
+- «Julepynt»-bryteren: av = Liquid, på = Jul – liquid.
+- Begge temaene følger Apples krav: alt som kan trykkes er minst 44 × 44, og
+  all målbar tekst har kontrast minst 4,5:1 (målt i lys og mørk modus).
+- Nye filer: liquid.js, liquid-bg-d.webp, liquid-bg-m.webp.
+  Endret: glass.css, glass.js, landsby.js, mobilmeny.js, app.js, index.html, _headers.
+
+
+NYTT I VERSJON 9.9.29 – TEMA «APPLE» ETTER APPLES RETNINGSLINJER (HIG)
+- Nytt tema «Apple» under Innstillinger → Fargetema. Det følger Apples Human
+  Interface Guidelines:
+  * Systemfarger, og både lys og mørk modus er ferdige.
+  * Teksten følger «Tekststørrelse» på iPhone (Dynamic Type). Brødtekst 17 pt,
+    store titler 34 pt.
+  * Alt som kan trykkes er minst 44 × 44 punkter.
+  * Glass bare på toppfeltet og fanelinja. Innholdet ligger på faste flater.
+  * All tekst har kontrast minst 4,5:1 (målt i lys og mørk modus).
+  * Felt er 16 px eller større, så iPhone ikke zoomer inn når du skriver.
+  * Ingen bevegelse når «Reduser bevegelse» er på.
+- Gjelder alle temaer:
+  * Skjemafelt får riktig tastatur og autofyll (søk-tast, talltastatur,
+    e-post, telefon, engangskode). Ny fil hig.js.
+  * Feltet for eget fall (1 : x) i Verktøykassa var klemt til 4 px og kunne
+    ikke brukes. Rettet.
+- Ny fil: apple.css, hig.js. Endret: app.js, glass.css, index.html, _headers.
+
+
+NYTT I VERSJON 9.9.28 – INTERAKTIV JULELANDSBY
+- Bakgrunnen i «Jul – landsby» svarer når du rører den:
+  * Dybde: himmel, nordlys, fjell, hus og forgrunn ligger i lag som flytter seg
+    når du beveger musa, vipper telefonen (iPhone spør om lov første gang du
+    trykker) og når du scroller.
+  * Snøen virvler unna fingeren/musa og blåses med når du sveiper. Røyken fra
+    pipene blåses også.
+  * Vinduene tennes i husene der du peker. Juletreet blinker fortere når du er nær.
+  * Trykk på himmelen: stjerneskudd. Trykk lenger ned: gullglitter.
+    Det kommer også stjerneskudd av seg selv innimellom.
+  * Nordlyset har gardinstriper og lyser sterkere der du peker.
+- Hold fingeren nede for snøball virker som før.
+- Endret: landsby.js, glass.css, index.html.
+
+
+NYTT I VERSJON 9.9.27 – «JUL – LANDSBY» ER STANDARD
+- Nytt juletema «Jul – landsby», standard for alle (alle får det én gang etter
+  oppdateringen, og valget huskes hvis de bytter):
+  stjernehimmel med nordlys som bølger og måne, snødekte fjell, norske trehus
+  med snø på taket, varmt lys i vinduene som av og til slås av og på, røyk fra
+  pipene, kirke, grantrær og et stort juletre med blinkende lys og stjerne.
+  Et kobberrør går gjennom snøen med et rødt ventilratt og en glassbit der
+  vannet strømmer.
+- Over landsbyen ligger mørkt flytende glass. Røde glasspiller med gullkant som
+  hovedknapper, isblått glass for valgt.
+- «Julepynt»-bryteren: av = Glass, på = Jul – landsby.
+  Jul – rørglass og Jul – glass finnes under Innstillinger → Fargetema.
+- Ny fil: landsby.js. Endret: glass.css, glass.js, mobilmeny.js, app.js, index.html, _headers.
+
+
+NYTT I VERSJON 9.9.26 – «JUL – RØRGLASS» ER STANDARD
+- Den grønne «Liquid – lysstrøm» og «Jul – lysstrøm» er fjernet.
+- Nytt juletema «Jul – rørglass», standard for alle (alle får det én gang etter
+  oppdateringen, og valget huskes hvis de bytter):
+  levende rørnett i kobber med muffer og røde ventilratt, glassrør der vannet
+  strømmer med bobler, julelys som henger på rørene og blinker, snø på rørene
+  og en kran som drypper. Over det ligger mørkt flytende glass, så rørene
+  synes gjennom. Kobberpiller som hovedknapper, vann-blått glass for valgt.
+- «Julepynt»-bryteren: av = Glass, på = Jul – rørglass.
+  Jul – glass finnes fortsatt under Innstillinger → Fargetema.
+- Animasjonen pauser når fanen ikke vises og står stille ved «Reduser bevegelse».
+- Ny fil: rorjul.js. Fjernet: strom.js, strom-bakgrunn.webp, strom-jul-bakgrunn.webp.
+  Endret: glass.css, glass.js, mobilmeny.js, app.js, flytiljobb.js, index.html, _headers.
+
+
+NYTT I VERSJON 9.9.25 – «JUL – LYSSTRØM» ER STANDARD FOR ALLE
+- Nytt tema «Jul – lysstrøm»: mørkt glass over levende strømmer i rødt og gull,
+  snø, julelys, nisseluer, nedtelling og røde glasspiller med gullkant.
+- Det er standard for alle. Alle som åpner Rørkassa etter oppdateringen får det
+  én gang. Velger de noe annet etterpå, huskes valget.
+- «Julepynt»-bryteren (sidemenyen på PC og «Mer» på mobil) bytter nå mellom
+  Lysstrøm og Jul – lysstrøm, og mellom Glass og Jul – glass.
+- «Fly til jobben» er bygget om fra CodeXR «Fly To Cart» (React) til vanlig
+  JavaScript: bildet av delen løftes og flyr i en bue til «Jobber», ikonet
+  vrikker, og et merke teller nye deler til du åpner Jobber.
+  Fire utseender under Innstillinger → «Når en del legges i jobben»:
+  Original, Glassboble, Lysspor og Enkel. Original er standard.
+- Nye filer: flytiljobb.js, strom-jul-bakgrunn.webp. Endret: glass.css,
+  glass.js, strom.js, mobilmeny.js, app.js, index.html, _headers.
+
+
+NYTT I VERSJON 9.9.24 – NYTT TEMA «LIQUID – LYSSTRØM»
+- Mørkt glass over levende lysstrømmer i lime, som vann gjennom en rørbøy.
+  Lyspulser glir langs strømmene og lyskjernen i bøyen puster.
+  Velg det under Innstillinger → Fargetema → «Liquid – lysstrøm».
+- Alt er glass: ark, kort, lister, felt og menyer. Lime glasspiller som
+  hovedknapper, mørke glasspiller ellers, mono-merkelapper og «i dag?» i
+  kursiv serif.
+- Alltid mørkt. Animasjonen stopper når fanen ikke vises, og står stille
+  hvis telefonen har «Reduser bevegelse» på.
+- Rettet i alle glass-temaene: valgt fane i Fagguide var uleselig.
+- Nye filer: strom.js, strom-bakgrunn.webp. Endret: glass.css, glass.js,
+  app.js, index.html, _headers.
+
+
+NYTT I VERSJON 9.9.23 – LIQUID GLASS OG NYTT JULEIKON
+- Glass og Jul – glass er bygget om etter Apples «Liquid Glass»: klarere glass
+  med lyskant øverst, mer farge bak glasset, kort og rader som egne glassruter,
+  kapselformede knapper, søkefelt og brikker.
+- Toppfeltet på mobil svever som en kapsel, og bunnmenyen har en glasslinse som
+  glir og strekker seg når du bytter fane.
+- Knappene gir litt etter med en fjær når du trykker.
+- Sidemenyen på PC får plass til alt også på lave skjermer (laptop).
+- Nytt ikon på hjemskjermen: frostet kobberrør i glass med snø, istapper og
+  kristtorn, og dråpen er en rød julekule i glass. Filer: rorkassa-glassjul-*.png,
+  apple-touch-icon.png, favicon.ico, favicon-32.png.
+  På iPhone: slett Rørkassa fra hjemskjermen og legg den til på nytt for å få nytt ikon.
+- Endret: glass.css, glass.js, index.html, manifest.webmanifest, sw.js, app.js, _headers.
+
+
+NYTT I VERSJON 9.9.22 – CODEXR-FILENE BYGGET INN
+- Innloggingen og navneskjermen er bygget etter «glassy login forms»: stor
+  «Velkommen» til venstre, mørkt frostet glasskort til høyre, pilleformede felt,
+  lysende knapp og ringer i bakgrunnen. Bakgrunnen er fordelerskap-bildet
+  (Jul – glass: julenatt). På mobil ligger velkomsten over kortet.
+- «Fortsett uten å logge inn» er pilla nede til venstre, som «Visit site» i originalen.
+- Aktivitet (admin) er bygget etter «dashbordv10»: mørkt kontrollrom med
+  3D-bakgrunnen fra pakken, frostede glasskort, ikonbrikker i fire farger,
+  grønne tall-piller, lysende blå kurve og oransje søyler.
+- «Gi tilbakemelding»: når den er sendt, flyr et papirfly inn, blir grønt med
+  vindstriper og flyr av gårde – som i «contact us».
+- Kildekoden er kjøpt hos CodeXR og bygget om til vanlig JavaScript/CSS.
+  Del ikke kildekoden videre.
+- «Julepynt»-bryter: nederst i sidemenyen på PC og i «Mer» på mobil. Ett trykk
+  bytter mellom Glass og Jul – glass, og valget huskes.
+- Full bredde på mobil: arbeidsflaten går helt ut til kantene, og lange navn
+  og tekster brytes i stedet for å gå ut over kortet (f.eks. gjestelista i Oppsett).
+- Ny fil: glass-dashbord.webp. Endret: glass.css, glass.js, mobilmeny.js, app.js,
+  index.html, _headers.
+
+
+NYTT I VERSJON 9.9.21 – SOM PÅ GLASS-TEGNINGEN
+- Sidemenyen på PC er bygget som på glass-tegningen: logo i flis med
+  «Fagverktøy for rørleggere» under, søkefelt i menyen (skriv en del og trykk Enter),
+  gruppene Verktøy og Arbeid, bryter for mørk modus og profil nederst
+  (Gjest → logg inn). Foldet inn viser den bare ikoner.
+- Forsiden har stor overskrift «Hva trenger du i dag?» over søket, og et større søkefelt.
+- Glass er standard. Juletemaene, også «Jul – glass», ligger under Fargetema.
+- Endret: glass.css, glass.js og index.html.
+
+
+NYTT I VERSJON 9.9.20 – GLASS ER STANDARD
+- «Glass» er nå det alle ser når de åpner Rørkassa, i lys visning.
+- Alle som har brukt Rørkassa før, blir flyttet over til Glass én gang. Etterpå kan de
+  velge et annet tema under Innstillinger → Fargetema, og valget huskes.
+- Lys eller mørk visning beholdes for dem som har valgt det selv. Nye brukere får lys.
+- «Jul – glass» og de andre juletemaene ligger fortsatt under Fargetema.
+
+
+NYTT I VERSJON 9.9.19 – ETTER APPLES RETNINGSLINJER (HUMAN INTERFACE GUIDELINES)
+- Bunnmenyen på mobil har nå fem faner, slik Apple anbefaler for iPhone:
+  Varesøk, Jobber, Timer, Fagguide og Mer. Hver fane blir bredere og lettere å treffe.
+- «Mer» åpner et ark nedenfra med resten: Notater, Bygg sammen, Verktøykasse,
+  Spør Rørkassa, Kontakter, Innstillinger, Nytt og kommer snart og Gi tilbakemelding.
+  Står du på en av disse sidene, lyser «Mer».
+- Knappene «Høyder og regler» og «Fra siden / Ovenfra» er minst 44 punkter høye på
+  berøringsskjerm, og arkene nederst holder seg over hjemlinja på iPhone.
+- PC-menyen er uendret. Ny fil: mobilmeny.js. Endret: hoyder.css og index.html.
+
+
+NYTT I VERSJON 9.9.18 – MONTERINGSHØYDER, HC OG OVERGANGER
+- Monteringshøyder i Fagguiden er bygget om: 40 oppslag i 8 kategorier – Bad, Dusj og
+  badekar, Kjøkken, Vaskerom, Veggbokser og rør-i-rør, HC og universell utforming,
+  Barn og Næringsbygg. Søk på for eksempel «hc toalett», «veggboks» eller «lekkasje».
+- Tegning fra siden og ovenfra (trykk «Fra siden» / «Ovenfra») med målene inntegnet.
+- «Rørleggeren forklarer» på hvert oppslag: hvorfor målet er som det er, og en
+  sjekkliste før du monterer.
+- Hvert oppslag er merket: Krav i TEK17, Preakseptert ytelse, Norm, Anbefaling,
+  Produsentdata, Vanlig praksis eller Følg produktet – med lenke til kilden.
+- HC: høyde på toalett, fri plass 0,9 m, snusirkel 1,5 m, vegg til forkant, armstøtter,
+  spyleknapp, HC-servant, kneplass 670 mm, støttehåndtak, speil, dusjsone 1,6 × 1,3 m,
+  dusjhode og sete, kontrast, 38/55 °C og størrelse på HC-rom. Der kildene er uenige,
+  står alle tallene med hvem som sier hva.
+- Ny fane «Overganger og mål»: gjenger (G ⅜″–2″ med mm), stålrør DN, kobber, PEX,
+  avløpsdimensjoner og vanlige overganger. Med søk.
+- I varesøket får toaletter, servanter, dusjbatterier, veggbokser osv. en knapp
+  «Høyder og regler». Den åpner reglene som gjelder delen. Er delen merket HC eller
+  lignende, vises HC-reglene først.
+- Nye filer: hoyder.js og hoyder.css. Endret: handbook.js og index.html.
+
+
+NYTT I VERSJON 9.9.17 – KODEBOKSER, DASHBORD OG DELEN SOM FLYR
+- Engangskoden skrives i 8 egne bokser (ABCD – 2345) når noen lager ny bruker.
+  Liming og autofyll virker som før. Boksene blir grønne med en hake når koden
+  er fylt ut, og rister og blir røde hvis serveren sier at koden er feil.
+- Når du lager en ny engangskode i administrasjonen, snur kodebrikkene seg inn.
+- Aktivitet (bare super admin) er nå et dashbord: nøkkeltall med ikon og liten
+  kurve, ring for hvor mange som bruker hjemskjermen, kurve over besøk per dag
+  med toppunktet merket, og rangerte søyler for mest søkt og mest brukt.
+  I glass-temaene ligger alt på frostede glasskort.
+- Når du trykker «+ Jobb» og delen legges i jobben, flyr et lite bilde av delen
+  til «Mine jobber» i menyen, og menypunktet spretter med «+1».
+- Gjelder alle temaer. Endrede filer: glass.css, glass.js, aktivitet.js, index.html.
+
+
+NYTT I VERSJON 9.9.16 – GLASS OG JUL I GLASS
+- To nye fargetemaer under Innstillinger → Fargetema:
+  «Glass»: lyst, frostet glass over et uskarpt bilde av fordelerskapet.
+  «Jul – glass»: egen juleversjon med frostet glass, gullkant og julelys.
+  Lys visning gir frostmorgen, mørk visning gir julenatt.
+  De andre temaene er uendret, og standardtemaet er det samme som før.
+- Sidemenyen på PC svever som glass og kan foldes inn til bare ikoner med
+  den runde pilknappen på kanten. Valget huskes. Hold over et ikon for å se navnet.
+- På mobil blir menyen nederst en svevende glasspille.
+- Hovedknappene får skrå hjørner, små hjørnebrikker og et lysglimt når du
+  trykker (inspirert av «glassy buttons»).
+- Når du kopierer en delingslenke eller en bestilling, flyr et papirfly gjennom
+  knappen før det står «Kopiert».
+- Nye filer: glass.css, glass.js og glass-bakgrunn.webp.
+
+
+NYTT I VERSJON 9.9.15 – SPØR RØRKASSA OG FIKSER
+- Ny side «Spør Rørkassa»: still fagspørsmål med tekst, tale eller bilde, og få
+  svar fra en AI som er matet med rørfaget. Åpnes med snakkeboble-knappen øverst,
+  «Spør Rørkassa» under I dag, lenken under søkefeltet, feltet øverst i Fagguiden,
+  og «Spør videre om denne delen» etter et bildesøk.
+- Fagbasen AI-en får med hvert spørsmål (kontrollert 24. november 2026):
+  TEK17 § 13-15 (våtrom), § 15-5 (vann) og § 15-8 (avløp), kommunenes tekniske
+  bestemmelser (normalvannmengder, minste dimensjoner, fall, lufting, stakepunkter),
+  legionella og temperaturer (FHI), nytt i Rørhåndboka 2026, standardmål og hele
+  Fagguiden. Den kan også søke på nettet når den trenger det, og viser kildene.
+- Har du lagt inn din egen Rørhåndbok-PDF i Fagguiden, søker telefonen i den og
+  sender de beste sidene med spørsmålet. Svaret oppgir sidetallet.
+- Svarene får knapper for å søke etter delene hos grossistene, «Kopier» og
+  «Lagre som notat» (materiallister blir sjekklister).
+- Samtalene lagres bare på enheten (Tidligere / Ny samtale / Slett).
+- Første gang spør appen om lov før noe sendes til AI-tjenesten. Det kreves også
+  av Apple i App Store.
+- Krever innlogging, som bildesøket. Grense: 60 spørsmål per bruker per dag
+  (endres med SPOR_DAILY_LIMIT i Supabase).
+
+SLÅ PÅ SPØR RØRKASSA OG BILDESØKET (én gang)
+1. console.anthropic.com → Billing: fyll på kreditt. API Keys → Create Key.
+   Kopier nøkkelen (begynner med sk-ant-).
+2. Supabase → Edge Functions → Secrets
+   (https://supabase.com/dashboard/project/jzeulqqbkdnausbhzhmt/functions/secrets)
+   Name: ANTHROPIC_API_KEY  Value: nøkkelen. Save.
+   Den samme nøkkelen brukes av både bildesøket og Spør Rørkassa.
+3. Nettsøk: Spør Rørkassa prøver å søke på nettet når den trenger det (høyst 3 søk
+   per spørsmål, Anthropic tar ca. 10 dollar per 1000 søk). Nettsøk må slås på av
+   administrator i Anthropic-konsollen (platform.claude.com → Settings). Er det av,
+   svarer Spør Rørkassa uten nettsøk. Sett SPOR_WEB = 0 i Supabase for å slå det av.
+- Serverfunksjonen «spor» og tabellen ai_usage er allerede lagt inn i Supabase.
+  Ingenting av dette lastes opp til Netlify.
+
+FIKSET I HELE NETTSIDEN
+- Siden kunne skyves litt sidelengs på telefon (julepynten stakk utenfor kanten),
+  så menyen nederst kunne bli delvis skjult. Nå holder alt seg innenfor skjermen.
+- På iPad (stående) var bunnteksten 130 px for bred, så hele siden kunne dras
+  sidelengs. Nå legger den seg pent under hverandre.
+- Toppfeltet på iPad krymper tekstene i stedet for å presse knappene ut.
+
+MERK: Denne versjonen bygger på 9.9.13. Endringen i 9.9.14 (talesøket forstår
+«halvtom») er ikke med. Send 9.9.14-zipen til Claude, så slås de sammen.
+
+
+NYTT I VERSJON 9.9.13 – SNØEN LEGGER SEG UNDER MENYEN
+- Snøen du drysser legger seg nå helt nederst på skjermen, under ikonene og
+  tekstene i menyen. Den dekker aldri Varesøk, Jobber, Timer osv.
+- Snøhaugen blir aldri høyere enn plassen under tekstene. På iPhone fra
+  hjemskjermen er det god plass, i Safari er det en tynn stripe.
+- Rettet en feil på iPhone der snøen ble tegnet litt for langt ned når
+  adressefeltet i Safari ble mindre. Det var derfor den havnet oppå ikonene.
+
+NYTT I VERSJON 9.9.12 – TORBJØRN OG MAGNUS I JULEKOSTYME
+- Hjelmene er byttet ut med juleluer rett i bildet, ikke lagt oppå:
+  Torbjørn har nisselue med pelskant og dusk, og et rødt og hvitt strikkeskjerf.
+  Magnus har grønn alvelue med rød kant, gullbjelle og alvekrage med små bjeller.
+- Gjelder i alle juletemaene. I Lys, Fjord osv. har de vanlige hjelmer igjen.
+- Skarpere bilde på mobil (egen versjon for skjermer med høy oppløsning).
+- Nye filer: torbjorn-og-magnus-jul.webp, -jul-small.webp og -jul-2x.webp.
+
+NYTT I VERSJON 9.9.11 – JULEIKON PÅ HJEMSKJERMEN
+- Nytt juleikon for alle: kobberkran med snø og istapper, kristtorn på bøyen,
+  og en rød julekule formet som en vanndråpe som henger fra tuten.
+- Ikonet finnes i alle størrelser iPhone, iPad, Android, Samsung og PC trenger,
+  også en «maskable»-versjon (rundt/dråpe-formet på Android) og en enfarget
+  versjon for Android sine temaikoner og varsler.
+- Android lager nå en ekte app (ikke bare et bokmerke med Chrome-merke).
+  En liten service worker (sw.js) er alltid på. Den lagrer ingen filer,
+  men viser en pen «Ingen nett»-side når du er uten dekning.
+- Hold fingeren på ikonet på Android: snarveier til Søk, Jobber og Kontakter.
+- «Legg på hjemskjermen» viser ikonet du får, og riktig fremgangsmåte for
+  Safari, Chrome, Samsung Internet, Firefox og Edge. På Android med Chrome
+  åpner knappen telefonens egen «Installer»-boks direkte.
+- Velkomstsiden og fanen i nettleseren bruker også juleikonet.
+- VIKTIG: Telefoner som allerede har Rørkassa på hjemskjermen beholder det
+  gamle ikonet. Slett snarveien og legg den til på nytt.
+  (Android med Chrome kan bytte ikonet selv etter et døgn eller to.)
+- Etter jul: de vanlige ikonene ligger som rorkassa-standard-*.png.
+
+NYTT I VERSJON 9.9.10 – LYDEFFEKTER (RØRLEGGERJUL I ØRET)
+- «Plopp» som en vanndråpe i røret når du trykker + (lysere) og − (dypere).
+- «+ Jobb»: plopp og to små bjeller.
+- Menyen: bjelleklang fra sleden – hver fane har sin egen tone.
+- Søk: «glugg-glugg» som bobler i sluket.
+- Ny jobb: «klonk» fra rørtanga mot kobberrøret, og bjeller.
+- Slett eller skjul: lyden av noe som forsvinner i sluket.
+- Julekalender, lagre kontakt, kopier bestilling: litt bjelleklang.
+- Lydene er korte og lave. Skru dem av under Innstillinger → «Lydeffekter».
+  På iPhone er de stille når lydbryteren står på lydløs.
+- Lydene i vinterbildet (kirkeklokke, klokketårn) følger samme bryter.
+  Pipet når talesøket starter er alltid på, så du vet at den tar opp.
+
+
+NYTT I VERSJON 9.9.9 – KONTAKTER
+- Ny side «Kontakter» med store knapper: «Ring» åpner telefonen med
+  nummeret klart, «E-post» åpner e-posten med adressen fylt inn.
+- Ferdig lagt inn (fra grossistenes egne nettsider, november 2026):
+  · Heidenreich sentralbord +47 22 02 42 00, firmapost@heidenreich.no
+    (hverdager 07–16), og vakttelefon Stor-Oslo +47 333 09 862 (hele døgnet)
+  · Brødrene Dahl sentralbord +47 91 66 22 20 (hverdager 08–16) og
+    support e-handel +47 91 66 22 25
+  · Ahlsell Norge sentralbord +47 51 81 85 00
+  · Onninen kundeservice +47 22 39 60 00, ordre@onninen.com
+- «Ny kontakt»: legg inn din faste selger eller lokale butikk (firma, navn,
+  rolle, telefon, e-post, notat). Merk favoritter med stjerne. Søk i lista.
+  Grossistnumre du ikke bruker kan skjules.
+- Bestilling i en jobb: e-posten til grossisten fylles inn fra kontaktene
+  dine, og det er kommet en «Ring»-knapp ved siden av «E-post».
+- Slik finner du siden: på PC i menyen til venstre, på telefon via
+  «Ring grossisten» i «I dag» og under Innstillinger.
+
+
+NYTT I VERSJON 9.9.8 – LYNRASKE SØK
+Delebanken (ny fil: delebank.js)
+- Alle deler du ser i et søk lagres på telefonen (navn, NRF, bilde og
+  lenke – aldri jobber eller priser). Neste gang du søker, vises treffene
+  fra delebanken med en gang, før grossistene har svart. Svarene fra
+  grossistene fyller på etterpå.
+- Delebanken kan bli opptil 60 000 deler (noen titalls MB på telefonen)
+  og rydder selv bort det eldste. Søk på NRF-nummer treffer direkte.
+- Under Innstillinger ser du hvor mange deler som er lagret, og kan tømme den.
+
+Søk du har gjort før kommer med en gang
+- Rørkassa husker de siste 250 søkene i tre uker (før: 14 søk i 5 minutter).
+  Søker du det samme igjen, vises treffene umiddelbart, og oppdateres i
+  bakgrunnen hvis de er eldre enn 10 minutter.
+- Søket starter raskere etter at du har sluttet å skrive.
+
+Siste søk
+- De siste søkene dine ligger som knapper rett under søkefeltet (med en
+  liten klokke). Ett trykk, så kommer treffene.
+
+Husk å laste opp hele mappen – den nye filen delebank.js må være med.
+
+
+NYTT I VERSJON 9.9.7 – BILDER PÅ DELENE, SKJUL JOBBER, VELG GROSSIST OG SNØLEK
+Bilder på lagrede deler («Mine varer»)
+- Heidenreich-logoen viste seg som en tom hvit boks. Den har nå riktig
+  mørkegrønn bakgrunn og synes igjen.
+- Hver lagret del har fått et bilde til venstre. Mangler bildet, henter
+  Rørkassa det selv fra grossisten med NRF-nummeret (eller fra en jobb der
+  delen allerede har bilde). Trykk på bildet for å se det større.
+
+Skjul jobber
+- Hver jobb i «Mine jobber» har fått en «Skjul»-knapp (øyet med strek).
+  Jobben forsvinner fra listen og legger seg under «Skjulte jobber»
+  nederst. Ingenting slettes – trykk «Vis» for å ta den tilbake.
+- Søker du etter en jobb, finner du også de skjulte (merket «Skjult»).
+- Skjulte jobber vises ikke i «Legg deler i»-lista (med mindre de er aktive).
+- Inne i en jobb finner du også «Skjul fra jobblisten» under «Administrer jobb».
+
+Velg grossist rett under søkefeltet
+- «Alle · Heidenreich · Ahlsell · Dahl». Velg én eller flere, så søker
+  Rørkassa bare der – færre steder å spørre gir raskere svar. Valget huskes.
+  «Alle» søker hos alle grossister og leverandører som før.
+
+Torbjørn & Magnus øverst
+- Trykk på bildet: de hopper, det drysser snø, og vitsen kommer i en
+  snakkeboble rett under dem i stedet for nederst på skjermen.
+
+Snølek (juletemaene)
+- Hold fingeren (eller museknappen) nede et lite øyeblikk på et tomt sted
+  eller i vinterbildet, og dra: det drysser glitrende snø, stjerner og
+  snøkrystaller etter fingeren, og du holder en snøball som vokser.
+  Slipp, så kastes snøballen og sprekker i glitter. Snøen legger seg
+  nederst på skjermen og smelter sakte.
+- Vanlige trykk og rulling virker som før. Snøleken starter bare når du
+  holder inne uten å bevege fingeren.
+
+Jevnere rulling
+- Bakgrunnen og snøfallet bak arket tegnes nå på en måte som er mye
+  lettere for telefonen, så siden ruller jevnere.
+
+
+NYTT I VERSJON 9.9.6 – JULELANDSBY (temaet «Koselig jul»)
+Et levende vinterbilde nederst på hver side
+- Nederst fryser arket til is, med isroser i hjørnene og istapper, og
+  under ligger et vinterbilde med nordlys, måne og snøfall. Hver side har
+  sitt eget bilde:
+  · Varesøk: landsbyen med kirke, hus med røyk fra pipa, skibakke,
+    skøytedam, snømann og iglo.
+  · Jobber: snekkerverkstedet med nissen ved høvelbenken, pepperkaker i
+    kjøkkenvinduet og en stor kopp kakao på rekkverket.
+  · Timer: skøyteis under lysslynge, klokketårn som viser riktig tid, og
+    en kakaobu.
+  · Notater, Bygg sammen, Verktøykasse, Fagguide og Innstillinger:
+    tømmerhytta i skogen med rein og slede, hver med sin egen ting –
+    postkassa til nissen, snøborgen, akebakken, peisen og sleden som flyr.
+- Når bildet glir inn på skjermen, flytter fjell og skog seg litt hver for
+  seg, og lysene i vinduene tennes ett for ett.
+- Alt kan trykkes på: skiløperen kjører ned bakken, kirkeklokka ringer,
+  skøyteløperne snurrer, barna kaster snøball, lyset i husene slås av og
+  på, nissen hamrer så gnistene fyker, pepperkakene hopper, kakaoen damper,
+  klokketårnet slår, brevene flyr til nissen, snøborgen bygges, ungene aker
+  og sleden flyr over himmelen.
+- På telefonen kan du sveipe sidelengs i bildet for å se hele landsbyen.
+
+Lysslynger langs kantene
+- En lysslynge går ned langs begge kantene av arket og blinker. Varme
+  farger øverst, og blå og hvite lys med istapper nederst mot isen.
+- Pynten i slyngen dukker opp mens du blar: julekuler, stjerne og bjelle
+  øverst, julehjerter, pepperkakemann, votter og kongler i midten,
+  snøkrystaller nederst. Den henger fast i siden og svinger når den
+  kommer fram. Trykk på den, så klinger den.
+- På store skjermer står det i tillegg juletrær, snømann, gatelykt,
+  gaver, nisse, kakao og slede i margen ved siden av arket.
+
+Snø på boksene
+- Det ligger snø på søkefeltet, nedtellingen til jul, tilbakemeldingsboksen,
+  summen nederst i jobben, «Neste del»-linjen og menyen nederst på
+  telefonen. Snøen ligger bare på kanten og dekker aldri tekst.
+- En liten nisse sitter på søkefeltet. Trykk på ham.
+- Figurene som før gled inn fra siden foran skjermen, er fjernet.
+  Alt henger nå fast i siden.
+
+Stilen er den samme som før, bare mer gjennomført. Bytter du tema, blir
+alt dette borte. Har telefonen «Reduser bevegelse» på, står alt stille.
+
+
+NYTT I VERSJON 9.9.5 – TALESØKET LYTTER TIL DU ER FERDIG
+Tydelig opptak
+- Trykk på mikrofonen: du hører et lyst «pling», kjenner et lite dunk
+  (Android og nyere iPhone), og ser en rød «TAR OPP»-merkelapp med en
+  pulserende mikrofon og lydstreker som beveger seg når den hører deg.
+- Den kutter deg ikke lenger av etter første pause. Den lytter til du
+  sier «ferdig», trykker på mikrofonen eller «Søk», eller er stille i
+  4–5 sekunder. Da teller den ned «Søker om 3 …» så du rekker å si mer.
+- Stopper telefonen opptaket selv, starter Rørkassa det igjen med en gang.
+
+Mange deler på én gang
+- Si delene etter hverandre. Si «neste» eller «og» mellom dem, eller ta
+  en liten pause. Hver del dukker opp i en liste mens du snakker, med
+  antall og det du faktisk sa. Trykk × for å fjerne en del, eller si
+  «angre».
+- Når du er ferdig, søker den opp første del. Nederst på skjermen ligger
+  en linje med «Del 1 av 4» og en stor «Neste del»-knapp. Den blir
+  liggende mens du blar i treffene.
+- Trykk «+ Jobb» på riktig treff: delen merkes «Lagt i jobben» med
+  antallet du sa (for eksempel 2 stk eller 6 m), og «Neste del» lyser grønt.
+- Trykk «Del 2 av 4» for å se hele listen og hoppe rett til en del, eller
+  «Si flere deler» for å legge til mer. «Ferdig» på siste del åpner jobben.
+- Listen huskes i 12 timer, også om telefonen laster siden på nytt.
+
+Tåler feilhørte ord
+- «Kopper», «cover» og «kober» blir kobber, «ventil til bakslag» og
+  «bakslagsventil» blir tilbakeslagsventil, «mesing» blir messing,
+  «sikkerhets ventil» blir sikkerhetsventil, «peks» blir PEX, og så
+  videre. Ord som ligger nær et rørleggerord rettes automatisk.
+- Gir søket ingen treff, prøver Rørkassa en enklere variant selv (uten
+  materiale, så uten mål) og sier fra: «Ingen treff på … Viser …».
+
+Bestill med stemmen (bilen)
+- Samme lyd, vibrasjon og «TAR OPP»-merke. Tåler også at telefonen sender
+  samme setning flere ganger.
+- «Velg riktig del»-linjen for deler sagt i bilen ligger nå også fast
+  nederst mens du blar.
+
+
+NYTT I VERSJON 9.9.4 – ANIMASJONER PÅ ALT DU TRYKKER PÅ
+Trykk
+- Alle knapper, faner, kort og lenker gir svar med en gang: de krymper
+  litt når du trykker og spretter tilbake når du slipper, med en myk
+  bølge fra der fingeren eller musa traff. Virker likt på PC, iPhone og
+  Android. Ruller du i stedet for å trykke, skjer det ingenting.
+- Små knapper krymper litt mer, store kort bare litt, så det kjennes likt.
+- På PC løfter knapper og kort seg litt når musa er over, og
+  produktbildene zoomer forsiktig inn.
+
+«+ Jobb»
+- Delen du legger til flyr i en bue ned i Jobber-fanen (på PC: opp i
+  menyen til venstre). Ikonet tar imot den og tallet spretter.
+
+Sider og lister
+- Når du bytter side glir den nye siden inn fra den kanten du går mot
+  (frem til høyre, tilbake fra venstre). Det samme når du åpner og
+  lukker en jobb.
+- Søketreff, jobber og deler kommer inn én etter én. Nye linjer i en
+  jobb lyser kort opp så du ser hva som kom til.
+- Bilder toner fram i stedet for å smelle inn. Mens søket laster
+  glir en lysstripe over plassholderne.
+- Summer og antall spretter litt når de endrer seg.
+- Vinduer åpner mykt. På mobil glir Ny jobb, plukklisten og
+  julekalenderen opp nedenfra.
+- Meldingen nederst spretter opp og glir ut igjen.
+- Bytter du tema eller lys/mørk, glir fargene over i stedet for å blinke.
+- Nedtellingen til jul teller opp første gang du ser den.
+
+Vibrasjon
+- Et lite dunk i hånda på + og −, «+ Jobb», menyen, avkrysninger og
+  julekalenderen. Virker på Android og på iPhone med iOS 18 eller nyere.
+- Kan skrus av under Innstillinger → Tema (vises bare på telefon og
+  nettbrett).
+
+Søket hopper ikke lenger
+- Trykker du Søk, havner du øverst i treffene. Før kunne siden rulle
+  for langt og vise slutten av listen. I dag-panelet og Fagguiden
+  flytter seg under treffene så snart du skriver.
+
+Rolig modus
+- Har telefonen «Reduser bevegelse» (iPhone) eller «Fjern animasjoner»
+  (Android) på, skrus alle animasjonene av automatisk.
+
+
+NYTT I VERSJON 9.9.3 – KOSELIG JUL, JULEKALENDER OG MØRK SKJERM
+Mørk skjerm som standard
+- Nye besøkende får mørk visning. Den kan byttes under Innstillinger →
+  Visning (Lys, Mørk eller Følg enheten). Valget huskes på enheten.
+
+Koselig jul (nytt standardtema)
+- Skogsgrønn bakgrunn med snø som faller, julerødt toppfelt med gullbord,
+  granbar med kristtorn, røde bær og julekuler langs kanten, varme julelys
+  som blinker, store kristtornblader i hjørnene og en julekule som svinger.
+- Når du scroller, titter en rørlegger-snømann (med hjelm og rørtang), en
+  pepperkakemann (med kobberbend) og en nisse (med rørleggerspy) fram fra
+  siden – én om gangen, og de vinker. De forsvinner når du slutter å scrolle.
+- Nedtelling på «I dag»: «33 dager til julaften» med en pepperkakemann og en
+  ny morsom linje hver dag.
+- De andre temaene finnes fortsatt under Innstillinger → Visning.
+
+Julekalender
+- Knappen «Julekalender» i nedtellingen (eller adressen …/#kalender).
+- 24 luker med rørleggervitser. Lukene er låst til 1. desember – man kan se
+  dem og trykke på dem, men de rister og sier når de åpnes. Fra 1. desember
+  åpnes én ny luke hver dag. Trykk «Vis svaret» for poenget. Luke 24 er en
+  julehilsen fra Torbjørn & Magnus. Åpnede luker huskes på enheten.
+
+Tips om hjemskjermen
+- På mobil (Safari og Chrome) står «Legg Rørkassa på hjemskjermen» øverst på
+  «I dag», med steg for steg (Del → «Legg til på Hjem-skjerm» → «Legg til»).
+  På Android kommer Chromes egen «Legg til»-knapp der det går.
+- Vises ikke når Rørkassa allerede er åpnet fra hjemskjermen eller i
+  App Store-appen. «×» skjuler tipset i 14 dager, «Ferdig» skjuler det for godt.
+
+
+NYTT I VERSJON 9.9.2 – BESTILL MED STEMMEN (FOR BILEN)
+- Ny knapp «Bestill med stemmen» på «I dag» og «Snakk inn deler» i
+  materiallisten. Trykk én gang og si delene etter hverandre:
+  «Kuleventil halvtomme» – «neste» – «to bend 22 millimeter» – «neste» –
+  «seks meter kobberrør 22» – «ferdig».
+- Kodeord: «neste» (eller en liten pause) = ny del, «angre» = fjern siste,
+  «ferdig» = legg alt i jobben. Antall og meter forstås («to», «seks meter»).
+- Delene vises med stor skrift mens du snakker, og telefonen sier
+  «3 deler er lagt i jobben» når du er ferdig.
+- Linjene merkes «Sagt i bilen». Når du står stille: trykk «Finn delen»,
+  så søker Rørkassa. Trykk «+ Jobb» på riktig treff, så byttes linjen ut med
+  riktig del (med NRF og bilde) og antallet blir med.
+- Der talegjenkjenning ikke finnes (f.eks. i App Store-appen), kommer et
+  tekstfelt: trykk på mikrofonen på tastaturet og si delene.
+- Husk: telefonen i holder. Ikke les eller trykk mens du kjører.
+
+
+NYTT I VERSJON 9.9.1 – FÆRRE BOBLER OG FEM 80-TALLS JULETEMAER
+Færre bobler
+- Skjemafelt har ikke lenger boks rundt seg, bare en tynn strek under
+  (som på papir). Store tekstfelt har en myk flate.
+- Dato og klokkeslett går ikke lenger utenfor kanten på iPhone.
+- Sekundærknapper er myke flater uten ramme. Små valg som «Vanlig dag»,
+  «Som forrige» og søkeeksemplene (Kobber, Bend 45 110 …) er nå tekst.
+- Merkelapper som «Aktiv materialliste» og «Grossist» er farget tekst, ikke
+  piller. Fagområdene og kildene i søket har ikke rammer lenger.
+
+Fem 80-talls juletemaer (Innstillinger → Visning → Fargetema)
+1. Last Christmas – pastell ski-hytte: rosa-lilla-blå himmel, snøfjell i
+   toppen, genserbord med snøfnugg og pastell julelys.
+2. Neon-jul – synthwave: lilla natt med stjerner og neonrutenett,
+   solnedgangssol bak Torbjørn & Magnus, neonstriper og lys som gløder.
+3. Memphis-jul – mintgrønn topp med 80-tallsformer, sjakkrutebord,
+   rosa bakgrunn med konfetti-former og harde svarte skygger.
+4. VHS-jul – videokassett: skannlinjer, fargestriper (testbilde),
+   logo med fargeforskyvning og «▶ PLAY».
+5. Arcade-jul – 8-bit: pikselsnø, rød/grønn pikselkant, firkantede lys som
+   blinker, pikseltre ved «I dag» og overskrifter i spillskrift.
+- Alle har nisseluer på Torbjørn & Magnus og nedtelling til julaften.
+- Last Christmas er standard for alle som ikke har valgt tema selv.
+
+
+NYTT I VERSJON 9.9 – JUL, «I DAG», TALESØK, PLUKKLISTE OG PDF
+Fargetemaer (Innstillinger → Visning → Fargetema)
+- Jul – Last Christmas er standard for alle nå: rød bakgrunn med snøfnugg,
+  lusekofte-bord under toppfeltet, julelys som blinker, nisseluer på
+  Torbjørn & Magnus og nedtelling til julaften på «I dag».
+- Andre valg: 80-tall (solnedgang og neon), Fjord (blått), Lys (rolig) og
+  Klassisk grønn (slik det var). Valget huskes på enheten.
+- Bytt standard: i index.html (øverst) og app.js står standardtemaet.
+  Standard er nå 'jul-ski' (Last Christmas). Bytt til 'lys' etter jul hvis
+  du vil.
+
+«I dag» på startsiden (Varesøk)
+- Aktiv jobb med bilder, antall deler og sum, og knappen «+ Ny jobb».
+- Klokka: «Start» rett fra startsiden, eller se hvor lenge den har gått.
+- Siste notat med hvor mye som er krysset av.
+- Første gang: «Lag din første jobb» og 1-2-3 slik kommer du i gang.
+- «Ny jobb»: skriv navn eller trykk et forslag (Bad, Kjøkken, Bytte bereder
+  …), valgfritt kunde/adresse. Delene du legger til havner i den jobben.
+- «I dag» skjules mens du har et søk, så treffene kommer høyt opp.
+
+Talesøk – for bilen (idé fra Ole Tobias)
+- Trykk «Si hva du trenger» eller mikrofonen i søkefeltet og snakk, f.eks.
+  «Jeg vil ha en halvtommes tilbakeslagsventil i messing». Rørkassa gjør
+  det om til et søk: 1/2" tilbakeslagsventil messing.
+- Skjønner tommer (halvtommes, trekvart, en tomme, fem kvart …), millimeter,
+  grader og tall som ord. Sier du «og», kommer resten som egne knapper
+  («Du sa også: bend 22 mm»).
+- Bruker talegjenkjenningen i telefonen (Safari/Chrome). Der den ikke finnes,
+  ber Rørkassa deg bruke mikrofonen på tastaturet.
+- Husk: telefonen i holder, og ikke se på skjermen mens du kjører.
+
+Antall rett i søketreffet
+- Etter «+ Jobb» blir knappen til − 2 stk +. Går du ned til 0, tas delen ut
+  av jobben og knappen blir «+ Jobb» igjen.
+- Grønt «+1» som spretter opp når du øker, rødt «−1» når du minsker. I
+  materiallisten går antallet aldri under 0 – den rister og blir rød.
+- Jobber-fanen viser hvor mange deler den aktive jobben har, og tallet
+  hopper når du legger til noe.
+
+Sammenlign grossister
+- Finnes samme NRF hos flere grossister, vises delen én gang med «Også hos:
+  Brødrene Dahl ↗». Under «Endre» i jobben velger du «Bestill fra».
+
+Plukkliste (handleliste-modus)
+- Knappen «Plukkliste» i materiallisten. Stor tekst, store avkrysningsbokser
+  (fungerer med hansker), bilder, gruppert per grossist og en stolpe som
+  viser hvor mye som er plukket. Skjermen holdes våken mens den er åpen.
+
+Rør i stenger
+- Rør i meter (kobber, stål, rustfritt osv.) viser «3 stenger à 5 m» ved
+  antallet, i bestillingen, utskriften, PDF-en og teksten du kopierer.
+  Stanglengden kan endres under «Endre» (3–6 m eller «Ikke stenger»).
+
+Bestilling som PDF
+- «Send som PDF» i Bestilling (alle grossister) eller «PDF» per grossist.
+  PDF-en har bilde, navn, nummer, antall og en avkrysningsrute per del.
+  På iPhone: «Send på SMS / e-post» åpner delingsmenyen. Ellers «Lagre».
+- Bildene hentes via Netlify (ny linje i _redirects for Heidenreich sine
+  bilder). Bilder som ikke kan hentes, blir en tom rute.
+- Bruker pdf-lib (MIT-lisens) i mappen vendor/pdf-lib.
+
+Ingen endringer i databasen. Last opp hele mappen som vanlig.
+
+
+NYTT I VERSJON 9.8 – REN OG ROLIG VISNING, BILDER I BESTILLINGEN
+Utseendet
+- Hele nettsiden har fått et renere utseende: hvit bakgrunn, tynne
+  skillelinjer og god luft. De grønne boksene og de runde boblene rundt
+  alt er borte. Fargene er de samme (grønn og oransje).
+- Større tekst overalt. All tekst som var 8–11 px, er nå minst 12–13 px,
+  og vanlig tekst er 15–16 px. Du skal ikke trenge å myse.
+- Varesøk: søkefeltet ligger øverst, og treffene kommer rett under.
+  Reklamekortet («Mindre leting. Mer gjort.»), tallene og «Arbeidsbenken»
+  er tatt bort fra Varesøk. Fagområdene er små knapper, og flyttes under
+  treffene når du har søkt. Eksempelknappene skjules når du har treff.
+- Søketreffene er en ryddig liste: bilde, leverandør og merke, navn,
+  NRF og knappene «+ Jobb», Lagre og Bygg. Det får plass til nesten
+  dobbelt så mange treff på skjermen som før.
+- Leverandørene øverst i treffene er én rad med små merker i stedet for
+  sju store bokser. Filtrene er én linje («Vis filtre»).
+- På mobil er kortene byttet ut med rolige seksjoner med en tynn strek
+  mellom. På PC har kortene tynn ramme og ingen skygge.
+- Toppfeltet og menyen nederst er lettere. Torbjørn & Magnus er med som
+  før, litt mindre.
+
+Bilder av delene – som på Symbrio
+- Materiallisten i jobben viser nå hver del som én rad med bilde, navn,
+  NRF/varenummer og leverandør, antall med − og +, og sum. Trykk «Endre»
+  for NRF, enhet, innpris, påslag og «Fjern linjen». Trykk på bildet for
+  å se det stort.
+- Når du legger en del i jobben fra Varesøk eller Mine varer, lagres
+  bildet, produktlenken og leverandøren på linjen.
+- Linjer med NRF som mangler bilde (f.eks. skrevet inn for hånd eller fra
+  Notater), får bildet hentet automatisk fra Heidenreich eller Brødrene
+  Dahl når du åpner jobben. Endrer du NRF, hentes nytt bilde.
+- «Bestilling» (per grossist og leverandør) viser alle linjene med bilde,
+  navn, nummer og antall. E-post til ordrekontoret ligger bak «Legg til
+  e-post …», så kortet blir kortere.
+- Ny knapp «Skriv ut med bilder»: en bestillingsliste med bilde, nummer,
+  antall og en avkrysningsrute per del – fin å ta med til disken hos
+  grossisten, eller lagre som PDF.
+- Mine jobber viser små bilder av delene i hver jobb.
+- På mobil kommer jobbsiden i denne rekkefølgen: jobbnavn, materialliste,
+  bestilling, sammendrag, deling, bilder, arbeid og til slutt «Administrer».
+  Kunde, dato og adresse står på én linje under jobbnavnet – trykk
+  «Endre» for å fylle inn.
+
+Teknisk
+- Nytt stilark ren.css lastes sist og legger seg over de gamle. Vil du
+  tilbake til det gamle utseendet, sletter du linjen med ren.css i
+  index.html.
+- Ingen endringer i databasen. Last opp hele mappen som vanlig.
+
+
+NYTT I VERSJON 9.7 – SLETT KONTOEN MIN
+- Innstillinger → Konto: ny knapp «Slett kontoen min». Brukeren skriver SLETT
+  for å bekrefte, og kontoen slettes for godt. Apple krever dette for apper
+  der man kan lage bruker.
+- Det slettes på samme måte som når du sletter en bruker i Admin: brukeren,
+  profilen og push-varslene forsvinner. Aktivitet og IP-adresser beholdes,
+  slik personverninfoen sier. Jobber og timer blir liggende på enheten.
+- Du får et varsel på telefonen når noen sletter kontoen sin.
+- Super admin (deg) får ikke knappen, så du kan ikke stenge deg selv ute.
+- Databasen er allerede oppdatert (funksjonen rk_delete_my_account).
+  Du trenger bare laste opp denne mappen.
+
+
+NYTT I VERSJON 9.6 – KLAR FOR RØRKASSA-APPEN (APP STORE)
+- Nettsiden kjenner nå igjen når den åpnes i Rørkassa-appen fra App Store.
+  Appen henter siden fra rorkassa.net, så alt du laster opp til Netlify
+  kommer automatisk i appen også.
+- Innstillinger → Lagring og sikkerhetskopi: i appen står det «Åpnet i
+  Rørkassa-appen. Her blir dataene liggende til du sletter appen.» i stedet
+  for advarselen om Safari.
+- Aktivitet: besøk fra appen telles sammen med «Fra hjemskjerm», og enheten
+  vises som «iPhone · Rørkassa-appen».
+- Varsler på telefonen (admin): push-varsler virker ikke i appen ennå. Der
+  står det at du skal slå dem på i Hjem-skjerm-versjonen fra Safari.
+- På nettsiden og i Hjem-skjerm-versjonen er alt som før.
+
+
+NYTT I VERSJON 9.5 – SNAKK INN OG LES OPP I NOTATER
+Snakk inn (tale til tekst)
+- I et notat: trykk «Snakk inn punkter» og si delene, f.eks. «to stykk
+  bend 22», pause, «kuleventil 15 millimeter». Hver pause eller ordet
+  «neste» blir et nytt punkt i sjekklisten. Trykk «Ferdig» når du er ferdig.
+- Tall og enheter ryddes: «to stykk» → «2 stk», «15 millimeter» → «15 mm»,
+  «meter» → «m», «tommer» → ".
+- «Snakk inn» ved Notater-feltet skriver fritt inn i notatteksten.
+- Første gang spør telefonen om lov til å bruke mikrofonen – trykk Tillat.
+- Talegjenkjenningen gjøres av telefonen/nettleseren (Apple eller Google),
+  ikke av Rørkassa. Den trenger nett.
+- Virker i Safari på iPhone og i Chrome. Der det ikke virker, står det et
+  tips om å bruke mikrofonen på tastaturet i stedet.
+
+Les opp (tekst til tale)
+- «Les opp det som mangler» leser punktene som ikke er krysset av – fint
+  når du står på lageret eller i bilen. «Les opp hele notatet» leser alt.
+- Bruker norsk stemme på telefonen. «2 stk» leses som «2 stykk», «15 mm»
+  som «15 millimeter».
+
+
+NYTT I VERSJON 9.4 – «SISTE NYTT» OG «KOMMER SNART»
+- Nytt vindu «Nytt og kommer snart» med to faner. Åpnes fra menyen
+  («Nytt og kommer snart», med tall for nye saker), fra lenken nederst på
+  siden, fra kortet på Varesøk eller med adressen …/#nytt.
+- Nye saker vises som et kort rett under søkefeltet på Varesøk, til man har
+  lest dem eller trykket «Skjul».
+- Du (super admin) skriver sakene selv: åpne vinduet, velg fane og trykk
+  «+ Skriv en nyhet» / «+ Skriv noe som kommer». Du kan endre og slette,
+  skjule en sak for andre («Vis for alle» av), og merke «Kommer snart»-saker
+  som «Ferdig». Bare du ser skrive-knappene.
+- Nederst i vinduet: «Savner du noe? Gi tilbakemelding».
+- Tre saker om det siste som er laget (deling og bilder, søket øverst,
+  tilbakemelding) er lagt inn fra start. Endre eller slett dem som du vil.
+- Database (allerede lagt inn): tabellen rk_news og funksjonene
+  rk_list_news, rk_save_news og rk_delete_news.
+
+
+NYTT I VERSJON 9.3 – MÅNEDSOPPSUMMERING OG HVOR FOLK ER FRA
+Månedsoppsummering
+- Ny fane «Måned» under Innstillinger → Aktivitet. Bla mellom månedene.
+  Viser besøk og tid i bruk (med endring fra forrige måned), personer med
+  bruker og gjester, nye brukere og gjester, travleste dag, mest søkt, søk
+  uten treff, hva siden ble brukt til og hvor folk er fra.
+- Tabellen «Hvem som åpnet Rørkassa»: hver person, hvor mange ganger de
+  åpnet siden, hvor mange dager, tid i bruk og sted.
+- Den 1. hver måned kl. 08 (norsk vintertid) får du et push-varsel med
+  oppsummeringen av måneden som er ferdig, f.eks. «412 besøk av 37 personer
+  (+37 % fra september) …». Trykk på varselet for å åpne hele oppsummeringen.
+  Du må ha slått på «Varsler på telefonen» (Innstillinger → Brukere
+  og engangskoder) på telefonen din.
+
+Hvor folk er fra
+- Hver IP-adresse slås opp til land, fylke, by og kommune, og nettleverandør
+  (f.eks. «Bergen (Vestland) · Norge · Telia Norge AS»). Det skjer
+  automatisk hvert 10. minutt.
+- Vises ved hver IP-adresse for brukere og gjester, på «Samme IP», og som
+  «Hvor folk er fra» (personer per kommune/by og per land) på Oversikt og
+  i månedsoppsummeringen.
+- Stedet er omtrentlig. Mobilnett (Telenor, Telia, Ice) viser ofte en
+  annen by enn der personen faktisk er – gjerne Oslo. Hjemme- og jobbnett
+  er som regel mer riktig. Kommune finnes bare for norske adresser.
+- Personverntekstene sier nå også at omtrentlig sted lagres.
+
+Varsler: «Mulig samme person» og månedsoppsummeringen går nå bare til deg
+(super admin), ikke til andre admins.
+
+Database (allerede lagt inn): tabellen rk_ip_geo, funksjonene
+rk_month_report, rk_month_push og rk_geo_pending, edge-funksjonen «ipsted»
+og to tidsstyrte jobber (pg_cron): «rk-ipsted» hvert 10. minutt og
+«rk-maanedsrapport» den 1. hver måned.
+
+
+NYTT I VERSJON 9.2 – IP-ADRESSE OGSÅ FOR GJESTER
+- Gjester (uten bruker) får nå også IP-adressen lagret, med enhet og når
+  de var inne. Under Aktivitet → Gjester trykker du på en gjest for å se
+  IP-adresser, søk og hva de bruker Rørkassa til.
+- «Samme IP-adresse – brukere og gjester» viser nå både brukere og gjester
+  som har brukt samme IP, merket «Bruker» eller «Gjest».
+- Push-varselet «Mulig samme person» kommer fortsatt bare når to brukere
+  med innlogging deler IP (ellers ville det kommet for mange varsler).
+- Personverntekst vises nå også når man skriver navnet sitt som gjest og
+  under Konto for gjester.
+- IP-adressene slettes ikke automatisk. Gjester som var inne før denne
+  versjonen, får IP lagret neste gang de åpner Rørkassa.
+- Database: ny tabell rk_guest_ips (allerede lagt inn).
+
+
+NYTT I VERSJON 9.1 – AKTIVITET, BILDER PÅ JOBBEN OG DELING AV JOBBER
+Aktivitet (bare du som super admin ser den)
+- Innstillinger → «Aktivitet på nettsiden», øverst. Velg 7, 30 eller 90 dager.
+- Oversikt: besøk, antall personer, tid i bruk, antall søk, hvor mange som
+  bruker hjemskjermikonet, besøk per dag og hva siden brukes til (sider og
+  knapper: legg i jobb, kopier bestilling, kalkulatorer, timeføring osv.).
+- Søk: hva folk søker etter, hvor mange som søkte, og «Søk uten treff» –
+  deler folk ikke fant. Bare det ferdige søket telles («kob», «kobb» og
+  «kobber» blir ett søk).
+- Brukere og IP: for hver innlogget bruker ser du IP-adresser (med enhet,
+  f.eks. «iPhone · Safari»), første og siste gang, antall besøk, tid i bruk,
+  hva de søker etter og hva de bruker Rørkassa til.
+- «Samme IP-adresse på flere kontoer» viser kontoer som har brukt samme IP.
+  Du får også push-varsel «Mulig samme person» første gang det skjer.
+  NB: Samme IP betyr ikke alltid samme person – folk på samme jobb-nett,
+  hjemme-nett eller mobilnett kan dele IP. Se også på når kontoene ble laget.
+- IP-adressene slettes ikke automatisk.
+- Dine egne besøk telles ikke.
+- Personvern: Ved innlogging, ny bruker og under Konto står det nå at IP,
+  tidsbruk og hva man bruker Rørkassa til lagres, hvorfor, og at bare
+  eieren ser det. (IP-adresser er personopplysninger etter GDPR, så folk
+  skal få vite dette.)
+
+Bilder på jobben
+- Ny boks «Bilder» i hver jobb: «Ta bilde eller legg til fra telefonen».
+  Opptil 30 bilder per jobb. Bildene gjøres mindre (maks 1600 px).
+- Trykk på et bilde for å se det stort, bla, skrive et notat («Stoppekran
+  under vasken»), lagre det på telefonen eller slette det.
+- Bildene lagres på enheten (ikke i sikkerhetskopi-filen). Sletter du
+  jobben, slettes bildene også.
+
+Del jobb med en kollega
+- I jobben: «Del jobben med en kollega» → velg om priser/timer og bilder
+  skal være med → «Lag delingslenke». Kopier, eller send med SMS/e-post.
+- Den som åpner lenken, ser hva som er delt og trykker «Legg til i mine
+  jobber». De får sin egen kopi med deler og bilder – og trenger ikke bruker.
+- Lenken virker i 30 dager. Endringer etterpå deles ikke automatisk.
+
+Database (Supabase, allerede lagt inn): tabellene rk_sessions, rk_events,
+rk_user_ips, rk_ip_alerts og shared_jobs, og funksjonene rk_hit,
+rk_activity, rk_share_job og rk_get_shared_job.
+
+
+NYTT I VERSJON 9.0 – DU SER AT SØKET ER OPPDATERT
+- Rett under søkefeltet vises nå status mens du skriver: «Søker etter …»
+  med fremdriftsstrek og hvor mange av kildene som er ferdige.
+- Når søket er ferdig: «✓ 42 treff for «kobber» · oppdatert 14:46» med
+  knappen «Vis treff ↓». Linja blinker grønt, og trefflista får en grønn
+  ramme et øyeblikk, så du ser at den er ny.
+- Trykker du Søk/Enter eller et eksempel, ruller siden ned til treffene.
+- Svarer ingen leverandører, står det tydelig, med «Prøv igjen».
+
+
+NYTT I VERSJON 8.9 – SØKET HELT ØVERST, FILTRE SOM KAN SKJULES
+- På Varesøk ligger søkefeltet (med Delsøk/Behovssøk, eksempler og
+  «Ta bilde») nå helt øverst, rett under toppmenyen. Overskriften,
+  fagområdene og det grønne reklamekortet kommer under.
+- «Finn riktig del»-filtrene har en knapp «Vis filtre / Skjul filtre».
+  Står det et tall på knappen, er så mange filtre i bruk.
+  Valget huskes på enheten. Første gang er filtrene skjult på mobil
+  og åpne på PC.
+
+
+NYTT I VERSJON 8.8 – TILBAKEMELDING OG VURDERING
+- Nederst på hver side står «Hva synes du om Rørkassa?» med knappen
+  «Gi tilbakemelding». Den ligger også øverst i sidemenyen på PC.
+- Skjemaet har stjerner (1–5), «Hva er bra, og hva kan bli bedre?»,
+  «Hva bør vi legge til?» med forslag man kan trykke på, navn (fylles inn
+  automatisk) og e-post/mobil hvis de vil ha svar.
+- Etter at noen har brukt Rørkassa på tre forskjellige dager, kommer et lite
+  spørsmål nederst på skjermen: «Gi tilbakemelding», «Senere» (spør igjen om
+  3 uker) eller «Ikke spør igjen». Har de sendt, spørres de ikke på 4 måneder.
+- Direkte lenke du kan dele: rorkassa.net/#tilbakemelding
+- Uten nett lagres tilbakemeldingen på telefonen og sendes neste gang.
+- Admin ser alt under Innstillinger → Brukere og engangskoder →
+  «Tilbakemeldinger», med «Ny»-merke og «Merk som lest». Super admin kan slette.
+- Du får push-varsel «Ny tilbakemelding ★★★★» på telefonen (høyst 20 per døgn).
+- Teknisk: tabellen feedback og funksjonene rk_send_feedback, rk_list_feedback,
+  rk_feedback_read og rk_feedback_delete ligger allerede i Supabase-prosjektet
+  «rorkassa». Tak mot spam: 8 per person og 300 totalt per døgn.
+
+
+NYTT I VERSJON 8.7 – ÅPEN FOR ALLE, BILDESØK, NOTATER OG STØRRE TREFF
+ÅPEN UTEN INNLOGGING – MEN MED NAVN
+- Alle kan bruke Rørkassa uten å logge inn. Søk, jobber, timer, notater,
+  verktøy og fagguide virker som før, og alt lagres på enheten.
+- Den som ikke har bruker, må skrive navnet sitt første gang («Velkommen til
+  Rørkassa»). Navnet lagres på enheten og sendes én gang per dag til
+  Supabase sammen med en tilfeldig enhets-id. Navnet kan endres under
+  Innstillinger → Konto.
+- Admin ser alle gjestene under Innstillinger → Brukere og engangskoder →
+  «Gjester uten bruker»: navn, sist brukt og antall dager. Super admin kan
+  slette en gjest. Én linje per telefon eller PC.
+- Innlogging er et valg: personknappen øverst til høyre, eller
+  Innstillinger → Konto → «Logg inn» / «Ny bruker». På innloggingsskjermen
+  er det en knapp «Fortsett uten å logge inn».
+- Ny bruker trenger fortsatt engangskode. Admin og Brukere og engangskoder
+  virker som i 8.6.
+- Ny: «Har du ikke engangskode? Be om en» under Ny bruker. Personen skriver
+  navn, e-post og eventuelt mobil. Forespørselen vises øverst i admin
+  («Vil ha engangskode»). «Lag kode» lager en kode låst til e-posten, og gir
+  knappene Send SMS og Send e-post med ferdig melding.
+
+VARSLER PÅ TELEFONEN (admin)
+- Du får varsel når noen ber om engangskode, når noen lager bruker, og når
+  en ny gjest skriver navnet sitt. Trykk på varselet for å åpne admin.
+- Slå på: åpne Rørkassa fra Hjem-skjermen på iPhonen (iOS 16.4 eller nyere),
+  logg inn, gå til Innstillinger → Brukere og engangskoder → «Slå på varsler
+  på denne enheten» og trykk Tillat. Trykk «Send testvarsel» for å prøve.
+- Det virker også på PC (Chrome, Edge, Safari). Slå på på hver enhet.
+- Tak mot spam: høyst 40 gjestevarsler, 30 kodeforespørsler og 40 nye brukere
+  per døgn. Hver gjest varsles bare første gang.
+- Teknisk: varslene sendes som web push fra Supabase-funksjonen «varsle».
+  Databasen legger varselet i notify_queue og kaller funksjonen (pg_net).
+  Den private nøkkelen ligger i Supabase Vault (rk_vapid_jwk), den offentlige
+  i auth-config.js. sw.js viser varselet på telefonen. Funksjonen ligger i
+  Supabase under Edge Functions → varsle.
+- Logger du ut, blir du i appen uten innlogging. Sperrede brukere logges ut,
+  men kan bruke appen uten innlogging.
+
+FINN DELEN MED BILDE (krever innlogging)
+- På Varesøk: kameraknappen i søkefeltet, eller «Vet ikke hva delen heter?
+  Ta bilde». Ta bilde eller velg fra bilder. Opptil 3 bilder fra ulike vinkler.
+- Rørkassa svarer med hva delen trolig er (opptil 4 forslag med
+  sannsynlighet), størrelse og hvor sikker den er, materiale, tilkobling,
+  merke og merking som kan leses. Lignende deler fra grossistene søkes opp
+  med en gang og vises under. «Slik blir du sikker» sier hva du bør måle.
+- Tips: legg en tommestokk, skyvelære eller et bankkort ved siden av delen,
+  og ta et nærbilde av merkingen.
+- «Mål med skyvelære»: skriv utvendig mål i mm, så vises nærmeste
+  standardstørrelse (kobber, PEX, komposittrør, gjenger, stålrør, avløp).
+  Dette virker også uten innlogging og uten nett. Målet sendes med til AI-en.
+- Bildet gjøres mindre på telefonen og sendes via Supabase-funksjonen
+  «finn-del» til Claude (Anthropic). Bildene lagres ikke.
+- Hver innlogget bruker kan gjøre 40 bildesøk per dag (kan endres).
+  Mislykkede søk telles ikke.
+
+SLIK SLÅR DU PÅ BILDESØKET (én gang)
+1. Lag en API-nøkkel hos Anthropic: https://console.anthropic.com
+   → API Keys → Create Key. Legg inn kreditt under Billing.
+   Hvert bildesøk koster litt; se prisene hos Anthropic.
+2. Supabase → prosjektet rorkassa → Edge Functions → Secrets
+   (https://supabase.com/dashboard/project/jzeulqqbkdnausbhzhmt/functions/secrets)
+   Legg til: ANTHROPIC_API_KEY = nøkkelen fra punkt 1.
+3. Valgfritt i samme liste:
+   PHOTO_DAILY_LIMIT = antall bildesøk per bruker per dag (standard 40)
+   ANTHROPIC_MODEL   = annen modell (standard claude-sonnet-5-5)
+- Funksjonen «finn-del» og tabellen photo_usage er allerede lagt inn i
+  Supabase (Edge Functions → finn-del). Ingenting av dette lastes opp til
+  Netlify.
+- Mangler nøkkelen, sier bildesøket «Bildesøket er ikke slått på ennå».
+
+NOTATER MED SJEKKLISTE
+- Ny fane «Notater» i menyen. Skriv det du trenger uten å søke opp hver
+  del: «2 stk bend 22», «kuleventil 15», «3 m kobberrør 22».
+- Trykk på ruten for å krysse av. «Lim inn mange linjer på en gang» gjør
+  hver linje til et punkt. Lim du inn flere linjer i «Legg til»-feltet,
+  blir de også egne punkter.
+- Kopier hele notatet med sjekklisten (☐ og ☑) til SMS eller e-post, eller
+  bare det som ikke er krysset av. «Kopier alle notater» på oversikten
+  kopierer alle notatene. «Del» åpner delingsmenyen på telefonen.
+- Forstørrelsesglasset på et punkt søker opp delen hos grossistene.
+- «Legg i en jobb» gjør punktene til linjer i materiallisten. Antall og
+  enhet leses fra starten av linjen («2 stk», «3 m»).
+- Fest viktige notater øverst. Søk i notatene.
+- Notatene lagres på enheten (rorkassa.notater.v1) og er med i
+  sikkerhetskopien under Innstillinger.
+
+STØRRE SØKETREFF
+- Større produktbilder, tekst, NRF-knapp og knapper i søketreffene.
+- På mobil ligger knappene (Bygg, Lagre, + Jobb) på egen rad under delen.
+- Størrelsesknapper og varianter er også større.
+
+MENYEN PÅ MOBIL
+- Åtte faner. På mobil vises korte navn: Jobber, Bygg, Verktøy, Oppsett.
+
+NYTT I VERSJON 8.6 – INNLOGGING MED ENGANGSKODE
+- (Fra 8.7 er appen åpen for alle. Innlogging er valgfri.)
+- Rørkassa var låst for alle som ikke var logget inn.
+- Ny bruker: trykk «Ny bruker» og skriv engangskode, navn, e-post og
+  passord (minst 8 tegn). Engangskoden sjekkes i databasen. Den virker
+  én gang og gjelder i 14 dager.
+- Innloggingen bruker Supabase-prosjektet «rorkassa». Adressen og den
+  offentlige nøkkelen står i auth-config.js. Tom url slår av
+  innloggingen.
+- Super admin er tobben77@outlook.com. Den første engangskoden er låst
+  til den e-postadressen og gir rollen super admin.
+- Innstillinger → Konto: se hvem du er logget inn som, endre passord
+  og logge ut. Jobber og timer blir liggende på enheten når du logger
+  ut.
+- Innstillinger → Brukere og engangskoder (bare admin): lag
+  engangskode (valgfritt låst til én e-post), del eller kopier
+  meldingen, slett ubrukte koder, sperr og åpne brukere, gi nytt
+  passord, og slett brukere (bare super admin). Sperring logger
+  brukeren ut på alle enheter.
+- Den som har logget inn én gang, kommer inn også uten nett.
+- Glemt passord: admin gir et nytt passord under Brukere. Lenke på
+  e-post virker først når e-postutsending (SMTP) er satt opp i
+  Supabase.
+
+ÉN INNSTILLING DU MÅ ENDRE I SUPABASE
+- Supabase → prosjektet rorkassa → Authentication → Sign In /
+  Providers → Email: slå AV «Confirm email» og lagre. Direkte lenke:
+  https://supabase.com/dashboard/project/jzeulqqbkdnausbhzhmt/auth/providers
+  Ellers må nye brukere bekrefte e-posten, og Supabase sender bare
+  e-post til medlemmer av Supabase-teamet ditt. Engangskoden er
+  sperren mot fremmede, så bekreftelse trengs ikke.
+- Valgfritt: Authentication → URL Configuration → Site URL:
+  https://rorkassa.net
+
+NYTT I VERSJON 8.5.1 – SIDEN HUSKER BEDRE
+- Rørkassa bruker ikke cookies. På iPhone slettes cookies som lages av
+  nettsiden etter 7 dager, også i Hjem-skjerm-appen. Lokal lagring i
+  Hjem-skjerm-appen blir liggende. Derfor brukes lokal lagring.
+- Rørkassa ber nå nettleseren om fast lagring når det finnes data, så
+  nettleseren ikke sletter jobber og timer når det blir lite plass.
+- Innstillinger → Lagring og sikkerhetskopi viser hvor trygt dataene
+  ligger, og når du sist tok sikkerhetskopi:
+  · Åpnet fra Hjem-skjermen på iPhone: dataene blir liggende.
+  · Åpnet i Safari: iPhone kan slette dataene etter 7 dager uten bruk.
+  · På PC og Android: knapp for å be om fast lagring hvis den mangler.
+- Ingen cookie-banner trengs. Alt som lagres, er det brukeren selv ber
+  om (jobber, timer, tema og filtre), og det er ingen sporing.
+
+NYTT I VERSJON 8.5 – TIMEFØRING OG NYTT HJEMSKJERMIKON
+TIMEFØRING
+- Ny fane «Timer» i menyen. Siden heter Timeføring.
+- Stemplingsklokke: velg jobb og timetype, trykk «Start klokka». Klokka
+  går videre selv om du lukker siden eller låser telefonen. Den vises
+  øverst på alle sider mens den går. Pause og Fortsett trekker pausen
+  fra. Glemte du å starte, retter du «Startet kl.».
+- «Stopp og før» lagrer føringen med fra, til og pause, og åpner den
+  så du kan sjekke og rette.
+- Før timer manuelt: dato, fra–til og pause, eller bare antall timer.
+  Valgfritt: jobb, prosjekt/ordrenr, km og hva som ble gjort.
+  «Vanlig dag» fyller inn arbeidstiden fra innstillingene, og
+  «Som forrige» kopierer forrige føring. Overlapp varsles.
+- Timetyper: Ordinær, Overtid 50 %, Overtid 100 %, Reisetid,
+  Kurs/opplæring og Intern/verksted. Rørkassa regner ikke ut overtid
+  etter tariff. Du velger timetypen selv.
+- Uke- og månedsoversikt med sum per dag, per timetype og per jobb,
+  og normaltid (37,5 t som standard, kan endres).
+- Timelisten kan kopieres, sendes på e-post, skrives ut / lagres som
+  PDF med signaturfelt, eller lastes ned som CSV for Excel.
+- Navn, ansattnummer og e-post til leder legges inn under
+  «Innstillinger for timelisten» nederst på siden.
+- I jobben står timene som er ført på jobben. «Bruk … t som
+  arbeidstimer» legger dem inn i tilbudet. «Før timer på jobben»
+  åpner timeføringen med jobben valgt.
+- Timene lagres i nettleseren på enheten (rorkassa.timer.v1) og er med
+  i sikkerhetskopien under Innstillinger. Ta sikkerhetskopi jevnlig.
+
+HJEMSKJERMIKON
+- Nytt ikon med den nye logoen: rorkassa-ikon-180.png (iPhone),
+  192 og 512 (Android) og en egen maskable-versjon.
+- Ikonet har fått nytt filnavn, slik at iPhone ikke bruker det gamle
+  ikonet den har lagret.
+- manifest.webmanifest gir navn, farge og ikon når siden legges på
+  hjemskjermen på Android.
+- iPhone låser ikonet når siden legges til. For å få det nye ikonet må
+  det gamle fjernes og siden legges til på nytt. Slik gjør du:
+  1. Last opp hele mappen til Netlify.
+  2. Åpne Rørkassa fra det GAMLE ikonet. Gå til Innstillinger og trykk
+     «Last ned sikkerhetskopi». Lagre filen i Filer.
+     (iPhone sletter jobbene som er lagret i hjemskjerm-appen når
+     ikonet fjernes.)
+  3. Slett det gamle ikonet fra hjemskjermen.
+  4. Åpne rorkassa.net i Safari og dra ned for å laste siden på nytt.
+     Trykk Del → «Legg til på Hjem-skjerm».
+  5. Åpne Rørkassa fra det nye ikonet → Innstillinger → «Gjenopprett
+     fra en sikkerhetskopi» og velg filen fra punkt 2.
+  Viser Safari fortsatt det gamle ikonet i punkt 4: Innstillinger →
+  Apper → Safari → Avansert → Nettstedsdata, slett rorkassa.net og
+  prøv igjen.
+
+
+NYTT I VERSJON 8.4 – LOGOER FOR ALLE LEVERANDØRENE
+LOGOER
+- De 104 leverandørene som manglet logo, får nå logo når en grossist har
+  den. Nettsiden leser logofeltet i produktdataene hos Brødrene Dahl,
+  Heidenreich og Ahlsell, i den rekkefølgen, via de samme søkerutene som
+  før. Ingen nye _redirects-regler trengs.
+- Logoen brukes bare når produktet har samme merkenavn som leverandøren,
+  og bare når bildet faktisk kan lastes. Ingen logo gjettes ut fra navnet.
+- Første gang siden åpnes, hentes logoene i bakgrunnen. Det tar et par
+  minutter. Under «Flere leverandører» står det «henter logoer» mens det
+  pågår. Leverandørene flyttes opp til logoflisene etter hvert.
+- Funnene lagres i nettleseren på enheten (rorkassa.logofunn.v1) og sjekkes
+  på nytt etter 30 dager. Leverandører uten logo prøves igjen etter 3 dager.
+- Slutter en lagret logo å virke, vises leverandøren med navn igjen.
+
+ÉN GANG PER LEVERANDØR
+- Hver leverandør vises bare ett sted: som logoflis når logoen finnes,
+  ellers med navn under «Flere leverandører». Aldri begge steder.
+- Leverandører som ingen grossist har logo for, står fortsatt med navn.
+  Send logofilen, så kan den legges inn lokalt i mappen logos.
+
+TORBJØRN OG MAGNUS
+- De tegnede figurene er tilbake øverst og nederst på siden, slik de var
+  i 8.2 (torbjorn-og-magnus.webp og torbjorn-og-magnus-small.webp).
+  Ansiktsbildet fra 8.3 er tatt ut.
+
+RETTET
+- «Furnes Jernnstøperi» er rettet til «Furnes Jernstøperi».
+
+
+
+NYTT I VERSJON 8.3 – GROSSISTER, LEVERANDØRER OG FAVORITTER
+GROSSISTER
+- Grossistene er nå bare Heidenreich, Ahlsell og Brødrene Dahl.
+- ABK-Qviller er flyttet til leverandørene. Det gjelder søkesiden,
+  statusflisene under søket, filteret «Grossist eller leverandør» og
+  bestillingskortet i jobben.
+
+LEVERANDØRER
+- Alle leverandører og merker står nå samlet under «Leverandører»:
+  først Kruge, Tyco, Armatec og ABK-Qviller, deretter merkene med logo
+  i samme slags kort. Merkene uten logo ligger under «Flere leverandører».
+- Den egne «Merker»-overskriften er fjernet. Tyco vises bare én gang.
+- Trykk på Kruge, Tyco, Armatec eller ABK-Qviller for å søke bare der.
+  Trykk på et merke for å se produktene, som før.
+
+FAVORITTER
+- Hver leverandør har en stjerne. Trykk på stjernen for å legge den i
+  favoritter. Stjernen blir oransje. Grossistene har ingen stjerne.
+- Favorittene vises øverst under «Dine favoritter», i rekkefølgen du la
+  dem til. Trykk på stjernen igjen for å fjerne en favoritt.
+- Favorittene lagres i nettleseren på denne enheten
+  (rorkassa.favoritter.v1). De følger ikke med til andre enheter.
+
+
+NYTT I VERSJON 8.2 – NY LOGO OG NYTT ANSIKT
+LOGO
+- Ny logo: et rør med flens og en dråpe under. «Rørkassa» skrives med
+  oransje ø, som i reklamen. Brukes i sidemenyen, toppen på mobil og som
+  nettleserikon.
+- Nytt hjemskjermikon (apple-touch-icon.png) når siden legges til på
+  hjemskjermen på iPhone.
+
+FORSIDEN
+- Søkefeltet har fått reklamens drakt: mørk grønn flate, «Mindre leting.
+  Mer gjort.», leverandørene som brikker og røret med dråpen.
+- Søk-knappen er oransje. Behovssøket virker som før.
+
+TORBJØRN OG MAGNUS
+- De tegnede figurene er byttet med bildet av dere fra reklamen, både
+  øverst og nederst på siden. Bildet er klippet fra et skjermbilde.
+  Bytt gjerne inn originalbildet med samme filnavn for skarpere
+  kvalitet (torbjorn-og-magnus-foto.webp, 420 x 350 eller større i
+  samme forhold, og -small-versjonen 240 x 200).
+
+
+NYTT I VERSJON 8
+FAGOMRÅDER PÅ SØKESIDEN
+- Åtte store knapper øverst: Sanitær, Vannbåren varme, Sprinkler, Avløp,
+  Tappevann, Rør og deler, Utvendig VA og Vannbehandling.
+- Trykk på et fagområde for å få knapper for delene i faget, merkene som
+  hører til, og verktøyene og oppslagene i Fagguiden. Et trykk på en
+  delknapp søker med en gang. Valget huskes på enheten.
+
+GROSSISTER OG LEVERANDØRER
+- Grossister: Heidenreich, Ahlsell, Brødrene Dahl og ABK-Qviller.
+  Leverandører: Kruge, Tyco og Armatec. Fordelingen følger hvordan
+  aktørene beskriver seg selv.
+- Søkesiden, statusflisene og filteret «Grossist eller leverandør» viser
+  dem hver for seg.
+
+BESTILLING PER GROSSIST OG LEVERANDØR
+- I jobben finnes kortet «Bestill per grossist og leverandør». Linjene
+  deles etter hvor de kommer fra. Hver bestilling har knappene Kopier,
+  E-post, CSV og Nettbutikk.
+- E-post til ordrekontoret kan lagres per grossist på enheten.
+- CSV-filen har NRF, varenummer, antall, enhet og beskrivelse, skilt med
+  semikolon. Sjekk i nettbutikken om den tar imot fil eller innliming.
+- Linjer med bare NRF havner under «Valgfri grossist». Linjer med Viega-
+  artikkelnummer fra Bygg sammen havner under produsenten og trenger NRF
+  før bestilling.
+
+KVERNPUMPER
+- «Kvernpumper» finnes i sortimentsmenyen og under Sanitær og Avløp.
+- Saniflo, Jung Pumpen, Kessel og Homa er lagt til i merkelisten.
+- Behovssøket kjenner igjen «kvernpumpe».
+- Fagguide → Regler og krav → Kvernpumpe: når kvernpumpe kan brukes og
+  hva den kan ta imot (NS-EN 12050-3), Grundfos Sololift2-modellene
+  (datablad) og sikring av pumpeledningen (Tekniske bestemmelser).
+
+LOGOER
+- Flere merkelogoer er ikke lagt inn ennå. Denne økten hadde ikke tilgang
+  til å laste ned bildefiler. Logoene kan legges inn når filene finnes.
+
+NYTT I VERSJON 7 – MONTERINGSHØYDER I KATEGORIER
+- Fagguide har fått fanen «Monteringshøyder», som åpnes først. 22 oppslag
+  i 7 kategorier: Bad, Dusj og badekar, Kjøkken, Vaskerom, Barn,
+  Næringsbygg og Tilgjengelighet. Hver kategori kan velges for seg, og
+  du kan søke på utstyret.
+- Bad: servant 850–900, vegghengt toalett 410–420 uten sete,
+  betjeningsplate ca. 1000 til senter (Geberit Norge), speil underkant
+  1000–1250 og speilskap overkant 2000–2200 (Geberit UK).
+- Barn: toalett ca. 300, urinal 450–550 til forkant (Geberit UK).
+  Næringsbygg: urinal for voksne 650–700 til forkant (Geberit UK).
+- Tilgjengelighet: toalett 460–500 til topp skål og servant 800–850 til
+  overkant, støttehåndtak 950, speil underkant maks 900 (NS 11001-2 slik
+  Bærum kommunes veileder gjengir den, publikumsbygg), kneplass 670
+  (DiBK).
+- Kjøkken: integrert oppvaskmaskin 815 (høy modell 865) og opphøyd
+  plassering 300–400 (Siemens), vanntrykk 0,5–10 bar og varmtvann maks
+  60 °C (Bosch Serie 2).
+- Vaskerom: avløp for vaskemaskin 600–1000 over gulvet maskinen står på,
+  ¾″ tilkobling, 2–10 bar (Bosch).
+- Dusjbatteri, dusjhode/stang, badekarbatteri, kjøkkenkum, utslagsvask og
+  servant for barn har ingen felles standardhøyde i kildene. De står med
+  «Følg produktet» i stedet for et tall.
+- Alle høyder har tegning der kilden gir et tall. Utstyrskalkulatoren
+  viser høyden for hvert tappested og viser til Monteringshøyder.
+- «Høyder og regler» heter nå «Regler og krav» og inneholder krav og
+  preaksepterte ytelser fra TEK17.
+
+NYTT I VERSJON 6
+VERKTØYKASSA – 11 VERKTØY
+- Bøying: ett bend, etasjebend og U-bøy. Gir kapplengde, hvor du merker
+  (1, 2, 3, 4 fra enden), tangent, bue og spart lengde, med tegning.
+  Mål til senterlinje, utsiden eller innsiden ved 90°. Bøyeradius: minst
+  3,5 × d for kobber 12–28 mm (Viega), 8 × d for PEX fritt og 5 × d med
+  bøyeholder (Uponor). Komposittrør: bruk produsentens tabell.
+  «Korreksjon fra prøvebøy» flytter merkene når bøyemaskinen bommer.
+  Lista «Dette trenger du» og «Slik måler og merker du» følger rørtypen.
+- Utstyr: legg inn dusj, badekar, servant, WC, kjøkken, maskiner og
+  utekran. Gir veggbokser (varmt/kaldt), c/c 150 eller 160 mm på
+  veggbatteri, plassering fra hjørnet, avstander mellom boksene med
+  tegning, og vannmengde i l/s, l/min og l/t etter belastningsenhetene i
+  NS-EN 806-3 (1 LU = 0,1 l/s). Summen gjelder hvis alt tappes samtidig.
+  Dimensjonerende vannmengde er lavere (NS-EN 806-3, vedlegg B).
+  Servant og WC viser monteringshøyden fra Fagguiden.
+- Gulvvarme: areal og c/c gir rør i gulvet, sløyfer, tur/retur til
+  fordeleren og vannvolum. Maks sløyfelengde skrives inn fra
+  systemleverandøren; Rørkassa har ingen produsentkilde for den.
+- Ekspansjonskar: minste karvolum etter NS-EN 12828 slik Armatec
+  beskriver metoden, med fortrykk og sluttrykk. Bare vann, ikke glykol.
+- Effekt: kW fra vannmengde og ΔT, vannmengde fra kW, og radiatoreffekt
+  ved andre temperaturer enn 75/65/20 (eksponent n fra produsenten).
+- Gjenger: tommer, DN, gjengediameter, gjenger per tomme og stålrør-Ø.
+  Skriv målet du har tatt med skyvelære, så finner den nærmeste størrelse.
+- Hvert verktøy viser kildene i feltet «Slik regnes det».
+
+FAGGUIDE
+- Ny fane «Tekniske bestemmelser» med 16 hovedpunkter for vann og avløp,
+  med punktnummer, fra Standard abonnementsvilkår for vann og avløp –
+  Tekniske bestemmelser (KS/Kommuneforlaget), utgaven publisert av
+  Kragerø kommune. Utgaven oppgir ikke årstall. Kommunen kan ha egne
+  tillegg, for eksempel frostfri dybde. Sjekk kommunens versjon.
+- Høydekortene for servant, toalett, betjeningsplate og kneplass under
+  servant har nå tegninger med målet fra ferdig gulv (ikke i målestokk).
+
+SØKESIDEN
+- Leverandørene og merkene med logo vises før du har søkt. Trykk på en
+  leverandør for å søke bare der, eller på et merke for å se produktene.
+  30 merker har logo. De andre 100 merkene står under «Flere merker».
+  Flere logoer kan legges inn når logofilene finnes.
+- Lyngson-logoen var en tom fil og er fjernet. Lyngson vises med navn.
+
+STØRRELSE PÅ VAREKORTET (NY I VERSJON 5)
+- Finnes samme vare i flere størrelser, vises den som ett kort med
+  størrelsesknapper, for eksempel 12 mm · 15 mm · 22 mm · 28 mm.
+  Trykk på størrelsen du skal ha. Kortet bytter da til akkurat den varen,
+  med riktig NRF eller varenummer, bilde og knappene Bygg, Lagre og + Jobb.
+- Hos Ahlsell, Kruge og Armatec ligger størrelsene i en varianttabell.
+  Trykk «Velg størrelse», og deretter på størrelsen. «Vis alle som liste»
+  viser hele tabellen som før.
+- Størrelsen leses fra leverandørens dimensjonsfelt, eller fra
+  produktnavnet når feltet mangler. Varer som bare skiller seg på noe
+  annet enn størrelse, for eksempel rørlengde, vises fortsatt hver for seg.
+- Står det et mål i søket (for eksempel «profipress 22»), eller søker du
+  fra en åpning i Bygg sammen, er den størrelsen valgt på forhånd.
+- Hver leverandør vises for seg, fordi numrene er leverandørens egne.
+
+BYGG SAMMEN (NY I VERSJON 4)
+- «Bygg sammen» ligger i hovedmenyen. Der setter du deler sammen og ser
+  dem i 2D (isometri, ovenfra, forfra, fra siden) og i 3D.
+- 2D og 3D bruker samme monteringsmodell. Delene kobles i tilkoblings-
+  punkter: rørstopp i pressmuffen, enden av et rør eller en innstikkende,
+  og gjenger.
+- Arbeidsflyt: velg første del, trykk på en åpning (+), velg en del som
+  passer, vri en gren og legg materiallisten i jobben.
+- Trykk på en del for å endre kapplengde, vri den rundt tilkoblingen,
+  bytte tilkoblingsende eller fjerne den. Når et rør sitter mellom to bend
+  eller T-stykker med dokumentert Z-mål, kan du skrive senter–senter og få
+  kapplengden regnet ut.
+- 3D: dra for å rotere, knip eller rull for å zoome, to fingre flytter.
+  3D-visningen er laget uten eksterne biblioteker og trenger WebGL.
+
+HVA «PASSER» BETYR
+- «Passer» vises bare når begge sider er dokumentert: samme dimensjon,
+  tilkoblingstyper som kan kobles (pressmuffe mot rør/innstikkende,
+  R-gjenge mot Rp-gjenge) og rørkravet til produsenten.
+- «Må kontrolleres» betyr at noe mangler i dataene. Det som mangler,
+  står i klartekst, for eksempel rørstandard, gjengetype eller
+  modellnummer.
+- «Passer ikke» betyr at dataene viser en konflikt, for eksempel to
+  pressmuffer, ulik dimensjon eller en pressmuffe mot en gjenge.
+- Dokumenterte produsentmål finnes for et lite utvalg: Viega Profipress
+  bend 90° (2416 og 2416.1), bend 45° (2426), T-stykker (2418), muffe
+  (2415), reduksjonsmuffe (2415.2), overgang med innstikk (2415.1),
+  kappe (2456) og Sanpress gjengeoverganger R/Rp (2211/2212) i 15, 22 og
+  28 mm, samt kobberrør etter EN 1057. Målene er hentet fra viega.co.uk
+  og Viegas bruksanvisning for Profipress, kontrollert 9. november 2026.
+- Viega oppgir også eldre utførelser med andre Z-mål. Disse vises på
+  delen. Kontroller merkingen på delen du har.
+- Veggtykkelser sammenlignes med tabellen i Viegas engelske bruksanvisning.
+  28 × 1,2 mm står ikke der og merkes derfor «Må kontrolleres».
+- Viega-artikkelnummer er produsentens nummer, ikke NRF. «Finn NRF» i
+  materiallisten søker etter delen hos grossistene.
+
+DELER FRA SØKET
+- Knappen «Bygg» på et søketreff legger delen i Bygg sammen. Har du valgt
+  en åpning og trykket «Søk etter del til åpningen», kobles delen rett på.
+- Delen tolkes fra produktnavnet. Et Viega-artikkelnummer eller modell-
+  nummer i navnet kobler delen til måltabellen. Mangler modellnummeret,
+  står antagelsen som «Må kontrolleres».
+- Andre deler tegnes som illustrasjon med grå farge. Målene kan da ikke
+  brukes til kapping.
+- Monteringen lagres bare i nettleseren på denne enheten.
+
+FINN FRAM, BILDER OG LOGOER
+- Hamburgerknappen åpner en søkbar sortimentsmeny med åtte hovedgrupper.
+  Deltypene er søkesnarveier til katalogene, ikke en lager- eller sortimentsgaranti.
+- Merkeoversikten inneholder alle 130 navnene som ble oppgitt. Merker kan velges
+  i filteret før første søk, og oversikten har en direkte knapp til merkesøk.
+- Produkter kan sorteres på relevans, navn, NRF, leverandør eller merke.
+- Produktbilder leses fra leverandørens bildefelt. Alternative bilder prøves
+  hvis et bilde feiler. Manglende bilder kan hentes fra den offentlige
+  produktsiden når kortet nærmer seg skjermen. Inntil to slike oppslag samtidig.
+- Trykk på et produktbilde for større visning. Et produktseriebilde kan være
+  felles for flere dimensjoner. Det brukes ikke illustrasjoner av andre deler.
+- Dersom leverandøren mangler bilde eller blokkerer bildet, vises «Bilde mangler».
+  Ingen app kan garantere et foto for et produkt der kilden ikke leverer det.
+- Alle sju leverandører har lokale logoer. 32 merkenavn har en lokal logo eller
+  en kjent navnevariant, og et uttrykkelig logofelt fra produktkilden kan brukes.
+  Andre merker vises med navn. Ingen erstatningslogo gjettes ut fra merkenavnet.
+  Logoenes kilder står i logos/sources.json. Logoer brukes til identifikasjon;
+  nettstedet er ikke en offisiell tjeneste fra disse selskapene.
+
+FAGGUIDE OG RØRHÅNDBOKA 2026
+- Fagguide ligger i hovedmenyen. Den har oppslag om høyder, plassbehov, fall,
+  vanntrykk, lekkasjesikring og tappevannstemperatur. Oppslagene er merket
+  Anbefaling, Forskriftskrav eller Preakseptert ytelse, med bruksområde,
+  kilde og kontrolltidspunkt 9. november 2026. Kildene kan bli endret senere.
+- Høydene er målt fra ferdig gulv til punktet som står på kortet. Tilpass til
+  brukeren og følg prosjektets krav og produktets monteringsanvisning.
+- Regler er korte oppslag med lenke til hele bestemmelsen. Oppslagene er ikke
+  en fullstendig prosjektering eller en uttømmende gjengivelse av TEK17.
+- Rørhåndboka-fanen har lenke til abonnementsutgaven i Kompetansebiblioteket
+  og bladhenvisninger fra RørNorges offentlige endringsoversikt.
+- Selve Rørhåndboka 2026 følger ikke med, og det hevdes ikke at nettsiden har
+  tilgang til hele boken. Den digitale fullversjonen krever eget abonnement.
+- Du kan velge en egen tekstbasert PDF som du har tilgang til. Teksten gjøres
+  søkbar på enheten. Treffene viser tekstutdrag og PDF-sidetall. Søk med et
+  spørsmål rangerer sider etter søkeord; dette er dokumentoppslag med kilder.
+  Det lages ikke faglige svar ved å gjette på bokinnhold som ikke er lest.
+- «Åpne PDF-side» viser originalen i nettleserens PDF-visning. PDF-siden er
+  sidetallet i filen; et trykt sidetall eller bladnummer kan være annerledes.
+- PDF-en lagres bare i nettleserens separate dokumentlager (IndexedDB) på
+  denne enheten. Den lastes ikke opp til Netlify, leverandørene eller en AI-
+  tjeneste. Den følger ikke med sikkerhetskopien for jobber og varer.
+- Nettleseren kan avvise eller rydde lokal lagring. Behold originalfilen.
+  Bruk «Fjern lagret PDF» for å tømme det lokale dokumentlageret.
+- Skannede PDF-er trenger tekstlag/OCR først. Filer over 60 MB, 1500 sider
+  eller 14 millioner teksttegn avvises for å holde mobiloppslaget håndterlig.
+- PDF.js 6.5.438 fra Mozilla brukes lokalt, med medfølgende Apache 2.0-lisens
+  i vendor/pdfjs/LICENSE. PDF-motoren lastes først når en PDF velges, slik at
+  vanlig oppstart og produktsøk fortsatt er lette.
+
+RASKERE INNLASTING OG SØK
+- Maskotbildene er komprimert fra ca. 1,9 MB til ca. 50 kB til sammen.
+- Programfilene lastes parallelt, og ressursene har et nytt versjonsnummer.
+- De første Heidenreich-treffene hentes i mindre bolker, før resten hentes.
+- Trefflisten tegnes trinnvis mens du ruller. Alle hentede treff er tilgjengelige.
+  Det er ingen totalgrense på 20 eller 80 produkter. «Vis flere i listen» er
+  også tilgjengelig som alternativ til automatisk videre visning.
+- Tidligere tegnede produktrader og vurderinger gjenbrukes når de er uendret.
+- Identiske oppslag deler samme nettverksforespørsel. Det kjøres maksimalt
+  seks katalogforespørsler samtidig. Avbrutte søk stopper sine oppslag.
+- Fullstendige søk mellomlagres i inntil fem minutter, også etter ny innlasting.
+  Tidspunktet oppgis når tidligere treff brukes. Ufullstendige søk lagres ikke
+  som ferdige treff. «Oppdater treff» tømmer søkemellomlageret og søker på nytt.
+- Mellomlageret inneholder bare offentlige produktdata. Jobber og firma-
+  opplysninger bruker fortsatt den separate lokale lagringen.
+
+Opplasting til Netlify: erstatt den gamle versjonen med HELE denne mappen.
+Innlastingen av nettsiden er optimalisert. Svartiden for nye oppslag avhenger
+fortsatt av leverandørenes katalogtjenester og nettilkoblingen.
+
+DETTE GJØR SØKET
+- Søker direkte fra Rørkassa hos Heidenreich, Ahlsell, Brødrene Dahl, Kruge, Armatec og ABK-Qviller.
+- Tyco-modeller og produktserier søkes i det offentlige produktregisteret.
+- Filtre: leverandør, millimeter, tommer, materiale, deltype og merke.
+- Søkeord og størrelsesfiltre brukes i søket hos grossistene.
+- Alle katalogsidene hentes automatisk. Ingen egen grense på 20 treff.
+- Første treff vises med en gang; store søk fyller på listen fortløpende.
+- Hentingen kan stoppes og fortsettes. Et nytt søk avbryter det gamle.
+- Ahlsell, Kruge og Armatec har størrelser/varianter som kan åpnes i listen.
+- Hver del har produktlenke og de numrene og bildene som produktkilden oppgir.
+- Merkene i filteret fylles inn fra treff som er hentet.
+
+
+BEHOVSSØK FOR PUMPER
+Velg «Behovssøk» over søkefeltet. Skriv for eksempel:
+«Jeg trenger en sirkulasjonspumpe som leverer 2 m³/t ved 4 m løftehøyde,
+1 x 230 V og byggelengde 180 mm.»
+Trykk «Finn pumpeforslag». Ctrl/Command + Enter søker fra tekstfeltet.
+En vanlig setning om et pumpebehov i delsøket blir også gjenkjent.
+
+- Søket tolker tall og enheter, ikke bare produktnavn.
+- m³/t, m3/h, l/s, l/min og l/h regnes om til samme enhet.
+- Mengde, løftehøyde, spenning/faser, DN, tommer, byggelengde,
+  væsketemperatur og oppgitt bruksområde inngår når de kan tolkes.
+- Tolkningen vises under feltet. Manglende og motstridende verdier varsles.
+- Det søkes etter pumpearten hos de valgte leverandørene.
+- Kontakter, unionsett, koblinger og annet tilbehør er ikke pumpeforslag.
+- Tekniske data sammenlignes med kravene. Dokumenterte avvik skjules som
+  standard og kan vises med «Vis også dokumenterte avvik».
+- Et første utvalg av pumper hos ABK-Qviller og Heidenreich får tekniske
+  detaljer kontrollert automatisk. Bruk knappen for å kontrollere alle
+  tilgjengelige forslag. Dette begrenser ikke antall produkter i listen.
+- Detaljoppslag må bekrefte riktig variant før opplysninger eller NRF brukes.
+- Hos andre kilder brukes navn og tilgjengelige variantopplysninger.
+  Opplysninger som ikke finnes, vises som ukjente med produktlenke.
+
+BEGRENSNING I YTELSESVURDERINGEN
+Behovssøket finner kandidater; det erstatter ikke et dimensjoneringsverktøy.
+Maksimal vannmengde og maksimal løftehøyde er to forskjellige endepunkter.
+De bekrefter ikke at pumpen leverer den ønskede mengden og høyden samtidig.
+Driftspunktet merkes først dokumentert når samme punkt er uttrykkelig
+oppgitt i nominelle tekniske data. Modulkoden eller modellnavnet brukes
+ikke til å finne på en pumpekurve. Manglende dokumentasjon merkes
+«Må kontrolleres» med lenke til produktinformasjonen.
+
+Norske beskrivelser av pumpekrav med tall og de støttede enhetene er
+implementert. Dette er ikke et generelt AI-søk for alle produkttyper.
+Bar/kPa omgjøres ikke automatisk til løftehøyde. Motoreffekt brukes ikke
+som mål på hydraulisk kapasitet. For glykol må væske og blandingsforhold
+vurderes mot produsentens pumpekurve.
+
+TYCO
+Tycos offentlige produktregister brukes direkte i Rørkassa og omfatter
+produktmodeller og produktserier, ikke den norske innloggede vareportalen.
+Du kan søke på for eksempel Tyco, TY-B, sprinklerhode, ventil eller rilledeler.
+Navn hentes fra de offisielle produktlenkene i registeret. Det oppgis
+ikke norske NRF-numre, bestillingsnumre eller dimensjonsvarianter i registeret.
+Dimensjonsfilteret skjuler derfor Tyco-modeller og viser en forklaring.
+Legger du en modell i en jobb, merkes linjen som produktserie. Velg konkret
+utførelse i produktinformasjonen før bestilling. Det er ingen norsk NRF-
+eller bestillingskatalog bak Tyco-treffene.
+
+RØRKASSAS RØRPATRULJE
+Torbjørn og Magnus passer på øverst og nederst på siden.
+Trykk på maskotene eller «Ta en rørleggervits» for litt tørr rørleggerhumor.
+
+NUMRE OG PRODUKTOPPLYSNINGER
+Heidenreich og Dahl oppgir egne NRF-felt. Disse vises som NRF.
+Kruge oppgir NRF i variantlisten. Velg størrelse for å se det konkrete nummeret.
+Armatec og ABK-Qviller oppgir artikkel-/varenumre, som holdes atskilt fra NRF.
+Ahlsell oppgir eget artikkelnummer i sitt søk. Dette vises som varenummer,
+ikke som et bekreftet NRF-nummer. Velg konkret størrelse før du lagrer
+eller legger en Ahlsell-del i jobben. Bestillingslisten skiller numrene.
+
+Ingen personlige kundepriser, rabatter, innlogging hos grossistene eller
+kjøp er koblet til. Innpris på tilbud fyller du inn selv.
+Noen treff er produktserier, og grossistenes treffantall telles ulikt.
+Like NRF-numre fra ulike grossister vises som separate valg med riktig kilde.
+Hvis en kilde feiler eller avgrenser et søk, sier Rørkassa fra og viser
+de øvrige treffene. Begrens søket med et filter om en kilde ikke kan levere alt.
+
+LAGRING
+Jobber, lagrede deler og firmaopplysninger lagres i nettleseren på enheten.
+Ta sikkerhetskopi under Innstillinger. Bytte av domene eller nettleser
+flytter ikke data automatisk. Opplastingen til Netlify inneholder ingen
+personlige jobber, firmaopplysninger eller innloggingsnøkler.
+
+KONTROLL ETTER OPPLASTING
+Søk etter kobber. Statuskortene skal vise tall fra alle sju kilder.
+La søket bli ferdig og prøv et størrelsesfilter.
+Prøv deretter klammer hos Kruge, kuleventil hos Armatec, kobber hos
+ABK-Qviller og TY-B hos Tyco. Åpne en Kruge-variant og kontroller NRF-feltet.
+Hvis du får meldingen om manglende søkeruter, last opp hele mappen igjen
+og kontroller at Netlify har behandlet alle fjorten _redirects-reglene.
+Netlify-domenets nettverksoppslag må kontrolleres etter publisering.
+Katalogene er offentlige nettsideoppslag og kan endres av grossistene.

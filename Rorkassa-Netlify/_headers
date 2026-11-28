@@ -1,0 +1,226 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/catalogue.js
+  Cache-Control: public, max-age=300
+
+/app.js
+  Cache-Control: public, max-age=300
+
+/index.html
+  Cache-Control: no-cache
+
+/suppliers.js
+  Cache-Control: public, max-age=300
+
+/needs.js
+  Cache-Control: public, max-age=300
+
+/
+  Cache-Control: no-cache
+
+/search-cache.js
+  Cache-Control: public, max-age=300
+
+/delebank.js
+  Cache-Control: public, max-age=300
+
+/torbjorn-og-magnus-small.webp
+  Cache-Control: public, max-age=86400
+
+/torbjorn-og-magnus.webp
+  Cache-Control: public, max-age=86400
+
+/torbjorn-og-magnus-jul*
+  Cache-Control: public, max-age=86400
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=3600
+
+/brand.css
+  Cache-Control: public, max-age=300
+
+/ui-additions.css
+  Cache-Control: public, max-age=300
+
+/brands.js
+  Cache-Control: public, max-age=300
+
+/catalogue-images.js
+  Cache-Control: public, max-age=300
+
+/handbook.js
+  Cache-Control: public, max-age=300
+
+/navigation.js
+  Cache-Control: public, max-age=300
+
+/vendor/pdfjs/*
+  Cache-Control: public, max-age=86400
+
+/logos.js
+  Cache-Control: public, max-age=300
+
+/logo-finder.js
+  Cache-Control: public, max-age=300
+
+/logos/*
+  Cache-Control: public, max-age=86400
+
+/assembly-data.js
+  Cache-Control: public, max-age=300
+
+/assembly.js
+  Cache-Control: public, max-age=300
+
+/assembly-3d.js
+  Cache-Control: public, max-age=300
+
+/assembly.css
+  Cache-Control: public, max-age=300
+
+/rorkassa-ikon-*
+  Cache-Control: public, max-age=3600
+
+/rorkassa-jul-*
+  Cache-Control: public, max-age=86400
+
+/rorkassa-glassjul-*
+  Cache-Control: public, max-age=86400
+
+/rorkassa-standard-*
+  Cache-Control: public, max-age=86400
+
+/apple-touch-icon-precomposed.png
+  Cache-Control: public, max-age=3600
+
+/favicon.ico
+  Cache-Control: public, max-age=3600
+
+/favicon-32.png
+  Cache-Control: public, max-age=3600
+
+
+/manifest.webmanifest
+  Cache-Control: no-cache
+
+/timer.js
+  Cache-Control: public, max-age=300
+
+/timer.css
+  Cache-Control: public, max-age=300
+
+/auth-config.js
+  Cache-Control: no-cache
+
+/auth.js
+  Cache-Control: public, max-age=300
+
+/auth.css
+  Cache-Control: public, max-age=300
+
+/notater.js
+  Cache-Control: public, max-age=300
+
+/delfoto.js
+  Cache-Control: public, max-age=300
+
+/v87.css
+  Cache-Control: public, max-age=300
+
+/sw.js
+  Cache-Control: no-cache
+
+/aktivitet.js
+  Cache-Control: public, max-age=300
+
+/jobbdeling.js
+  Cache-Control: public, max-age=300
+
+/v91.css
+  Cache-Control: public, max-age=300
+
+/feedback.js
+  Cache-Control: public, max-age=300
+
+/feedback.css
+  Cache-Control: public, max-age=300
+
+/nyheter.js
+  Cache-Control: public, max-age=300
+
+/ren.css
+  Cache-Control: public, max-age=300
+
+/vendor/pdf-lib/*
+  Cache-Control: public, max-age=86400
+
+/spor.js
+  Cache-Control: public, max-age=300
+
+/spor.css
+  Cache-Control: public, max-age=300
+
+/fiks.css
+  Cache-Control: public, max-age=300
+
+/glass.css
+  Cache-Control: public, max-age=300
+
+/glass.js
+  Cache-Control: public, max-age=300
+
+/glass-bakgrunn.webp
+  Cache-Control: public, max-age=86400
+
+/hoyder.js
+  Cache-Control: public, max-age=300
+
+/hoyder.css
+  Cache-Control: public, max-age=300
+
+/mobilmeny.js
+  Cache-Control: public, max-age=300
+
+/glass-dashbord.webp
+  Cache-Control: public, max-age=86400
+
+/flytiljobb.js
+  Cache-Control: public, max-age=3600
+
+/rorjul.js
+  Cache-Control: public, max-age=3600
+
+/landsby.js
+  Cache-Control: public, max-age=3600
+
+/apple.css
+  Cache-Control: public, max-age=3600
+
+/hig.js
+  Cache-Control: public, max-age=3600
+
+/liquid.js
+  Cache-Control: public, max-age=3600
+
+/liquid-bg-*
+  Cache-Control: public, max-age=86400
+
+/hig.css
+  Cache-Control: public, max-age=3600
+
+/minimal.css
+  Cache-Control: public, max-age=3600
+
+/dypt.css
+  Cache-Control: public, max-age=3600
+
+/bredde.css
+  Cache-Control: public, max-age=3600
+
+/dypt-bg-d.webp
+  Cache-Control: public, max-age=604800
+
+/dypt-bg-m.webp
+  Cache-Control: public, max-age=604800
