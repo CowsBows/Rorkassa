@@ -106,7 +106,7 @@ function chipHTML(){
 }
 function measureHTML(){
  const m=sizeMatches(P.measured);
- return `<div class="delfoto-measure"><label for="delfoto-mm">${ic('ruler')} Mål med skyvelære <span class="u">(valgfritt)</span></label><div class="delfoto-mm-row"><input id="delfoto-mm" inputmode="decimal" autocomplete="off" placeholder="Utvendig mål, f.eks. 21" value="${esc(P.measured)}" maxlength="8"><span>mm</span></div><div id="delfoto-mm-out" class="delfoto-mm-out" aria-live="polite">${mmOutHTML(m)}</div></div>`;
+ return `<div class="delfoto-measure"><label for="delfoto-mm">${ic('ruler')} Mål med skyvelære</label><div class="delfoto-mm-row"><input id="delfoto-mm" inputmode="decimal" autocomplete="off" placeholder="Utvendig mål, f.eks. 21" value="${esc(P.measured)}" maxlength="8"><span>mm</span></div><div id="delfoto-mm-out" class="delfoto-mm-out" aria-live="polite">${mmOutHTML(m)}</div></div>`;
 }
 function mmOutHTML(m){
  if(!P.measured)return '<p class="hint">Mål utvendig diameter på røret eller gjengen. Da blir størrelsen mye sikrere.</p>';
@@ -150,7 +150,7 @@ function panelHTML(){
  <div class="delfoto-head"><div><p class="eyebrow">BILDESØK</p><h2 id="delfoto-title">Finn delen med bilde</h2><p class="hint">Vet du ikke hva delen heter eller hvilken størrelse den har? Ta bilde, så får du forslag og lignende deler fra grossistene.</p></div><button type="button" class="btn sm ghost" data-delfoto="close">Lukk</button></div>
  ${inn?`${thumbsHTML()}
  ${P.images.length?'':`<ul class="delfoto-howto"><li>Legg en tommestokk, skyvelære eller et bankkort ved siden av delen.</li><li>Ta bilde av merking og tall på delen, gjerne ett nærbilde.</li><li>Godt lys, rolig hånd, delen midt i bildet.</li></ul>`}
- <div class="field delfoto-note"><label for="delfoto-note">Hva vet du om delen? <span class="u">(valgfritt)</span></label><input id="delfoto-note" maxlength="400" autocomplete="off" placeholder="F.eks. sitter på varmtvannsberederen, kobberrør inn" value="${esc(P.note)}"></div>`:loginHTML()}
+ <div class="field delfoto-note"><label for="delfoto-note">Hva vet du om delen?</label><input id="delfoto-note" maxlength="400" autocomplete="off" placeholder="F.eks. sitter på varmtvannsberederen, kobberrør inn" value="${esc(P.note)}"></div>`:loginHTML()}
  ${measureHTML()}
  ${inn?`<div class="delfoto-go"><button type="button" class="btn primary delfoto-run${busy?' is-busy':''}" data-delfoto="run"${busy||!P.images.length?' disabled':''}>${busy?'<span class="delfoto-spin" aria-hidden="true"></span> Ser på bildet …':`${ic('spark')} ${P.result?'Finn delen på nytt':'Finn delen'}`}</button>${P.images.length||P.result?`<button type="button" class="btn ghost" data-delfoto="reset">Ny del</button>`:''}</div>
  ${P.status==='error'?`<p class="inline-error" role="alert">${esc(P.error)}</p>${P.code==='not_configured'?'<p class="hint">Administrator må legge inn en API-nøkkel i Supabase. Se LES-MEG.txt.</p>':''}`:''}

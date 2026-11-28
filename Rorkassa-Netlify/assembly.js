@@ -380,7 +380,7 @@ function reasonsHTML(f,compact){
 function startHTML(){
  const quick=['cu-15','cu-22','cu-28','pp-2418-15-15-15','pp-2416-15','pp-2418-22-22-22'].map(id=>Data.byId.get(id));
  return `<div class="asm-start"><div class="asm-start-art" aria-hidden="true"><svg viewBox="0 0 220 120" fill="none"><path d="M18 92h62a26 26 0 0 0 26-26V24" stroke="#c27a4c" stroke-width="14"/><path d="M106 60h96" stroke="#c27a4c" stroke-width="14"/><rect x="96" y="48" width="22" height="24" rx="3" fill="#b4683e"/><circle cx="202" cy="60" r="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M197 60h10M202 55v10" stroke="currentColor" stroke-width="2"/><circle cx="106" cy="18" r="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M101 18h10M106 13v10" stroke="currentColor" stroke-width="2"/></svg></div>
- <p class="eyebrow">START HER</p><h2>Velg første del.</h2><p class="hint">Deretter trykker du på en åpning <b class="asm-plus">+</b> for å se hvilke deler som passer.</p>
+ <h2>Velg første del.</h2><p class="hint">Deretter trykker du på en åpning <b class="asm-plus">+</b> for å se hvilke deler som passer.</p>
  <div class="asm-quick">${quick.map(d=>`<button class="btn" data-asm="add" data-def="${d.id}">${icon('plus')}${esc(d.kind==='pipe'?`Kobberrør ${d.d} mm`:cap1(d.name.replace('Profipress ','')))}</button>`).join('')}</div>
  ${A.tray.length?`<p class="eyebrow" style="margin-top:18px">FRA SØKET</p><div class="asm-quick">${A.tray.map((t,i)=>`<button class="btn" data-asm="add-tray" data-i="${i}">${icon('plus')}${esc(specOf(t)?.name||'Del')}</button>`).join('')}</div>`:''}
  <button class="btn ghost" data-asm="search" data-q="profipress">${icon('search')} Finn en del i søket</button></div>`;
@@ -398,7 +398,7 @@ function partHead(s){
  return `<div class="asm-part-head"><p class="eyebrow">${esc(s.group==='Fra søket'?'FRA SØKET'+(pr?.kilde?' · '+pr.kilde.toUpperCase():''):s.group.toUpperCase())}</p><h3>${esc(s.name)}</h3>${pr&&s.libName&&pr.navn!==s.libName?`<p class="hint">Tegnet som ${esc(s.libName)}</p>`:''}<div class="asm-ids">${docTxt}${ids.map(t=>`<span>${t}</span>`).join('')}</div></div>`;
 }
 function panelHTML(W){
- if(!W.parts.length)return `<p class="eyebrow">SLIK BRUKER DU DET</p><h2>Fra første del til materialliste.</h2><ol class="asm-steps"><li><b>Velg en åpning</b><span>Trykk på + ved enden av en del.</span></li><li><b>Finn en del som passer</b><span>Rørkassa viser delene som passer, og hva som må kontrolleres.</span></li><li><b>Vri en gren</b><span>Velg en del og vri den rundt tilkoblingen.</span></li><li><b>Samle delene</b><span>Materiallisten kan legges rett i jobben.</span></li></ol>`;
+ if(!W.parts.length)return `<h2>Fra første del til materialliste.</h2><ol class="asm-steps"><li><b>Velg en åpning</b><span>Trykk på + ved enden av en del.</span></li><li><b>Finn en del som passer</b><span>Rørkassa viser delene som passer, og hva som må kontrolleres.</span></li><li><b>Vri en gren</b><span>Velg en del og vri den rundt tilkoblingen.</span></li><li><b>Samle delene</b><span>Materiallisten kan legges rett i jobben.</span></li></ol>`;
  const sel=A.sel;
  if(sel&&sel.type==='port'){
   const c=candidates(W,sel);if(!c.tp){A.sel=null;return panelHTML(W);}
@@ -434,7 +434,7 @@ function panelHTML(W){
   <div class="asm-actions">${!isRoot&&geoOf(s).ports.length>1?`<button class="btn sm" data-asm="swap">${icon('swap')} Bytt tilkoblingsende</button>`:''}${s.src?.url?`<a class="btn sm ghost" href="${esc(s.src.url)}" target="_blank" rel="noopener noreferrer">Produsentdata ${icon('ext')}</a>`:''}${s.product?.url?`<a class="btn sm ghost" href="${esc(s.product.url)}" target="_blank" rel="noopener noreferrer">Produktside ${icon('ext')}</a>`:''}
   ${A.confirm==='remove:'+wp.id?`<div class="confirm"><p>Fjerne ${subtreeSize(wp.id)>1?`denne delen og ${subtreeSize(wp.id)-1} ${subtreeSize(wp.id)===2?'del':'deler'} etter den`:'denne delen'}?</p><button class="btn danger sm" data-asm="remove-yes">Fjern</button><button class="btn sm" data-asm="confirm-no">Avbryt</button></div>`:`<button class="btn sm danger ghost" data-asm="remove">${icon('trash')} Fjern${subtreeSize(wp.id)>1?` (${subtreeSize(wp.id)} deler)`:''}</button>`}</div>`;
  }
- return `<p class="eyebrow">NESTE STEG</p><h2>Velg en åpning eller en del.</h2><p class="hint">Trykk på <b class="asm-plus">+</b> i tegningen, eller velg en åpen ende her.</p><div class="asm-row">${W.open.slice(0,12).map(o=>`<button class="btn sm" data-asm="port" data-part="${o.part}" data-port="${o.port.id}">${icon('plus')}${esc(cap1(W.byId.get(o.part).spec.name.replace('Profipress ','')))} · ${esc(o.port.label.toLowerCase())}</button>`).join('')}</div>`;
+ return `<h2>Velg en åpning eller en del.</h2><p class="hint">Trykk på <b class="asm-plus">+</b> i tegningen, eller velg en åpen ende her.</p><div class="asm-row">${W.open.slice(0,12).map(o=>`<button class="btn sm" data-asm="port" data-part="${o.part}" data-port="${o.port.id}">${icon('plus')}${esc(cap1(W.byId.get(o.part).spec.name.replace('Profipress ','')))} · ${esc(o.port.label.toLowerCase())}</button>`).join('')}</div>`;
 }
 function twistButtons(){return `<div class="asm-twist">${[-90,-45,-15,15,45,90].map(v=>`<button class="btn sm" data-asm="twist" data-v="${v}" aria-label="Vri ${v>0?'med':'mot'} klokka ${Math.abs(v)} grader">${icon(v<0?'rotl':'rot')}${v>0?'+':'−'}${Math.abs(v)}°</button>`).join('')}<button class="btn sm ghost" data-asm="twist0">0°</button></div>`;}
 function checkHTML(W){
@@ -447,7 +447,7 @@ function checkHTML(W){
 function bomHTML(W){
  if(!W.parts.length)return `<h2>Materialliste</h2><p class="hint">Delene du setter sammen, samles her.</p>`;
  const rows=bom(W),job=Host.activeJobName();
- return `<div class="asm-head-row"><div><p class="eyebrow">SAMLET FRA MONTERINGEN</p><h2>Materialliste</h2></div><div class="asm-actions"><button class="btn primary" data-asm="to-job">${icon('job')} ${job?`Legg i «${esc(job)}»`:'Legg i ny jobb'}</button><button class="btn" data-asm="copy-bom">${icon('copy')} Kopier liste</button></div></div>
+ return `<div class="asm-head-row"><div><h2>Materialliste</h2></div><div class="asm-actions"><button class="btn primary" data-asm="to-job">${icon('job')} ${job?`Legg i «${esc(job)}»`:'Legg i ny jobb'}</button><button class="btn" data-asm="copy-bom">${icon('copy')} Kopier liste</button></div></div>
  <ul class="asm-bom-list">${rows.map(r=>`<li><span class="asm-qty">${r.pipe?mTxt(r.len)+' m':r.qty+' stk'}</span><span class="asm-bom-name"><b>${esc(r.name)}</b><small>${r.nrf?'NRF '+esc(r.nrf):r.artnr?(r.kilde==='Viega'?'Viega art. ':esc(r.kilde||'Grossist')+' varenr. ')+esc(r.artnr):'Nummer ikke valgt'}${r.pipe?` · ${r.qty} ${r.qty===1?'rørbit':'rørbiter'}, sum kapplengder`:''}${r.status==='check'?' · <em>må kontrolleres</em>':''}</small></span>${r.nrf?'':`<button class="btn sm ghost" data-asm="search" data-q="${esc(r.search)}">${icon('search')} Finn NRF</button>`}</li>`).join('')}</ul>
  <p class="asm-note">Rørlengden er summen av kapplengdene, uten kappetillegg. Viega-artikkelnummer er produsentens nummer, ikke NRF. Velg delen i søket for å få grossistens nummer.</p>`;
 }
@@ -455,7 +455,7 @@ function trayHTML(){if(!A.tray.length)return '';return `<section class="card asm
 
 function html(){
  unmount();const W=world();
- return `<div class="page-head"><div><p class="eyebrow">KONTROLL FØR KJØP</p><h1>Bygg sammen</h1><p class="subtitle">Sett delene sammen, se dem fra flere vinkler og få materiallisten.</p></div><span class="guide-checked">Viega-mål kontrollert ${Data.CHECKED}</span></div>
+ return `<div class="page-head"><div><h1>Bygg sammen</h1><p class="subtitle">Sett delene sammen, se dem fra flere vinkler og få materiallisten.</p></div><span class="guide-checked">Viega-mål kontrollert ${Data.CHECKED}</span></div>
  <div class="asm-layout"><section class="asm-stage-card"><div id="asm-toolbar">${W.parts.length?toolbarHTML():''}</div><div class="asm-stage v${A.view}" id="asm-stage">${W.parts.length?stageHTML():startHTML()}</div><div id="asm-flash" class="asm-flash" role="status" aria-live="polite"></div>${W.parts.length?legendHTML():''}</section>
  <aside class="asm-side"><section class="card asm-panel" id="asm-panel">${panelHTML(W)}</section><section class="card asm-check" id="asm-check">${checkHTML(W)}</section></aside></div>
  <div id="asm-tray">${trayHTML()}</div><section class="card asm-bom" id="asm-bom">${bomHTML(W)}</section>

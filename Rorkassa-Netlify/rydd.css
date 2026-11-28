@@ -1,0 +1,90 @@
+/* Rørkassa 9.9.34 – Ryddig
+   Fjerner liten forklaringstekst som ikke trengs. Det som vises, skal være
+   tydelig nok i seg selv. Lastes sist, så det gjelder i alle temaer.
+   Tall, mål, enheter, status, feilmeldinger og advarsler er IKKE berørt. */
+
+/* ---------- Felles: undertitler og fotnoter ---------- */
+.page-head .subtitle,
+.page-head .guide-checked,
+.gl-crumb,
+.gl-lead,
+.side-caption,
+.sidebar-tip,
+.gl-brand-sub,
+.gl-who small:empty,
+.crew-names small,
+.crew-signature > span,
+.crew-signature > p,
+.idag-steps,
+.idag-txt small:empty { display: none !important; }
+
+/* ---------- Varesøk ---------- */
+.catalog-intro > p,
+.catalog-intro .live-three,
+.wall-fav-hint,
+.filters-extras > span,
+.empty > p.hint,
+#imp > p.hint { display: none !important; }
+
+/* ---------- Jobber ---------- */
+.job-blank > div > p.hint,
+.job-blank .example-list > p.hint { display: none !important; }
+
+/* ---------- Timer ---------- */
+.time-clock-top p.hint,
+#time-settings > p.hint { display: none !important; }
+
+/* ---------- Notater ---------- */
+.note-empty > p { display: none !important; }
+
+/* ---------- Bygg sammen ---------- */
+.asm-start p.hint,
+.asm-steps span,
+.asm-check > p.hint,
+.asm-bom > p.hint,
+.asm-foot { display: none !important; }
+
+/* ---------- Verktøykasse ---------- */
+.calc-example,
+.calc-panel > p.hint,
+.calc-info > p.hint { display: none !important; }
+
+/* ---------- Fagguide ---------- */
+.guide-banner,
+.guide-footnote,
+.hy-fig figcaption,
+.hy-src small,
+.spor-entry label > span { display: none !important; }
+
+/* ---------- Innstillinger ---------- */
+.tema-opt small,
+.fj-opt small,
+.fj-field > p.hint,
+.settings-col > section > p.hint,
+.rk-account > p.hint { display: none !important; }
+
+/* ---------- Innlogging ---------- */
+.rk-auth-head p:empty { display: none !important; }
+.rk-nouser span:empty { display: none !important; }
+
+/* Personvern: lukket som standard, én linje */
+details.rk-privacy {
+  margin: 14px 0 0;
+  font-size: 15px;
+}
+details.rk-privacy > summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  opacity: .85;
+}
+details.rk-privacy > p { margin: 4px 0 0; line-height: 1.5; }
+
+/* ---------- Lesbarhet: ingen tekst under 14 px på det som blir igjen ---------- */
+.idag-txt small,
+.hy-value small,
+.time-nav-label small,
+.storage-row small,
+.gl-who small { font-size: 14px !important; }

@@ -47,7 +47,7 @@ function build(){
  <fieldset class="fb-stars"><legend>Din vurdering</legend><div class="fb-star-row" role="radiogroup" aria-label="Vurdering fra 1 til 5">${[1,2,3,4,5].map(n=>`<button type="button" class="fb-star" role="radio" aria-checked="false" data-fb-star="${n}" aria-label="${n} av 5 – ${LABELS[n-1]}">★</button>`).join('')}</div><span class="fb-star-label" aria-live="polite">Trykk på en stjerne</span></fieldset>
  <div class="field"><label for="fb-msg">Hva er bra, og hva kan bli bedre?</label><textarea id="fb-msg" name="message" rows="3" maxlength="2000" placeholder="F.eks. «Søket er raskt, men jeg finner ikke …»"></textarea></div>
  <div class="field"><label for="fb-wish">Hva bør vi legge til?</label><div class="fb-ideas" aria-label="Forslag du kan trykke på">${IDEAS.map(i=>`<button type="button" class="fb-idea" data-fb-idea="${esc(i)}" aria-pressed="false">${esc(i)}</button>`).join('')}</div><textarea id="fb-wish" name="wish" rows="2" maxlength="2000" placeholder="Kalkulator, leverandør, funksjon – alt er lov å ønske seg"></textarea></div>
- <div class="g2"><div class="field"><label for="fb-name">Navn <span class="u">(valgfritt)</span></label><input id="fb-name" name="name" maxlength="80" autocomplete="name"></div><div class="field"><label for="fb-contact">E-post eller mobil <span class="u">(hvis du vil ha svar)</span></label><input id="fb-contact" name="contact" maxlength="160" autocomplete="email" inputmode="email"></div></div>
+ <div class="g2"><div class="field"><label for="fb-name">Navn</label><input id="fb-name" name="name" maxlength="80" autocomplete="name"></div><div class="field"><label for="fb-contact">E-post eller mobil <span class="u">(hvis du vil ha svar)</span></label><input id="fb-contact" name="contact" maxlength="160" autocomplete="email" inputmode="email"></div></div>
  <p class="fb-status" role="status" aria-live="polite"></p>
  <div class="actions"><button class="btn primary" type="submit">Send tilbakemelding</button><button class="btn ghost" type="button" data-fb="close">Avbryt</button></div>
  </form>
@@ -122,7 +122,7 @@ function addButtons(){
  const foot=doc.querySelector('.crew-footer');
  if(foot&&!foot.querySelector('.fb-foot')){
   const box=doc.createElement('div');box.className='fb-foot';
-  box.innerHTML=`<p><b>Hva synes du om Rørkassa?</b> Gi en vurdering og fortell hva vi bør legge til.</p><button class="btn primary sm" type="button" data-fb-open>${STAR} Gi tilbakemelding</button>`;
+  box.innerHTML=`<p><b>Hva synes du om Rørkassa?</b></p><button class="btn primary sm" type="button" data-fb-open>${STAR} Gi tilbakemelding</button>`;
   foot.appendChild(box);
  }
  const side=doc.querySelector('.side-bottom');

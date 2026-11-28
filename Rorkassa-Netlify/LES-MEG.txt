@@ -13,7 +13,7 @@ SLIK LASTER DU OPP
    auth-config.js, auth.js, auth.css,
    assembly-data.js, assembly.js, assembly-3d.js, assembly.css,
    spor.js, spor.css, fiks.css,
-   ui-additions.css, brand.css, ren.css, glass.css, glass.js, glass-bakgrunn.webp, glass-dashbord.webp, hoyder.js, hoyder.css, mobilmeny.js, begge bildene av Torbjørn og Magnus
+   ui-additions.css, brand.css, ren.css, glass.css, glass.js, glass-bakgrunn.webp, glass-dashbord.webp, hoyder.js, hoyder.css, mobilmeny.js, rydd.css, begge bildene av Torbjørn og Magnus
    (torbjorn-og-magnus*.webp), apple-touch-icon.png, de fire
    rorkassa-ikon-*.png, manifest.webmanifest, mappene logos
    og vendor, _redirects, _headers og veiledningen.
@@ -23,6 +23,21 @@ Du trenger ingen byggekommando, API-nøkler eller ekstra server.
 Netlify håndterer oppslagene via de medfølgende _redirects-reglene.
 Ikke last opp bare HTML-filen. Behold _redirects-navnet nøyaktig.
 Ved en senere oppdatering laster du opp hele den oppdaterte mappen.
+
+
+NYTT I VERSJON 9.9.34 – RYDDIG
+- Liten forklaringstekst er fjernet overalt. Det som vises, forklarer seg selv.
+- Varesøk: undertittel, «1-2-3»-stegene, undertekstene i «I dag», favoritt-tipset
+  og forklaringen under «Flere leverandører» er borte.
+- Timer, Notater, Bygg sammen, Verktøykasse, Fagguide og Innstillinger:
+  hjelpetekster, fotnoter, «Ikke i målestokk», «Kontrollert …»-datoer og
+  temabeskrivelser er borte. «(valgfritt)» er fjernet fra feltnavn.
+- Sidemeny og bunn: slagord og tips er borte.
+- Velkomst og innlogging: bare det som trengs. Personvernteksten ligger
+  under «Personvern» (trykk for å lese).
+- Beholdt: alle tall, mål, enheter, status, advarsler og feilmeldinger.
+- Ny fil: rydd.css. Endret: index.html, app.js, auth.js, glass.js, feedback.js,
+  timer.js, delfoto.js, handbook.js, assembly.js, hoyder.js, _headers.
 
 
 NYTT I VERSJON 9.9.33 – «DYPT GLASS» ER STANDARD, FULL BREDDE

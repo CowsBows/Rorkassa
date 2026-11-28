@@ -336,7 +336,7 @@ function openSheet(name){
  if(!sheet){sheet=doc.createElement('dialog');sheet.className='hy-sheet';sheet.setAttribute('aria-labelledby','hy-sheet-title');doc.body.appendChild(sheet);
   sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close();});}
  const hc=HC_RE.test(name),nHc=list.filter(e=>e.hc).length;
- sheet.innerHTML=`<div class="hy-sheet-head"><div><p class="eyebrow">HØYDER OG REGLER</p><h2 id="hy-sheet-title">${esc(name)}</h2><p class="hint">${list.length} oppslag${nHc?` · ${nHc} for HC og universell utforming${hc?' vises først':''}`:''}</p></div><button class="btn sm" type="button" data-hy-close>Lukk</button></div><div class="hy-cards hy-sheet-cards">${list.map(card).join('')}</div><p class="guide-footnote">Kontroller prosjektkrav og produktets monteringsanvisning før utførelse.</p>`;
+ sheet.innerHTML=`<div class="hy-sheet-head"><div><h2 id="hy-sheet-title">${esc(name)}</h2><p class="hint">${list.length} oppslag${nHc?` · ${nHc} for HC og universell utforming${hc?' vises først':''}`:''}</p></div><button class="btn sm" type="button" data-hy-close>Lukk</button></div><div class="hy-cards hy-sheet-cards">${list.map(card).join('')}</div><p class="guide-footnote">Kontroller prosjektkrav og produktets monteringsanvisning før utførelse.</p>`;
  try{sheet.showModal();}catch(e){sheet.setAttribute('open','');}
  const first=sheet.querySelector('[data-hy-close]');if(first)first.focus();
 }

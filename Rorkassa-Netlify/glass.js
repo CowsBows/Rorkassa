@@ -247,11 +247,11 @@ const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const STAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/><path d="m9.5 3.5 2.5 2 2.5-2M9.5 20.5l2.5-2 2.5 2"/></svg>';
 const USER='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
 function who(){
- const a=root.RorkassaAuth;if(!a)return {name:'Gjest',sub:'Logg inn for å lagre jobber',in:false};
+ const a=root.RorkassaAuth;if(!a)return {name:'Gjest',sub:'',in:false};
  try{
   if(a.isLoggedIn&&a.isLoggedIn()){const u=a.user&&a.user();return {name:(u&&(u.name||u.email))||'Innlogget',sub:'Innstillinger og konto',in:true};}
-  const g=a.guestName&&a.guestName();return {name:g||'Gjest',sub:'Logg inn for å lagre jobber',in:false};
- }catch(e){return {name:'Gjest',sub:'Logg inn for å lagre jobber',in:false};}
+  const g=a.guestName&&a.guestName();return {name:g||'Gjest',sub:'',in:false};
+ }catch(e){return {name:'Gjest',sub:'',in:false};}
 }
 function paintProfile(){
  const p=doc.querySelector('.gl-profile');if(!p)return;const w=who();
@@ -265,7 +265,7 @@ function paintNight(){
 function buildSide(){
  const nav=doc.querySelector('.tabs');if(!nav)return;
  const brand=nav.querySelector('.side-brand');
- if(brand&&!brand.querySelector('.gl-brand-sub')){const s=doc.createElement('span');s.className='gl-brand-sub';s.textContent='Fagverktøy for rørleggere';brand.appendChild(s);}
+ if(false){const s=doc.createElement('span');s.className='gl-brand-sub';s.textContent='Fagverktøy for rørleggere';brand.appendChild(s);}
  if(!nav.querySelector('.gl-side-search')){
   const f=doc.createElement('form');f.className='gl-side-search';f.setAttribute('role','search');
   f.innerHTML=`<label class="sr-only" for="gl-side-q">Hurtigsøk etter del eller NRF-nummer</label>${SRCH}<input id="gl-side-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Søk del eller NRF-nr.">`;
