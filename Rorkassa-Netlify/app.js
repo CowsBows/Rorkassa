@@ -4090,8 +4090,8 @@ function stangText(l){
    if(gone.has(id))continue;
    const r=el.getBoundingClientRect();if(r.bottom<-1600||r.top>vh+1600)continue;
    if(el.matches('li[data-line]')&&gone.size){el.classList.add('row-new');setTimeout(()=>el.classList.remove('row-new'),1000);continue;}
-   if(i>13)continue;
-   const d=i++*34;rowAnim.set(id,now+d);rowIn(el,d);
+   if(i>7)continue;
+   const d=i++*40;rowAnim.set(id,now+d);rowIn(el,d);
   }
  });
  const rowAnim=new Map();
