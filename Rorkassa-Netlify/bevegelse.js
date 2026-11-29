@@ -305,6 +305,11 @@ function setSolid(){
 }
 new MutationObserver(()=>requestAnimationFrame(setSolid)).observe(html,{attributes:true,attributeFilter:['data-theme','data-tema','data-glass']});
 
+/* Behovssøk: skrivefeltet vokser med teksten */
+function growQ(t){if(!t||t.tagName!=='TEXTAREA'||t.id!=='q')return;t.style.height='auto';t.style.setProperty('height',Math.max(132,Math.min(t.scrollHeight+2,innerHeight*.45))+'px','important');}
+doc.addEventListener('input',e=>growQ(e.target));
+doc.addEventListener('focusin',e=>growQ(e.target));
+
 /* ---------- Start ---------- */
 function start(){
  setSolid();

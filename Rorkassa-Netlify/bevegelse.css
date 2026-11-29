@@ -260,3 +260,12 @@ html .assortment-menu .menu-head{background:linear-gradient(var(--surface),var(-
    øverst, og innholdet under legges i et lavere lag. */
 html .assortment-menu .menu-head{z-index:5;-webkit-transform:translateZ(0);transform:translateZ(0)}
 html .assortment-menu :is(.menu-links,#assortment-groups){position:relative;z-index:0;isolation:isolate}
+
+/* 9.9.37 Varesøk: eksempelknappene (Kobber, Bend 45 110, PEX 15 mm) er fjernet */
+html .search-examples .example-chip[data-act="query-example"]{display:none!important}
+
+/* Behovssøk: stort skrivefelt som vokser med teksten, og knappen i full bredde under */
+html:root body:not(#_a):not(#_b):not(#_c) .search.needs-search{flex-wrap:wrap!important;align-items:flex-start!important;height:auto!important;min-height:0!important;row-gap:10px!important;padding-bottom:10px!important}
+html:root body:not(#_a):not(#_b):not(#_c) .search.needs-search > textarea#q{flex:1 1 0!important;min-width:0!important;height:auto!important;min-height:132px!important;max-height:45vh!important;resize:none!important;overflow-y:auto!important;font-size:17px!important;line-height:1.5!important;padding-top:12px!important;padding-bottom:12px!important;padding-right:52px!important;white-space:pre-wrap!important}
+html:root body:not(#_a):not(#_b):not(#_c) .search.needs-search > .search-submit{position:static!important;inset:auto!important;transform:none!important;flex:1 1 100%!important;order:10;width:100%!important;max-width:none!important;height:auto!important;min-height:48px!important;white-space:normal!important;margin:0!important;top:auto!important;bottom:auto!important;border-radius:12px!important}
+html:root body:not(#_a):not(#_b):not(#_c) .search.needs-search > .voice-trigger{position:absolute!important;left:auto!important;right:8px!important;top:auto!important;bottom:76px!important;transform:none!important;translate:none!important}
