@@ -2373,6 +2373,8 @@ if(globalThis.RorkassaNews){
   if(f){l.image=f.src;l.imgFor=lineKey(l);if(!l.url&&f.url)l.url=f.url;if(!l.source&&f.source)l.source=f.source;if(jid)imgDirty.add(jid);return f.src;}
   return '';
  }
+ /* Bestillingssiden (bestilling.js) viser de samme bildene */
+ window.RorkassaLineImage=(l,jid)=>lineImage(l,jid);window.RorkassaFindImages=j=>queueLookups(j);
  const imgTag=(src,alt)=>`<img src="${esc(src)}" alt="${esc(alt||'')}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
 
  /* Hent bilde for linjer med NRF som ikke har bilde ennå (f.eks. skrevet inn for hånd). */
@@ -2918,7 +2920,7 @@ ${gs.map(g=>`<h2>${esc(g.name)} <small>${KIND_LABEL[g.kind]} · ${g.lines.length
  }
  window.RorkassaTema={apply:t=>applyTema(t,true),current:()=>document.documentElement.dataset.tema||'dypt'};
 /* Bestillingsknappen (bestilling.js) leser og endrer jobbene gjennom denne */
-window.RorkassaOrder={state:()=>S,jobs:()=>sortedJobs(),num:v=>num(v),field:n=>toField(n),touch:j=>touch(j),save:id=>save(id),saveUI:()=>saveUI(),orderText:j=>orderText(j),copy:(t,ok)=>copyText(t,ok),go:v=>go(v),render:()=>render(),toast:m=>toast(m)};
+window.RorkassaOrder={group:l=>lineGroup(l),kr:n=>kr(n),image:(l,jid)=>{try{return (window.RorkassaLineImage||(()=>''))(l,jid);}catch(e){return '';}},findImages:j=>{try{(window.RorkassaFindImages||(()=>{}))(j);}catch(e){}},state:()=>S,jobs:()=>sortedJobs(),num:v=>num(v),field:n=>toField(n),touch:j=>touch(j),save:id=>save(id),saveUI:()=>saveUI(),orderText:j=>orderText(j),copy:(t,ok)=>copyText(t,ok),go:v=>go(v),render:()=>render(),toast:m=>toast(m)};
 function applyTema(t,persist=true){
   if(!TEMA.some(x=>x[0]===t))t='dypt';
   document.documentElement.dataset.tema=t;

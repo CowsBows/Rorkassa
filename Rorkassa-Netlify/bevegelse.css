@@ -269,3 +269,112 @@ html:root body:not(#_a):not(#_b):not(#_c) .search.needs-search > .voice-trigger{
 }
 /* Fagguiden: merkelappene (Krav i TEK17, Anbefaling …), bildetekster og kilder var 11 px – for smått ute på jobb */
 html .hy-tags>span,html .hy-fig figcaption,html .hy-src small{font-size:12.5px}
+
+/* =========================================================
+   9.9.39 Bestilling inspirert av Symbrio (bestilling.js)
+   Én bestilling per grossist: status med dato, ordre- og fakturanummer,
+   bilde av delene, pris × antall = sum. Egen fane med alle bestillinger.
+   ========================================================= */
+.bv-tabs{display:flex;gap:4px;padding:4px;margin:12px auto 0;max-width:720px;width:100%;border-radius:14px;background:var(--surface-2,rgba(127,127,127,.12))}
+.bv-tabs button{flex:1;min-height:44px;border:0;border-radius:11px;background:transparent;color:inherit;font:800 15px/1 var(--f-body,inherit);cursor:pointer}
+.bv-tabs button[aria-selected="true"]{background:var(--surface,#fff);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.bv-tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bv-order .bv-ol-body{display:flex;flex-direction:column;gap:16px}
+
+/* Én bestilling per grossist */
+.bv-og{display:flex;flex-direction:column;gap:12px;padding:14px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(var(--surface,#fff),var(--surface,#fff)),var(--bv-solid,#fbf8f2)}
+.bv-og-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bv-og-head h3{margin:0;font-size:19px;line-height:1.2}
+.bv-og-head div>span{font-size:13px;color:var(--muted,currentColor)}
+.bv-pill{flex:none;font-size:12.5px;font-weight:800;letter-spacing:.02em;padding:6px 11px;border-radius:999px;display:inline-block}
+.bv-pill.s-utkast{background:color-mix(in srgb,var(--muted,#888) 22%,transparent);color:var(--ink)}
+.bv-pill.s-bestilt{background:color-mix(in srgb,#2563eb 22%,transparent);color:color-mix(in srgb,#2563eb 70%,var(--ink))}
+.bv-pill.s-levert{background:color-mix(in srgb,var(--accent) 24%,transparent);color:color-mix(in srgb,var(--accent) 75%,var(--ink))}
+.bv-pill.s-fakturert{background:color-mix(in srgb,var(--good,#2d6a4f) 26%,transparent);color:color-mix(in srgb,var(--good,#2d6a4f) 75%,var(--ink))}
+
+/* Statussteg som tidslinje */
+.bv-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.bv-steps li{position:relative}
+.bv-steps li::before{content:"";position:absolute;top:13px;left:-50%;width:100%;height:3px;background:var(--line);z-index:0}
+.bv-steps li:first-child::before{display:none}
+.bv-steps li.done::before,.bv-steps li.now::before{background:var(--accent)}
+.bv-steps button{position:relative;z-index:1;width:100%;min-height:58px;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;color:inherit;cursor:pointer;padding:0 2px;font:inherit}
+.bv-steps i{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);background:var(--bv-solid,var(--surface));display:block}
+.bv-steps li.done i{background:var(--accent);border-color:var(--accent)}
+.bv-steps li.now i{border-color:var(--accent);box-shadow:inset 0 0 0 5px var(--bv-solid,var(--surface));background:var(--accent)}
+.bv-steps b{font-size:12.5px;line-height:1.2}
+.bv-steps li:not(.done):not(.now) b{color:var(--muted,currentColor);font-weight:600}
+.bv-steps small{font-size:12px;color:var(--muted,currentColor);font-variant-numeric:tabular-nums}
+.bv-steps button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px}
+
+.bv-og-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bv-og-fields label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.bv-og-fields span{font-size:12.5px;font-weight:700;color:var(--muted,currentColor)}
+.bv-og-fields input{min-height:44px;font:600 16px var(--f-body,inherit);font-variant-numeric:tabular-nums;border-radius:10px;padding:0 10px;width:100%;min-width:0}
+@media(max-width:360px){.bv-og-fields{grid-template-columns:1fr}}
+
+/* Varelinjer med bilde, pris og sum */
+.bv-order .bv-ol-in{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px}
+.bv-ol-img,.bv-ov-thumb{display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#fff;border:1px solid var(--line);color:#9aa5a0}
+.bv-ol-img{width:64px;height:64px}
+.bv-ol-img img,.bv-ov-thumb img{width:100%;height:100%;object-fit:contain;padding:4px}
+.bv-ol-img svg{width:26px;height:26px}
+.bv-ol-img.rl-noimg,.bv-ov-thumb.rl-noimg{background:var(--surface-2,rgba(127,127,127,.12))}
+.bv-ol-price{display:flex;align-items:center;gap:6px;margin-top:4px}
+.bv-ol-price input{width:88px;min-height:36px;padding:0 8px;border-radius:8px;font:700 15px var(--f-body,inherit);font-variant-numeric:tabular-nums}
+.bv-ol-price small{font-size:12.5px;color:var(--muted,currentColor)}
+.bv-ol-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.bv-ol-sum{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bv-og-foot{display:flex;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--line)}
+.bv-og-foot span{font-size:13px;color:var(--muted,currentColor)}
+.bv-og-foot b{font-size:18px;font-variant-numeric:tabular-nums;margin-right:auto}
+.bv-og-copy{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;font:800 14px var(--f-body,inherit);cursor:pointer}
+.bv-og-copy svg{width:16px;height:16px}
+.bv-ol-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 4px 0;border-top:2px solid var(--ink)}
+.bv-ol-total span{font-weight:700}
+.bv-ol-total b{font-size:22px;font-variant-numeric:tabular-nums}
+
+/* Alle bestillinger */
+.bv-ov-search{position:relative}
+.bv-ov-search svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:20px;height:20px;color:var(--muted,currentColor);pointer-events:none}
+.bv-ov-search input{width:100%;min-height:50px;padding:0 14px 0 44px;border-radius:14px;font:600 16px var(--f-body,inherit)}
+.bv-ov-filter{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.bv-ov-filter button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:700 14px var(--f-body,inherit);cursor:pointer}
+.bv-ov-filter button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.bv-ov-filter small{opacity:.75;font-variant-numeric:tabular-nums;margin-left:2px}
+.bv-ov-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.bv-ov-card{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(var(--surface,#fff),var(--surface,#fff)),var(--bv-solid,#fbf8f2);color:inherit;text-align:left;font:inherit;cursor:pointer}
+.bv-ov-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bv-ov-thumbs{display:grid;grid-template-columns:repeat(2,26px);gap:3px}
+.bv-ov-thumb{width:26px;height:26px;border-radius:7px}
+.bv-ov-thumb img{padding:2px}.bv-ov-thumb svg{width:14px;height:14px}
+.bv-ov-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bv-ov-main b{font-size:16px}
+.bv-ov-main>span{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bv-ov-main small{font-size:12.5px;color:var(--muted,currentColor);font-variant-numeric:tabular-nums}
+.bv-ov-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.bv-ov-side b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bv-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.bv-stats{grid-template-columns:1fr}}
+.bv-stat{padding:14px;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;gap:8px}
+.bv-stat h4{margin:0 0 2px;font-size:15px}
+.bv-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;font-size:13.5px}
+.bv-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bv-bar b{font-variant-numeric:tabular-nums}
+.bv-bar i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+.bv-bar i::after{content:"";position:absolute;inset:0;width:var(--w);border-radius:4px;background:var(--accent);transform-origin:left}
+@media (prefers-reduced-motion:no-preference){.bv-bar i::after{animation:bv-grow var(--m-slow) var(--m-fjaer) backwards}@keyframes bv-grow{from{transform:scaleX(0)}}}
+/* Varelinjen: bilde og navn øverst, pris – antall – sum på egen rad, så navnet får hele bredden */
+.bv-order .bv-ol-in{grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto;row-gap:8px}
+.bv-order .bv-ol-img{grid-row:1/3;align-self:start}
+.bv-order .bv-ol-text b{overflow-wrap:break-word;word-break:normal;hyphens:auto}
+.bv-order .bv-ol-right{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+.bv-ol-price input{width:104px}
+/* Innholdet i den scrollbare siden skal aldri klemmes sammen */
+.bv-order .bv-ol-body>*{flex-shrink:0}
+.bv-ov-search svg{z-index:1}
+.bv-order .bv-ol-right .bv-ol-price{margin:0}
+/* Rad 1: bilde + navn, NRF og sum. Rad 2 i full bredde: pris og antall. */
+.bv-order .bv-ol-img{grid-row:1}
+.bv-order .bv-ol-right{grid-column:1/-1}
+.bv-order .bv-ol-text .bv-ol-sum{font-size:16px;margin-top:2px}
