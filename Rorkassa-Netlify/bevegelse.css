@@ -256,3 +256,7 @@ html.bv-has-fab #view{--bv-fab-room:84px}
 
 /* «Finn fram»-menyen: toppen er tett, så lenkene ikke synes gjennom når du scroller */
 html .assortment-menu .menu-head{background:linear-gradient(var(--surface),var(--surface)),var(--bv-solid,var(--surface));padding-top:calc(24px + env(safe-area-inset-top))}
+/* Safari på iPhone tegnet lenkene oppå den faste toppen i «Finn fram». Toppen får sitt eget lag
+   øverst, og innholdet under legges i et lavere lag. */
+html .assortment-menu .menu-head{z-index:5;-webkit-transform:translateZ(0);transform:translateZ(0)}
+html .assortment-menu :is(.menu-links,#assortment-groups){position:relative;z-index:0;isolation:isolate}
