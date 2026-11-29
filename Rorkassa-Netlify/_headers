@@ -222,6 +222,9 @@
 /rydd.css
   Cache-Control: public, max-age=3600
 
+/fag.css
+  Cache-Control: public, max-age=3600
+
 /dypt-bg-d.webp
   Cache-Control: public, max-age=604800
 

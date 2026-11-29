@@ -1,0 +1,358 @@
+/* =========================================================
+   Rørkassa 9.9.36 – «Fag»-form på standardtemaet (Dypt glass)
+   Inspirert av hvordan grossistene bygger sidene sine:
+   flatt og saklig, små hjørner (6 px), ingen glass eller glød,
+   fast toppstripe og bunnmeny i full bredde, søk i full bredde,
+   kategorier i rutenett. De mørke fargene og kobberet beholdes.
+   Lastes sist. Gjelder bare temaet «Dypt glass».
+   ========================================================= */
+
+html:root[data-tema="dypt"],
+html:root[data-glass="dypt"][data-tema="dypt"][data-theme][data-theme] {
+  --fg-r: 6px;
+  --fg-bg: #08191e;
+  --fg-surface: #0e252b;
+  --fg-surface-2: #112d34;
+  --fg-surface-3: #16373f;
+  --fg-line: #1d3d45;
+  --fg-line-2: #2a5059;
+  --fg-cu: #ec9a66;
+  --fg-cu-hover: #f2ab7d;
+
+  --surface: var(--fg-surface);
+  --surface-2: var(--fg-surface-2);
+  --surface-3: var(--fg-surface-3);
+  --line: var(--fg-line);
+  --line-2: var(--fg-line-2);
+  --gl-side: var(--fg-surface);
+  --gl-top: var(--fg-surface);
+  --gl-panel: var(--fg-surface);
+  --gl-edge: var(--fg-line);
+  --gl-line: var(--fg-line);
+  --gl-shine: transparent;
+  --gl-shadow: none;
+  --gl-shadow-soft: none;
+  --gl-ring: none;
+  --lg-fill: var(--fg-surface);
+  --lg-soft: var(--fg-surface-2);
+  --lg-edge: var(--fg-line);
+  --lg-spec: none;
+  --lg-drop: none;
+  --lg-blur: none;
+  --dp-hot: var(--fg-cu);
+  --accent: var(--fg-cu);
+  --top-bg: var(--fg-surface);
+  --side-bg: var(--fg-surface);
+  --side-active: var(--fg-surface-3);
+  --side-active-shadow: none;
+}
+
+/* ---------- Bakgrunn: rolig og ensfarget, ikke foto ---------- */
+html[data-tema="dypt"] body { background: var(--fg-bg) !important; }
+html[data-tema="dypt"] .dp-layer,
+html[data-tema="dypt"] .lq-layer {
+  background: var(--fg-bg) !important;
+  background-image: none !important;
+}
+html[data-tema="dypt"] .dp-layer::before,
+html[data-tema="dypt"] .dp-layer::after,
+html[data-tema="dypt"] .lq-layer::before,
+html[data-tema="dypt"] .lq-layer::after { display: none !important; }
+
+/* ---------- Ingen glass, glød eller blanke kanter ---------- */
+html[data-tema="dypt"] body *:not(svg):not(svg *) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-tema="dypt"] :is(.btn, .chip, .card, .search, .top, .tabs, .idag-list, .seg, input, select, textarea,
+  .src-chip, .example-chip, .search-modes > button, .search-submit, .nav-item, .gl-profile, details, .tema-opt, .fj-opt)::before,
+html[data-tema="dypt"] :is(.btn, .chip, .card, .search, .top, .tabs, .idag-list, .seg, input, select, textarea,
+  .src-chip, .example-chip, .search-modes > button, .search-submit, .nav-item, .gl-profile, details, .tema-opt, .fj-opt)::after {
+  box-shadow: none !important;
+}
+
+/* ---------- Små hjørner overalt ---------- */
+html[data-tema="dypt"] :is(
+  .btn, button.chip, .chip, .pill, .seg, .seg > button, .card, details.card, .search, .search > #q,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea,
+  .src-chip, .example-chip, .search-modes, .search-modes > button, .search-submit, .voice-trigger, .delfoto-trigger,
+  .idag-list, .idag-ico, .idag-new, .tema-opt, .fj-opt, .brand-tile, .wall-tile, .supplier-wall > *, .result, .hit,
+  .nav-item, .gl-profile, .menu-toggle, .theme-toggle, .top-right > button, .top-right > a,
+  .calc-panel .diag, .formula, .hy-card, .hy-fig, .hy-views, .hy-view, .guide-tabs .chip, .storage-row,
+  .rk-auth-card, .rk-nouser, .note-add input, .asm-stage-card, .spor-compose, .fb-foot, .toast, dialog
+) { border-radius: var(--fg-r) !important; }
+
+/* Flater: rolige, uten skygge */
+html[data-tema="dypt"] :is(.card, .idag-list, .search, .rk-auth-card, .hy-card, .fb-foot, dialog, .tema-opt, .fj-opt) {
+  background: var(--fg-surface) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 1px solid var(--fg-line) !important;
+}
+
+/* Felt: mørke og tydelige, som et skjema */
+html[data-tema="dypt"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+  background: var(--fg-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--fg-line-2) !important;
+  box-shadow: none !important;
+}
+html[data-tema="dypt"] :is(input, select, textarea):focus-visible {
+  border-color: var(--fg-cu) !important;
+  outline: 2px solid color-mix(in srgb, var(--fg-cu) 35%, transparent) !important;
+  outline-offset: 0 !important;
+}
+
+/* Knapper: rektangulære. Hovedknapp i ren kobberfarge, uten gradient og glød */
+html[data-tema="dypt"] :is(.btn, .chip, .src-chip, .example-chip, .search-modes > button, .seg > button) {
+  box-shadow: none !important;
+  background-image: none !important;
+  transform: none !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+html[data-tema="dypt"] :is(.btn, .chip, .src-chip, .example-chip, .search-modes > button) {
+  background-color: var(--fg-surface-2) !important;
+  border: 1px solid var(--fg-line-2) !important;
+}
+html[data-tema="dypt"] :is(.btn.primary, .search-submit, .btn.primary.sm, button[type="submit"].btn.primary) {
+  background: var(--fg-cu) !important;
+  background-image: none !important;
+  color: #1d0d04 !important;
+  border: 1px solid var(--fg-cu) !important;
+  box-shadow: none !important;
+}
+html[data-tema="dypt"] :is(.btn.primary, .search-submit):hover { background: var(--fg-cu-hover) !important; }
+html[data-tema="dypt"] :is(.btn.ghost) { background-color: transparent !important; }
+
+/* Valgt: kobberkant i stedet for en lysende boble */
+html[data-tema="dypt"] :is(.chip, .src-chip, .search-modes > button, .seg > button):is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], .on, .active) {
+  background: var(--fg-surface-3) !important;
+  border-color: var(--fg-cu) !important;
+  color: #fff !important;
+}
+html[data-tema="dypt"] .seg {
+  background: var(--fg-bg) !important;
+  border: 1px solid var(--fg-line-2) !important;
+  box-shadow: none !important;
+}
+html[data-tema="dypt"] .seg > button:not([aria-pressed="true"]):not([aria-selected="true"]):not(.on) {
+  background: transparent !important; border-color: transparent !important;
+}
+
+/* ---------- Toppstripe: fast, i full bredde ---------- */
+html[data-tema="dypt"] header.top {
+  border-radius: 0 !important;
+  background: var(--fg-surface) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--fg-line) !important;
+}
+html[data-tema="dypt"] header.top::before,
+html[data-tema="dypt"] header.top::after { display: none !important; }
+
+@media (max-width: 800px) {
+  html[data-tema="dypt"] header.top {
+    top: 0 !important;
+    margin: 0 !important;
+    width: auto !important;
+    left: 0 !important; right: 0 !important;
+    margin-left: calc(-1 * var(--fg-gutter, 16px)) !important;
+    margin-right: calc(-1 * var(--fg-gutter, 16px)) !important;
+    padding-left: 16px !important; padding-right: 8px !important;
+    min-height: 56px;
+  }
+
+  /* Bunnmeny: fast stripe i full bredde, ikke en flytende kapsel */
+  html[data-tema="dypt"] nav.tabs {
+    left: 0 !important; right: 0 !important; bottom: 0 !important;
+    width: 100% !important; max-width: none !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    background: var(--fg-surface) !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-top: 1px solid var(--fg-line) !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+  }
+  html[data-tema="dypt"] nav.tabs::before,
+  html[data-tema="dypt"] nav.tabs::after { display: none !important; }
+  /* Valgt fane: kobberfarget ikon og tekst, ingen boble */
+  html[data-tema="dypt"] nav.tabs :is(.nav-item, a, button) {
+    background: transparent !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important;
+  }
+  html[data-tema="dypt"] nav.tabs :is(.nav-item, a, button):is(.on, .active, [aria-current="page"], [aria-current="true"]) {
+    color: var(--fg-cu) !important;
+  }
+  html[data-tema="dypt"] nav.tabs :is([class*="lens"], [class*="lins"], [class*="pill"], .gl-lens, .tab-lens) {
+    display: none !important;
+  }
+}
+
+/* ---------- PC: sidemenyen festet til kanten ---------- */
+@media (min-width: 801px) {
+  html[data-tema="dypt"] nav.tabs {
+    top: 0 !important; left: 0 !important; bottom: 0 !important;
+    height: 100vh !important; max-height: none !important;
+    border-radius: 0 !important;
+    background: var(--fg-surface) !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-right: 1px solid var(--fg-line) !important;
+  }
+  html[data-tema="dypt"] nav.tabs::before,
+  html[data-tema="dypt"] nav.tabs::after { display: none !important; }
+  html[data-tema="dypt"] header.top { top: 0 !important; }
+}
+
+/* ---------- Kategorier i rutenett (Sanitær, Varme …) ---------- */
+html[data-tema="dypt"] .fag-strip { gap: 8px !important; }
+html[data-tema="dypt"] .fag-btn {
+  background: var(--fg-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--fg-line) !important;
+  border-radius: var(--fg-r) !important;
+  box-shadow: none !important;
+  min-height: 56px; padding: 10px 12px !important;
+  justify-content: flex-start;
+}
+html[data-tema="dypt"] .fag-btn:hover { border-color: var(--fg-line-2) !important; background: var(--fg-surface-2) !important; }
+html[data-tema="dypt"] .fag-btn :is(span, i, .ico-wrap):first-child { border-radius: 4px !important; }
+
+/* ---------- Sterkere regler der gamle temaregler ellers vinner ----------
+   «body:not(#_a):not(#_b)» gir høy prioritet uten å endre noe annet. */
+html[data-tema="dypt"] body:not(#_a):not(#_b) :is(.btn, .chip, .search-submit, .idag-new, .src-chip, .example-chip,
+  .search-modes > button, .seg > button, header.top, nav.tabs, .nav-item, #q, .search, .card, .idag-list, .fag-btn) {
+  box-shadow: none !important;
+  filter: none !important;
+}
+html[data-tema="dypt"] body:not(#_a):not(#_b) :is(.btn, .search-submit, .idag-new, .chip, .src-chip, .example-chip, header.top, nav.tabs, .search, #q)::before,
+html[data-tema="dypt"] body:not(#_a):not(#_b) :is(.btn, .search-submit, .idag-new, .chip, .src-chip, .example-chip, header.top, nav.tabs, .search, #q)::after {
+  display: none !important;
+}
+
+/* Søkefeltet: ett rektangel, ikke en pille inni en boks */
+html[data-tema="dypt"] body:not(#_a):not(#_b) .search {
+  background: transparent !important; border: 0 !important; padding: 0 !important;
+}
+html[data-tema="dypt"] body:not(#_a):not(#_b) .search > #q {
+  border-radius: var(--fg-r) !important;
+  background: var(--fg-bg) !important;
+  border: 1px solid var(--fg-line-2) !important;
+  height: 52px !important; min-height: 52px !important;
+}
+html[data-tema="dypt"] body:not(#_a):not(#_b) .search > .search-submit {
+  border-radius: 4px !important; height: 42px !important; top: 5px !important; bottom: auto !important;
+}
+
+/* Bunnmeny: valgt fane = kobberfarge, ingen boble */
+html[data-tema="dypt"] body:not(#_a):not(#_b) nav.tabs .nav-item {
+  background: transparent !important; border: 0 !important; border-radius: 0 !important;
+}
+html[data-tema="dypt"] body:not(#_a):not(#_b) nav.tabs .nav-item[aria-current="page"] {
+  color: var(--fg-cu) !important;
+}
+@media (max-width: 800px) {
+  html[data-tema="dypt"] body:not(#_a):not(#_b) nav.tabs {
+    border: 0 !important; border-top: 1px solid var(--fg-line) !important; border-radius: 0 !important;
+  }
+  html[data-tema="dypt"] body:not(#_a):not(#_b) nav.tabs .nav-item[aria-current="page"] {
+    box-shadow: inset 0 2px 0 var(--fg-cu) !important;
+  }
+  /* Toppstripa helt ut til kantene, helt øverst */
+  html[data-tema="dypt"] body:not(#_a):not(#_b) #app { padding-top: 0 !important; }
+  html[data-tema="dypt"] body:not(#_a):not(#_b) header.top {
+    width: 100vw !important; max-width: none !important;
+    margin-left: calc(50% - 50vw) !important; margin-right: calc(50% - 50vw) !important;
+    top: 0 !important; border: 0 !important; border-bottom: 1px solid var(--fg-line) !important;
+    padding-top: env(safe-area-inset-top, 0px) !important;
+  }
+}
+@media (min-width: 801px) {
+  html[data-tema="dypt"] body:not(#_a):not(#_b) header.top {
+    border: 0 !important; border-bottom: 1px solid var(--fg-line) !important; border-radius: 0 !important;
+  }
+  html[data-tema="dypt"] body:not(#_a):not(#_b) nav.tabs .nav-item[aria-current="page"] {
+    background: var(--fg-surface-3) !important; border-radius: 4px !important;
+    box-shadow: inset 3px 0 0 var(--fg-cu) !important;
+  }
+}
+
+/* Nettleserens standardmarg på body flyttet alt 8 px inn */
+@media (max-width: 800px) {
+  html[data-tema="dypt"] body:not(#_a):not(#_b) { margin: 0 !important; }
+}
+
+/* Valgt valg: kobberkant (Alle, Delsøk, fanene i Fagguide osv.) */
+html[data-tema="dypt"] body:not(#_a):not(#_b) :is(.chip, .src-chip, .example-chip, .search-modes > button, .seg > button):is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], .on) {
+  background: var(--fg-surface-3) !important;
+  border: 1px solid var(--fg-cu) !important;
+  color: #fff !important;
+}
+html[data-tema="dypt"] body:not(#_a):not(#_b) :is(.chip, .src-chip, .example-chip, .search-modes > button):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-checked="true"]):not(.on) {
+  background: var(--fg-surface) !important;
+  border: 1px solid var(--fg-line-2) !important;
+}
+
+/* Kompakte valg på mobil */
+@media (max-width: 650px) {
+  html[data-tema="dypt"] body:not(#_a):not(#_b) .search-hero :is(.src-chip, .example-chip) {
+    height: 36px !important; min-height: 36px !important;
+  }
+  html[data-tema="dypt"] body:not(#_a):not(#_b) .search-hero .search-modes {
+    background: transparent !important; border: 0 !important; padding: 0 !important; gap: 8px !important;
+  }
+  html[data-tema="dypt"] body:not(#_a):not(#_b) .search-hero .search-modes > button {
+    height: 40px !important; min-height: 40px !important;
+  }
+}
+
+/* Innholdet bruker hele bredden på mobil (16 px marg) */
+@media (max-width: 650px) {
+  html[data-tema="dypt"] body:not(#_a):not(#_b) .workspace { padding-left: 0 !important; padding-right: 0 !important; margin-left: 0 !important; margin-right: 0 !important; }
+  html[data-tema="dypt"] body:not(#_a):not(#_b) #view { padding-left: 16px !important; padding-right: 16px !important; }
+}
+
+/* Spør-feltet i Fagguide: rektangel, ikke pille */
+html[data-tema="dypt"] body:not(#_a):not(#_b) .spor-entry > div {
+  border-radius: var(--fg-r) !important;
+  background: var(--fg-bg) !important;
+  border: 1px solid var(--fg-line-2) !important;
+  box-shadow: none !important;
+}
+html[data-tema="dypt"] body:not(#_a):not(#_b) .spor-entry > div > button { border-radius: 4px !important; box-shadow: none !important; }
+
+/* Notat: ingen tom luke over «Tittel» */
+html[data-tema="dypt"] body:not(#_a):not(#_b) .note-editor > .note-main { margin-top: 0 !important; }
+
+/* Velkomst og innlogging: rolig bakgrunn, flatt kort */
+html[data-tema="dypt"] body:not(#_a):not(#_b) .rk-auth {
+  background: var(--fg-bg) !important;
+  background-image: none !important;
+}
+html[data-tema="dypt"] body:not(#_a):not(#_b) .rk-auth::before,
+html[data-tema="dypt"] body:not(#_a):not(#_b) .rk-auth::after { display: none !important; }
+html[data-tema="dypt"] body:not(#_a):not(#_b) .rk-auth-card {
+  background: var(--fg-surface) !important; border: 1px solid var(--fg-line) !important;
+  box-shadow: none !important; border-radius: var(--fg-r) !important;
+}
+html[data-tema="dypt"] body:not(#_a):not(#_b) .rk-nouser {
+  background: rgba(70, 160, 110, .12) !important; border: 1px solid rgba(70, 160, 110, .45) !important; box-shadow: none !important;
+}
+html[data-tema="dypt"] body:not(#_a):not(#_b) .note-add-box { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+
+/* PC: kortene skal også ha små hjørner og ingen glass */
+html[data-tema="dypt"] body:not(#_a):not(#_b) #view :is(.card, .hy-card, .idag-list, .calc-panel .diag, .result, .storage-row, .time-sum, .formula) {
+  border-radius: var(--fg-r) !important;
+  box-shadow: none !important;
+}
+@media (min-width: 651px) {
+  html[data-tema="dypt"] body:not(#_a):not(#_b) #view :is(.card, .hy-card, .idag-list) {
+    background: var(--fg-surface) !important; background-image: none !important; border: 1px solid var(--fg-line) !important;
+  }
+}
+html[data-tema="dypt"] body:not(#_a):not(#_b) #view :is(.card, .hy-card)::before,
+html[data-tema="dypt"] body:not(#_a):not(#_b) #view :is(.card, .hy-card)::after { display: none !important; }

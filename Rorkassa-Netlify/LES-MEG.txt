@@ -13,7 +13,7 @@ SLIK LASTER DU OPP
    auth-config.js, auth.js, auth.css,
    assembly-data.js, assembly.js, assembly-3d.js, assembly.css,
    spor.js, spor.css, fiks.css,
-   ui-additions.css, brand.css, ren.css, glass.css, glass.js, glass-bakgrunn.webp, glass-dashbord.webp, hoyder.js, hoyder.css, mobilmeny.js, rydd.css, begge bildene av Torbjørn og Magnus
+   ui-additions.css, brand.css, ren.css, glass.css, glass.js, glass-bakgrunn.webp, glass-dashbord.webp, hoyder.js, hoyder.css, mobilmeny.js, rydd.css, fag.css, begge bildene av Torbjørn og Magnus
    (torbjorn-og-magnus*.webp), apple-touch-icon.png, de fire
    rorkassa-ikon-*.png, manifest.webmanifest, mappene logos
    og vendor, _redirects, _headers og veiledningen.
@@ -23,6 +23,20 @@ Du trenger ingen byggekommando, API-nøkler eller ekstra server.
 Netlify håndterer oppslagene via de medfølgende _redirects-reglene.
 Ikke last opp bare HTML-filen. Behold _redirects-navnet nøyaktig.
 Ved en senere oppdatering laster du opp hele den oppdaterte mappen.
+
+
+NYTT I VERSJON 9.9.36 – GROSSIST-FORM (FAG)
+- Inspirert av Heidenreich, Brødrene Dahl og Ahlsell: flatt og saklig.
+  De mørke fargene og kobberet er beholdt.
+- Små hjørner (6 px) overalt. Ingen glass, glød eller pilleformer.
+- Toppstripa og bunnmenyen er faste striper i full bredde. Valgt fane vises
+  med kobberfarge og en strek, ikke en boble.
+- PC: sidemenyen er festet til venstre kant.
+- Søkefeltet er ett rektangel med «Søk»-knapp i ren kobberfarge.
+- Valgt valg (Alle, Delsøk, faner) har kobberkant.
+- Bakgrunnen er rolig og ensfarget i stedet for foto.
+- Velkomst og innlogging har samme flate stil.
+- Ny fil: fag.css (gjelder bare standardtemaet «Dypt glass»).
 
 
 NYTT I VERSJON 9.9.35 – ROLIGERE PÅ MOBIL, INGENTING KLIPPES
