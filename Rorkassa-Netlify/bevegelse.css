@@ -253,3 +253,6 @@ html .note-item.bv-arm[data-swipe]::before{color:#fff}
 /* Plass nederst så bestillingsknappen aldri dekker det siste på siden */
 html #view{padding-bottom:calc(var(--bv-fab-room,0px) + 0px)}
 html.bv-has-fab #view{--bv-fab-room:84px}
+
+/* «Finn fram»-menyen: toppen er tett, så lenkene ikke synes gjennom når du scroller */
+html .assortment-menu .menu-head{background:linear-gradient(var(--surface),var(--surface)),var(--bv-solid,var(--surface));padding-top:calc(24px + env(safe-area-inset-top))}

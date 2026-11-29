@@ -294,8 +294,20 @@ doc.addEventListener('pointerdown',e=>{
  moveLight(e);c.classList.add('bv-lit');
 },{passive:true,capture:true});
 
+/* ---------- Tett bakgrunn for ting som ligger fast øverst (glass-temaene er gjennomsiktige) ---------- */
+function setSolid(){
+ let c=html.dataset.theme==='dark'?'#0f1d18':'#fbf8f2';
+ for(const el of [doc.body,html]){
+  const v=getComputedStyle(el).backgroundColor,m=v.match(/rgba?\(([^)]+)\)/);
+  if(m){const p=m[1].split(/[ ,\/]+/).filter(Boolean);if(p.length<4||parseFloat(p[3])>=.95){c=v;break;}}
+ }
+ html.style.setProperty('--bv-solid',c);
+}
+new MutationObserver(()=>requestAnimationFrame(setSolid)).observe(html,{attributes:true,attributeFilter:['data-theme','data-tema','data-glass']});
+
 /* ---------- Start ---------- */
 function start(){
+ setSolid();
  startBar();
  addWriteButton();
  const view=doc.getElementById('view')||doc.body;
