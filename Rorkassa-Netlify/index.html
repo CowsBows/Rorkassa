@@ -8,16 +8,16 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="application-name" content="Rørkassa">
 <meta name="msapplication-TileColor" content="#1A3D33">
-<meta name="msapplication-TileImage" content="rorkassa-glassjul-144.png?v=glassjul26">
+<meta name="msapplication-TileImage" content="rorkassa-merke-144.png?v=merke1">
 <title>Rørkassa · Ett søk, flere leverandører</title>
-<link rel="icon" href="favicon.ico?v=glassjul26" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=glassjul26">
-<link rel="icon" type="image/png" sizes="192x192" href="rorkassa-glassjul-192.png?v=glassjul26">
-<link rel="apple-touch-icon" href="rorkassa-glassjul-180.png?v=glassjul26">
-<link rel="apple-touch-icon" sizes="152x152" href="rorkassa-glassjul-152.png?v=glassjul26">
-<link rel="apple-touch-icon" sizes="167x167" href="rorkassa-glassjul-167.png?v=glassjul26">
-<link rel="apple-touch-icon" sizes="180x180" href="rorkassa-glassjul-180.png?v=glassjul26">
-<link rel="manifest" href="manifest.webmanifest?v=glassjul26">
+<link rel="icon" href="favicon.ico?v=merke1" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=merke1">
+<link rel="icon" type="image/png" sizes="192x192" href="rorkassa-merke-192.png?v=merke1">
+<link rel="apple-touch-icon" href="rorkassa-merke-180.png?v=merke1">
+<link rel="apple-touch-icon" sizes="152x152" href="rorkassa-merke-152.png?v=merke1">
+<link rel="apple-touch-icon" sizes="167x167" href="rorkassa-merke-167.png?v=merke1">
+<link rel="apple-touch-icon" sizes="180x180" href="rorkassa-merke-180.png?v=merke1">
+<link rel="manifest" href="manifest.webmanifest?v=merke1">
 <meta name="apple-mobile-web-app-title" content="Rørkassa">
 <meta name="mobile-web-app-capable" content="yes">
 <script>try{if(!localStorage.getItem('rorkassa.dypt.v1')){localStorage.setItem('rorkassa.tema.v1','dypt');['glassstart','julglass','julror','julby','liquid','minimal','dypt'].forEach(k=>localStorage.setItem('rorkassa.'+k+'.v1','1'));}}catch(e){}try{let m=localStorage.getItem('rorkassa.tema.v1');document.documentElement.dataset.tema=/^(dypt|minimal|lys|glass|apple|liquid|retro|fjord|klassisk)$/.test(m||'')?m:'dypt';let gl={'dypt':'dypt','minimal':'minimal','glass':'lys','jul-glass':'jul','jul-ror':'ror','jul-landsby':'landsby','liquid':'liquid','jul-liquid':'liquidjul'}[document.documentElement.dataset.tema];if(gl)document.documentElement.dataset.glass=gl;if(localStorage.getItem('rorkassa.meny.v1')==='inn')document.documentElement.classList.add('gl-folded');let t=localStorage.getItem('rorkassa.theme.v1');document.documentElement.dataset.theme=t==='dark'?'dark':t==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):'light';if(gl==='ror'||gl==='landsby')document.documentElement.dataset.theme='dark';if(gl==='dypt')document.documentElement.dataset.theme='dark'}catch(e){}</script>
@@ -301,7 +301,7 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{font-size:14px;line-hei
 <link rel="stylesheet" href="hig.css?v=8">
 <link rel="stylesheet" href="bredde.css?v=1">
 <link rel="stylesheet" href="rydd.css?v=5">
-<link rel="stylesheet" href="fag.css?v=12">
+<link rel="stylesheet" href="fag.css?v=13">
 <script>/* Grossist-logoene glir inn første gang raden kommer til syne, og bare én gang */
 (function(){var H=document.documentElement,done=false,io=null;
 function start(){if(done)return;done=true;H.classList.add("gr-play");setTimeout(function(){H.classList.add("gr-seen")},1400);if(io)io.disconnect();mo.disconnect();}
@@ -311,13 +311,13 @@ function watch(){var w=document.querySelector(".supplier-tile[data-v=heidenreich
 var mo=new MutationObserver(watch);
 document.addEventListener("DOMContentLoaded",function(){mo.observe(document.body,{childList:true,subtree:true});watch();});})();</script>
 <script src="auth-config.js?v=1"></script>
-<script src="auth.js?v=11"></script>
+<script src="auth.js?v=12"></script>
 </head>
 <body>
 <a class="skip-link" href="#view">Hopp til innhold</a>
 <nav class="tabs" aria-label="Hovedmeny">
  <a class="side-brand" href="#sok" aria-label="Rørkassa, varesøk">
-  <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M15 12H32A10 10 0 0 1 42 22V28" fill="none" stroke="currentColor" stroke-width="12"/><rect x="12" y="3" width="7" height="18" rx="2" fill="currentColor"/><rect x="32" y="26" width="20" height="7" rx="2.5" fill="currentColor"/><path class="brand-drop" d="M42 36c0 0-10 11.2-10 17.2a10 10 0 0 0 20 0C52 47.2 42 36 42 36z"/></svg><span class="brand-name">R<span class="brand-o">ø</span>rkassa</span>
+  <img class="brand-logo rk-merke" src="rorkassa-merke.svg?v=1" alt="" width="40" height="40" decoding="async"><span class="brand-name">R<span class="brand-o">ø</span>rkassa</span>
  </a>
   <p class="nav-label">ARBEIDSROM</p>
  <div class="tabs-in">
@@ -335,7 +335,7 @@ document.addEventListener("DOMContentLoaded",function(){mo.observe(document.body
 <div id="app">
  <header class="top">
   <button class="menu-toggle" data-menu-action="open" aria-label="Åpne sortimentsmeny" aria-haspopup="dialog" aria-controls="assortment-menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <div class="mobile-brand"><svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M15 12H32A10 10 0 0 1 42 22V28" fill="none" stroke="currentColor" stroke-width="12"/><rect x="12" y="3" width="7" height="18" rx="2" fill="currentColor"/><rect x="32" y="26" width="20" height="7" rx="2.5" fill="currentColor"/><path class="brand-drop" d="M42 36c0 0-10 11.2-10 17.2a10 10 0 0 0 20 0C52 47.2 42 36 42 36z"/></svg><span class="brand-word">R<span class="brand-o">ø</span>rkassa</span></div>
+  <div class="mobile-brand"><img class="brand-logo rk-merke" src="rorkassa-merke.svg?v=1" alt="" width="40" height="40" decoding="async"><span class="brand-word">R<span class="brand-o">ø</span>rkassa</span></div>
   <div class="breadcrumb"><span>Arbeidsrom</span><span>/</span><b id="page-context">Varesøk</b></div>
   <button class="crew-mascot" data-act="crew-joke" aria-label="Torbjørn og Magnus: få en rørleggervits" title="Trykk for en rørleggervits">
    <img src="torbjorn-og-magnus-small.webp" width="256" height="171" alt="" decoding="async">
@@ -379,7 +379,7 @@ document.addEventListener("DOMContentLoaded",function(){mo.observe(document.body
 <script defer src="aktivitet.js?v=7"></script>
 <script defer src="jobbdeling.js?v=1"></script>
 <script defer src="nyheter.js?v=1"></script>
-<script defer src="app.js?v=57"></script>
+<script defer src="app.js?v=58"></script>
 <script defer src="glass.js?v=17"></script>
 <script defer src="rorjul.js?v=2"></script>
 <script defer src="landsby.js?v=5"></script>

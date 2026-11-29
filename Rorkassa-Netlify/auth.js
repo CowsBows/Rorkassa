@@ -40,7 +40,7 @@ const ICON={
  trash:'<path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.9 12.1a1.6 1.6 0 0 0 1.6 1.4h6a1.6 1.6 0 0 0 1.6-1.4L17.5 7M10.2 11v5.5M13.8 11v5.5"/>'
 };
 const ic=n=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]||''}</svg>`;
-const LOGO='<img class="rk-logo rk-logo-img" src="/rorkassa-jul-192.png?v=jul26" alt="" width="46" height="46" decoding="async">';
+const LOGO='<img class="rk-logo rk-logo-img" src="/rorkassa-merke.svg?v=1" alt="" width="46" height="46" decoding="async">';
 
 /* ---------- Tilstand ---------- */
 const freshAdmin=()=>({loaded:false,loading:false,codes:[],users:[],guests:[],requests:[],err:'',newCode:null,temp:null,confirm:null,form:{note:'',email:''}});

@@ -522,3 +522,25 @@ html[data-tema="dypt"] body:not(#_a):not(#_b) .search-hero :is(.voice-chip, .del
 /* Innkomsten spilles bare første gang – siden tegnes på nytt når data lastes */
 html.gr-seen .supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"]),
 html.gr-seen .supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"]) > img { animation: none !important; }
+
+/* =========================================================
+   9.9.39 – Ett Rørkassa-merke overalt (rorkassa-merke.svg)
+   Kobberkran med vanndråpe på mørk petrol-flis med glasskant.
+   ========================================================= */
+html body:not(#_a):not(#_b) img.rk-merke {
+  display: block; flex: none;
+  padding: 0 !important; margin: 0 !important;
+  background: none !important; border: 0 !important; box-shadow: none !important;
+  border-radius: 23% !important;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .28));
+}
+html body:not(#_a):not(#_b) .mobile-brand img.rk-merke { width: 30px !important; height: 30px !important; }
+html body:not(#_a):not(#_b) .side-brand img.rk-merke { width: 40px !important; height: 40px !important; }
+html body:not(#_a):not(#_b) .mobile-brand { display: flex; align-items: center; gap: 10px !important; }
+html body:not(#_a):not(#_b) .mobile-brand .brand-word,
+html body:not(#_a):not(#_b) .side-brand .brand-name { letter-spacing: -.01em; }
+/* Velkomstskjermen: samme merke */
+html body:not(#_a):not(#_b) .rk-auth-brand .rk-logo-img { border-radius: 23% !important; box-shadow: 0 4px 14px rgba(0,0,0,.3) !important; }
+/* Sidemenyen sammenfoldet (iPad): bare merket, midtstilt */
+html body:not(#_a):not(#_b) .side-brand img.rk-merke + .brand-name:empty { display: none; }

@@ -14,7 +14,7 @@ const OFFLINE = `<!doctype html><html lang="nb"><head><meta charset="utf-8"><met
 main{min-height:100%;display:grid;place-items:center;text-align:center;padding:32px 24px;box-sizing:border-box}
 img{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 30px #0008}h1{font-size:22px;margin:22px 0 6px}p{margin:0 auto 22px;max-width:320px;color:#C9D6CF}
 button{font:600 16px inherit;font-family:inherit;background:#E07B3C;color:#fff;border:0;border-radius:12px;padding:14px 26px;min-height:48px}</style></head>
-<body><main><div><img src="/rorkassa-glassjul-192.png" alt=""><h1>Ingen nett akkurat nå</h1><p>Rørkassa trenger dekning for å åpne. Prøv igjen når du har nett, så er alt som før.</p><button onclick="location.reload()">Prøv igjen</button></div></main>
+<body><main><div><img src="/rorkassa-merke-192.png" alt=""><h1>Ingen nett akkurat nå</h1><p>Rørkassa trenger dekning for å åpne. Prøv igjen når du har nett, så er alt som før.</p><button onclick="location.reload()">Prøv igjen</button></div></main>
 <script>addEventListener('online',()=>location.reload())</script></body></html>`;
 
 self.addEventListener('fetch', e => {
@@ -35,8 +35,8 @@ self.addEventListener('push', e => {
   try { d = e.data ? e.data.json() : {}; } catch (err) { d = { body: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.title || 'Rørkassa', {
     body: d.body || '',
-    icon: '/rorkassa-glassjul-192.png',
-    badge: '/rorkassa-jul-badge-96.png',
+    icon: '/rorkassa-merke-192.png',
+    badge: '/rorkassa-merke-mono-512.png',
     tag: d.tag || undefined,
     data: { url: d.url || '/#oppsett' }
   }));

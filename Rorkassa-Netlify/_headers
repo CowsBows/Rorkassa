@@ -89,6 +89,9 @@
 /rorkassa-glassjul-*
   Cache-Control: public, max-age=86400
 
+/rorkassa-merke-*
+  Cache-Control: public, max-age=86400
+
 /rorkassa-standard-*
   Cache-Control: public, max-age=86400
 
@@ -224,6 +227,9 @@
 
 /fag.css
   Cache-Control: public, max-age=3600
+
+/rorkassa-merke.svg
+  Cache-Control: public, max-age=86400
 
 /dypt-bg-d.webp
   Cache-Control: public, max-age=604800

@@ -25,6 +25,18 @@ Ikke last opp bare HTML-filen. Behold _redirects-navnet nøyaktig.
 Ved en senere oppdatering laster du opp hele den oppdaterte mappen.
 
 
+NYTT I VERSJON 9.9.39 – ETT RØRKASSA-MERKE OVERALT
+- Nytt merke: kobberkran med vanndråpe på mørk petrol-flis med glasskant.
+  Samme merke i toppstripa (mobil), sidemenyen (PC/iPad), på velkomst-
+  skjermen, som favicon, app-ikon på hjemskjermen og i varsler.
+- Juleikonene er erstattet. Nye filer: rorkassa-merke.svg og
+  rorkassa-merke-*.png (48–512, maskable og mono), ny favicon.ico,
+  apple-touch-icon.png. manifest.webmanifest og sw.js peker på dem.
+- iPhone-appen (mappen over): nytt app-ikon (app-ikon-1024.png),
+  nytt oppstartsbilde og ny bakgrunnsfarge. Appen må bygges på nytt
+  i Codemagic for at ikonet skal bytte.
+
+
 NYTT I VERSJON 9.9.38 – LIQUID GLASS PÅ DEN RYDDIGE FORMEN
 - Standardtemaet har fått tilbake frostet glass: gjennomsiktige flater med
   lys overkant over bildet av fordelerskapet (med mørkt slør for lesbarhet).
