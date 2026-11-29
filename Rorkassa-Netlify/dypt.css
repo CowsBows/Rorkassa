@@ -1,0 +1,99 @@
+/* =========================================================
+   Rørkassa 9.9.33 – tema «Dypt glass» (retning C), standard
+   Mørkt petrol med frostet bilde av fordelerskapet bak, ekte glass
+   med lys kant, kobber som eneste aksent. Alltid mørkt. Alle
+   glassfunksjonene (glass.js, linsen, folding, fjær) er med.
+   ========================================================= */
+html:root[data-glass="dypt"][data-tema="dypt"],html:root[data-glass="dypt"][data-tema="dypt"][data-theme][data-theme]{
+ --dp-cu:#f2b48a;--dp-cu-2:#ffd0b0;--dp-teal:#9fe0e8;
+ --dp-hot:linear-gradient(180deg,#ffc9a3,#e27d43 60%,#c4612c);
+ --gl-base:#071a20;--gl-photo:none;--gl-veil:transparent;
+ --gl-side:rgba(255,255,255,.09);--gl-top:rgba(255,255,255,.08);--gl-panel:rgba(255,255,255,.06);
+ --gl-edge:rgba(255,255,255,.18);--gl-line:rgba(255,255,255,.1);--gl-shine:rgba(255,255,255,.3);
+ --gl-shadow:0 20px 50px rgba(0,0,0,.3);--gl-shadow-soft:0 16px 40px rgba(0,0,0,.25);--gl-chip:rgba(242,180,138,.6);
+ --gl-ring:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,.08) 40%,rgba(242,180,138,.3));
+ --lg-fill:rgba(255,255,255,.08);--lg-soft:rgba(255,255,255,.1);--lg-edge:rgba(255,255,255,.16);
+ --lg-spec:inset 0 1px 0 rgba(255,255,255,.22);--lg-drop:0 20px 50px rgba(0,0,0,.25);--lg-blur:blur(30px) saturate(1.5);--lg-blobs:none;
+ --bg:#071a20;--surface:rgba(255,255,255,.08);--surface-2:rgba(255,255,255,.06);--surface-3:rgba(255,255,255,.12);
+ --ink:#eef6f7;--muted:rgba(238,246,247,.74);--line:rgba(255,255,255,.1);--line-2:rgba(255,255,255,.18);
+ --accent:#f2b48a;--accent-2:#ffd0b0;--accent-soft:rgba(242,180,138,.16);--on-accent:#2a1206;
+ --side-bg:transparent;--side-ink:#eef6f7;--side-muted:rgba(238,246,247,.78);--side-hover:rgba(255,255,255,.07);--side-active:rgba(255,255,255,.16);--side-active-ink:#ffffff;--side-active-shadow:inset 0 1px 0 rgba(255,255,255,.3);--side-mark:#f2b48a;--side-line:rgba(255,255,255,.1);--side-logo:#f2b48a;--side-drop:#bfe9f0;
+ --top-bg:transparent;--top-ink:#eef6f7;--top-muted:rgba(238,246,247,.78);--top-hover:rgba(255,255,255,.08);--top-logo:#f2b48a;--top-o:#f2b48a;--top-drop:#bfe9f0;--top-line:transparent;
+ --auth-bg:#071a20;--sheet:transparent;
+ color-scheme:dark;font-family:"Manrope",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+html:root[data-glass="dypt"][data-tema="dypt"] body{background:#071a20!important;color:var(--ink);font-family:"Manrope",-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+.dp-layer{background:#071a20 url("dypt-bg-d.webp") center/cover no-repeat!important}
+@media(max-width:800px){.dp-layer{background-image:url("dypt-bg-m.webp")!important}}
+.dp-layer::before{content:"";position:absolute;left:-120px;top:-80px;width:460px;height:460px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,150,90,.32),rgba(240,150,90,0))}
+.dp-layer::after{content:"";position:absolute;right:-160px;bottom:80px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,190,200,.22),rgba(60,190,200,0))!important}
+html[data-theme="dark"] .dp-layer::after{inset:auto -160px 80px auto}
+
+/* Arket: ingen flate – innholdet ligger rett på bildet, kortene er glass */
+html:root[data-glass="dypt"][data-tema="dypt"] .workspace{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:root[data-glass="dypt"][data-tema="dypt"] .workspace::before,html:root[data-glass="dypt"][data-tema="dypt"] .workspace::after{display:none!important}
+html:root[data-glass="dypt"][data-tema="dypt"] :is(.top,.tabs){backdrop-filter:blur(30px) saturate(1.6)!important;-webkit-backdrop-filter:blur(30px) saturate(1.6)!important;border:1px solid var(--gl-edge)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 44px rgba(0,0,0,.35)!important}
+html:root[data-glass="dypt"][data-tema="dypt"] #view :is(.card,.rk-row,.hy-card,.rk-block,.example-list,.guide-banner,.catalogue-product){background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 20px 50px rgba(0,0,0,.25)!important;backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);border-radius:24px!important}
+html:root[data-glass="dypt"][data-tema="dypt"] .catalogue-product{padding:14px!important;margin-bottom:10px}
+
+/* Overskrift */
+html:root[data-glass="dypt"][data-tema="dypt"] .gl-hero .gl-crumb{display:none}
+html:root[data-glass="dypt"][data-tema="dypt"] :is(.gl-hero h1,.page-head h1){font-weight:800;letter-spacing:-.035em;color:#fff}
+html:root[data-glass="dypt"][data-tema="dypt"] .gl-hero .gl-lead{color:rgba(238,246,247,.78)}
+
+/* Søkefelt: glasspille, kobber mikrofon */
+html:root[data-glass="dypt"][data-tema="dypt"] #q{border-radius:999px!important;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.24)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 40px rgba(0,0,0,.3)!important;color:#fff!important;backdrop-filter:blur(30px) saturate(1.6)}
+html:root[data-glass="dypt"][data-tema="dypt"] #q::placeholder{color:rgba(238,246,247,.7)}
+html:root[data-glass="dypt"][data-tema="dypt"] .search{border-radius:999px}
+/* Hovedknapper: blank kobberpille */
+html:root[data-glass="dypt"][data-tema="dypt"] :is(.btn.primary,.search .search-submit,.example-chip.voice-chip){background:var(--dp-hot)!important;color:#2a1206!important;border:0!important;border-radius:999px!important;filter:none!important;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 5px rgba(120,40,0,.25),0 8px 20px rgba(226,125,67,.35)!important}
+html:root[data-glass="dypt"][data-tema="dypt"] :is(.btn.primary,.search .search-submit,.example-chip.voice-chip) svg{color:#2a1206}
+html:root[data-glass="dypt"][data-tema="dypt"] :is(.btn.primary,.search .search-submit)::before,html:root[data-glass="dypt"][data-tema="dypt"] :is(.btn.primary,.search .search-submit)::after{display:none!important}
+/* Andre knapper og brikker: glasspiller */
+html:root[data-glass="dypt"][data-tema="dypt"] .btn:not(.primary):not(.danger){background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.18)!important;color:#eef6f7!important;border-radius:999px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)!important}
+html:root[data-glass="dypt"][data-tema="dypt"] :is(.chip,.src-chip,.example-chip:not(.voice-chip)){background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.16)!important;color:rgba(238,246,247,.92)!important;border-radius:999px!important;box-shadow:none!important}
+html:root[data-glass="dypt"][data-tema="dypt"] .top-search .search-examples .example-chip:not(.voice-chip){background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.16)!important;color:rgba(238,246,247,.92)!important}
+html:root[data-glass="dypt"][data-tema="dypt"] :is(.chip.on,.chip[aria-pressed="true"],.chip[aria-selected="true"],.src-chip.on){background:rgba(255,255,255,.22)!important;border-color:rgba(255,255,255,.4)!important;color:#fff!important;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)!important}
+html:root[data-glass="dypt"][data-tema="dypt"] .search-modes{background:transparent!important;border:0!important;box-shadow:none!important;gap:8px;padding:0!important}
+html:root[data-glass="dypt"][data-tema="dypt"] .search-modes button{border-radius:999px!important;border:1px solid rgba(255,255,255,.14)!important;background:rgba(255,255,255,.06)!important;color:rgba(238,246,247,.85)!important}
+html:root[data-glass="dypt"][data-tema="dypt"] .search-modes button[aria-pressed="true"]{background:rgba(255,255,255,.22)!important;border-color:rgba(255,255,255,.4)!important;color:#fff!important;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)!important}
+
+/* «I dag»: ett glasskort med skillelinjer */
+html:root[data-glass="dypt"][data-tema="dypt"] .idag-list{gap:0!important;padding:6px 0;border-radius:26px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 20px 50px rgba(0,0,0,.25);backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5)}
+html:root[data-glass="dypt"][data-tema="dypt"] .idag-row{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:12px 16px!important;position:relative}
+html:root[data-glass="dypt"][data-tema="dypt"] .idag-row+.idag-row::before{content:"";position:absolute;left:68px;right:16px;top:0;height:1px;background:rgba(255,255,255,.1)}
+html:root[data-glass="dypt"][data-tema="dypt"] .idag-ico{background:rgba(242,180,138,.18)!important;color:var(--dp-cu)!important;border-radius:12px!important;box-shadow:none!important}
+html:root[data-glass="dypt"][data-tema="dypt"] .idag-head h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(238,246,247,.7)}
+
+/* Fanelinje og sidemeny */
+html:root[data-glass="dypt"][data-tema="dypt"] .tabs{background:rgba(255,255,255,.1)!important}
+@media(max-width:800px){html:root[data-glass="dypt"][data-tema="dypt"] .tabs{background:rgba(12,30,36,.7)!important}}
+html:root[data-glass="dypt"][data-tema="dypt"] .tabs a.nav-item[aria-current="page"]{background:rgba(255,255,255,.18)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)!important;border-radius:999px}
+html.lg-lens-on[data-glass="dypt"] .tabs .lg-lens{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+html:root[data-glass="dypt"][data-tema="dypt"] .tabs a.side-brand .brand-logo{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)!important}
+html:root[data-glass="dypt"][data-tema="dypt"] .gl-night:not(.gl-jul),html:root[data-glass="dypt"][data-tema="dypt"] #theme-toggle{display:none!important}
+html:root[data-glass="dypt"][data-tema="dypt"] .top :is(.crew-mascot,.top-mascot){display:none!important}
+
+/* Innlogging */
+html:root[data-glass="dypt"][data-tema="dypt"] .rk-auth{background:#071a20 url("dypt-bg-m.webp") center/cover no-repeat!important}
+html:root[data-glass="dypt"][data-tema="dypt"] .rk-auth::before{display:none!important}
+html:root[data-glass="dypt"][data-tema="dypt"] .rk-auth-card{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.2)!important;backdrop-filter:blur(30px)}
+.tema-opt[data-tema-opt="dypt"] .tema-sw i{background:url("dypt-bg-m.webp") center/cover,#071a20}
+/* Felt, segmenter og resultatbokser: glass i stedet for tette flater */
+html:root[data-glass="dypt"][data-tema="dypt"] :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.18)!important;color:#fff!important}
+html:root[data-glass="dypt"][data-tema="dypt"] select option{background:#0d2a30;color:#fff}
+html:root[data-glass="dypt"][data-tema="dypt"] :is(.seg,.result,.formula,svg.diag,.storage-row,.bank-line,.spor-row,.spor-compose,.asm-stage-card,.asm-stage,.supplier-tile,.brand-chip-wrap,.tema-opt,.fj-opt){background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.14)!important}
+html:root[data-glass="dypt"][data-tema="dypt"] .spor-compose{backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5)}
+html:root[data-glass="dypt"][data-tema="dypt"] #view :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea):not(#q){border-radius:12px!important;padding-left:12px!important;padding-right:12px!important;min-height:44px}
+html:root[data-glass="dypt"][data-tema="dypt"] #view textarea{padding-top:10px!important}
+html:root[data-glass="dypt"][data-tema="dypt"] :is(.spor-compose,.spor-entry,.gl-side-search,.search) :is(input,textarea){background:transparent!important;border:0!important;box-shadow:none!important}
+html:root[data-glass="dypt"][data-tema="dypt"] .spor-compose{border-radius:22px!important}
+html:root[data-glass="dypt"][data-tema="dypt"] #view :is(.spor-compose,.spor-entry,.search) :is(input,textarea):not(#q){background:transparent!important;border:0!important;box-shadow:none!important}
+html:root[data-glass="dypt"][data-tema="dypt"] #view .spor-entry>div{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:999px!important}
+/* Kontrast: mørkt slør over fotoet så hvit tekst alltid står tydelig */
+.dp-layer{background-image:linear-gradient(rgba(3,16,20,.5),rgba(3,16,20,.5)),url("dypt-bg-d.webp")!important}
+@media(max-width:800px){.dp-layer{background-image:linear-gradient(rgba(3,16,20,.5),rgba(3,16,20,.5)),url("dypt-bg-m.webp")!important}}
+html:root[data-glass="dypt"][data-tema="dypt"],html:root[data-glass="dypt"][data-tema="dypt"][data-theme][data-theme]{--muted:rgba(238,246,247,.84);--side-muted:rgba(238,246,247,.86);--top-muted:rgba(238,246,247,.86)}
+html:root[data-glass="dypt"][data-tema="dypt"] #view svg.diag{background:rgba(0,0,0,.22)!important}
+html:root[data-glass="dypt"][data-tema="dypt"],html:root[data-glass="dypt"][data-tema="dypt"][data-theme][data-theme]{--muted:rgba(238,246,247,.9);--top-o:#ffcfae;--side-logo:#ffcfae;--top-logo:#ffcfae;--side-muted:rgba(238,246,247,.95);--top-muted:rgba(238,246,247,.95)}
+html:root[data-glass="dypt"][data-tema="dypt"] #view .card.job-blank{padding:22px!important}

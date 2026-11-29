@@ -1,0 +1,112 @@
+/* =========================================================
+   Rørkassa 9.9.32 – tema «Minimal» (standard)
+   Rent og rolig, som en grossistbutikk: svart toppfelt, hvit flate,
+   tynne skillelinjer, svarte knapper, ingen pynt.
+   ========================================================= */
+html:root[data-tema="minimal"][data-glass="minimal"]{
+ --bg:#ffffff;--surface:#ffffff;--surface-2:#f4f4f4;--surface-3:#ebebeb;
+ --line:#e6e6e6;--line-2:#d4d4d4;--ink:#111111;--muted:#5f5f5f;
+ --accent:#111111;--accent-2:#000000;--accent-soft:#f2f2f2;--on-accent:#ffffff;
+ --ok:#2e8b3e;
+ --top-bg:#111111;--top-ink:#ffffff;--top-muted:#d0d0d0;--top-hover:rgba(255,255,255,.1);--top-logo:#ffffff;--top-o:#ffffff;--top-drop:#e07a3f;--top-line:#2a2a2a;
+ --side-bg:#ffffff;--side-ink:#111111;--side-muted:#4a4a4a;--side-hover:#f4f4f4;--side-active:#f0f0f0;--side-active-ink:#111111;--side-active-shadow:none;--side-mark:#111111;--side-line:#e6e6e6;--side-logo:#111111;--side-drop:#e07a3f;
+ --auth-bg:#ffffff;--stripe:none;--page-art:none;--sheet:#ffffff;
+ --gl-base:#f2f2f2;--gl-photo:none;--gl-veil:transparent;
+ --gl-panel:#ffffff;--gl-side:rgba(255,255,255,.82);--gl-top:rgba(17,17,17,.86);--gl-edge:#e6e6e6;--gl-line:#e6e6e6;--gl-shine:rgba(255,255,255,.6);
+ --gl-shadow:0 10px 30px rgba(0,0,0,.08);--gl-shadow-soft:0 1px 2px rgba(0,0,0,.04);--gl-chip:rgba(0,0,0,.3);--gl-ring:linear-gradient(#e6e6e6,#e6e6e6);
+ --lg-fill:#ffffff;--lg-soft:#f4f4f4;--lg-edge:#e6e6e6;--lg-spec:none;--lg-drop:none;--lg-blur:blur(20px) saturate(1.6);--lg-blobs:none;
+ color-scheme:light;
+}
+html:root[data-tema="minimal"][data-glass="minimal"][data-theme="dark"]{
+ --bg:#0e0e0e;--surface:#0e0e0e;--surface-2:#1a1a1a;--surface-3:#242424;
+ --line:#262626;--line-2:#333333;--ink:#f2f2f2;--muted:#a8a8a8;
+ --accent:#ffffff;--accent-2:#e6e6e6;--accent-soft:#1f1f1f;--on-accent:#111111;--ok:#4cc265;
+ --top-bg:#000000;--top-line:#222;
+ --side-bg:#0e0e0e;--side-ink:#f2f2f2;--side-muted:#bdbdbd;--side-hover:#1a1a1a;--side-active:#1f1f1f;--side-active-ink:#ffffff;--side-mark:#ffffff;--side-line:#262626;--side-logo:#ffffff;
+ --auth-bg:#0e0e0e;--sheet:#0e0e0e;
+ --gl-base:#000000;--gl-panel:#0e0e0e;--gl-side:rgba(14,14,14,.82);--gl-top:rgba(0,0,0,.82);--gl-edge:#262626;--gl-line:#262626;
+ --lg-fill:#141414;--lg-soft:#1a1a1a;--lg-edge:#262626;
+ color-scheme:dark;
+}
+html:root[data-tema="minimal"][data-glass="minimal"] body{color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",system-ui,sans-serif;letter-spacing:-.01em}
+
+/* Toppfelt: svart, flatt */
+html:root[data-tema="minimal"][data-glass="minimal"] .top{background:var(--gl-top)!important;border:0!important;border-bottom:1px solid var(--top-line)!important;box-shadow:none!important;backdrop-filter:saturate(1.6) blur(20px)!important;-webkit-backdrop-filter:saturate(1.6) blur(20px)!important;border-radius:0!important;margin:0!important;height:56px}
+@media(min-width:801px){html:root[data-tema="minimal"][data-glass="minimal"] .top{border-radius:14px!important;margin:12px 12px 0!important;border:1px solid #1f1f1f!important}}
+html:root[data-tema="minimal"][data-glass="minimal"] .top::before,html:root[data-tema="minimal"][data-glass="minimal"] .top::after{display:none!important}
+html:root[data-tema="minimal"][data-glass="minimal"] .top :is(.crew-mascot,.top-mascot){display:none!important}
+
+/* Arbeidsflaten: hvit, uten kort-effekter */
+html:root[data-tema="minimal"][data-glass="minimal"] body{background:var(--gl-base)!important}
+html:root[data-tema="minimal"][data-glass="minimal"] .workspace{background:var(--gl-panel)!important;border:1px solid var(--gl-edge)!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media(min-width:801px){html:root[data-tema="minimal"][data-glass="minimal"] .workspace{border-radius:16px!important}}
+html:root[data-tema="minimal"][data-glass="minimal"] .workspace::before,html:root[data-tema="minimal"][data-glass="minimal"] .workspace::after{display:none!important}
+html:root[data-tema="minimal"][data-glass="minimal"] #view :is(.card,.rk-block,.hy-card,.example-list,.guide-banner){background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:10px!important;box-shadow:none!important}
+
+/* Overskrift */
+html:root[data-tema="minimal"][data-glass="minimal"] .gl-hero{display:block!important;margin:6px 0 16px}
+html:root[data-tema="minimal"][data-glass="minimal"] .gl-hero .gl-crumb{display:none}
+html:root[data-tema="minimal"][data-glass="minimal"] :is(.gl-hero h1,.page-head h1){font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+html:root[data-tema="minimal"][data-glass="minimal"] .gl-hero .gl-lead{font-size:16px;color:var(--muted);margin-top:6px}
+
+/* Knapper: svart fylt eller hvit med kant */
+html:root[data-tema="minimal"][data-glass="minimal"] .btn{border-radius:10px!important;box-shadow:none!important;filter:none!important;font-weight:600;background:var(--surface)!important;color:var(--ink)!important;border:1.5px solid var(--line-2)!important}
+html:root[data-tema="minimal"][data-glass="minimal"] .btn.primary,html:root[data-tema="minimal"][data-glass="minimal"] .search .search-submit{background:var(--accent)!important;color:var(--on-accent)!important;border:1.5px solid var(--accent)!important}
+html:root[data-tema="minimal"][data-glass="minimal"] .btn.primary svg{color:var(--on-accent)}
+html:root[data-tema="minimal"][data-glass="minimal"] :is(.btn,.search .search-submit)::before,html:root[data-tema="minimal"][data-glass="minimal"] :is(.btn,.search .search-submit)::after{display:none!important}
+html:root[data-tema="minimal"][data-glass="minimal"] .btn.danger{color:#c0182c!important}
+
+/* Søkefelt og valg */
+html:root[data-tema="minimal"][data-glass="minimal"] #q{border-radius:10px!important;background:var(--surface)!important;border:1.5px solid var(--line-2)!important;box-shadow:none!important;color:var(--ink)!important}
+html:root[data-tema="minimal"][data-glass="minimal"] #q:focus{border-color:var(--ink)!important;outline:none}
+html:root[data-tema="minimal"][data-glass="minimal"] .search-modes{background:var(--surface-2)!important;border:0!important;border-radius:10px!important;padding:3px!important;box-shadow:none!important}
+html:root[data-tema="minimal"][data-glass="minimal"] .search-modes button{border-radius:8px!important;color:var(--muted)!important;background:transparent!important;box-shadow:none!important}
+html:root[data-tema="minimal"][data-glass="minimal"] .search-modes button[aria-pressed="true"]{background:var(--surface)!important;color:var(--ink)!important;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
+html:root[data-tema="minimal"][data-glass="minimal"] :is(.chip,.src-chip,.example-chip){border-radius:8px!important;background:var(--surface)!important;color:var(--ink)!important;border:1.5px solid var(--line-2)!important;box-shadow:none!important;font-weight:500}
+html:root[data-tema="minimal"][data-glass="minimal"] :is(.chip.on,.chip[aria-pressed="true"],.chip[aria-selected="true"],.src-chip.on){background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+html:root[data-tema="minimal"][data-glass="minimal"] .top-search .search-examples .example-chip:not(.voice-chip){background:var(--surface)!important;color:var(--ink)!important;border:1.5px solid var(--line-2)!important}
+html:root[data-tema="minimal"][data-glass="minimal"] .example-chip.voice-chip{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+html:root[data-tema="minimal"][data-glass="minimal"] .example-chip.voice-chip svg{color:var(--bg)}
+
+/* «I dag»: liste med skillelinjer */
+html:root[data-tema="minimal"][data-glass="minimal"] .idag-list{gap:0!important;border-top:1px solid var(--line)}
+html:root[data-tema="minimal"][data-glass="minimal"] .idag-row{background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding-inline:0!important}
+html:root[data-tema="minimal"][data-glass="minimal"] .idag-ico{background:var(--surface-2)!important;color:var(--ink)!important;border-radius:8px!important;box-shadow:none!important}
+
+/* Søkeresultater: som en nettbutikk */
+html:root[data-tema="minimal"][data-glass="minimal"] .catalogue-product{border-bottom:1px solid var(--line)!important;padding:16px 0!important}
+html:root[data-tema="minimal"][data-glass="minimal"] .catalogue-product .product-row>.product-photo,
+html:root[data-tema="minimal"][data-glass="minimal"] .product-row .product-photo{background:#f4f4f4!important;border:0!important;border-radius:6px!important}
+html:root[data-tema="minimal"][data-glass="minimal"] .catalogue-product .product-name{font-weight:700;font-size:17px;color:var(--ink)}
+html:root[data-tema="minimal"][data-glass="minimal"] .catalogue-product .product-brand{color:var(--muted)}
+html:root[data-tema="minimal"][data-glass="minimal"] .nrf{background:transparent!important;border:0!important;color:var(--muted)!important;padding-inline:0!important}
+html:root[data-tema="minimal"][data-glass="minimal"] .variant-trigger{border:1.5px solid var(--line-2)!important;border-radius:10px!important;background:var(--surface)!important;color:var(--ink)!important;min-height:44px}
+
+/* Meny: hvit sidelinje på PC, hvit fanelinje på mobil */
+@media(min-width:801px){
+ html:root[data-tema="minimal"][data-glass="minimal"] .tabs{background:var(--gl-side)!important;border:1px solid var(--gl-edge)!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important;backdrop-filter:saturate(1.6) blur(20px)!important}
+ html:root[data-tema="minimal"][data-glass="minimal"] .tabs a.nav-item[aria-current="page"]{background:var(--side-active)!important;color:var(--ink)!important;font-weight:600;box-shadow:none!important}
+ html:root[data-tema="minimal"][data-glass="minimal"] .tabs a.nav-item[aria-current="page"]::before{background:var(--ink)!important}
+}
+@media(max-width:800px){
+ html:root[data-tema="minimal"][data-glass="minimal"] .tabs{background:var(--gl-side)!important;border:1px solid var(--gl-edge)!important;box-shadow:0 8px 28px rgba(0,0,0,.12)!important;backdrop-filter:saturate(1.6) blur(20px)!important;-webkit-backdrop-filter:saturate(1.6) blur(20px)!important;border-radius:32px!important}
+ html.lg-lens-on[data-glass="minimal"] .tabs .lg-lens{background:#111;border-color:#111;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+ html.lg-lens-on[data-glass="minimal"][data-theme="dark"] .tabs .lg-lens{background:#fff;border-color:#fff}
+ html.lg-lens-on[data-glass="minimal"] .tabs a.nav-item[aria-current="page"]{color:var(--bg)!important}
+ html:root[data-tema="minimal"][data-glass="minimal"] .tabs a.nav-item{color:var(--muted)!important}
+ html:root[data-tema="minimal"][data-glass="minimal"] .tabs a.nav-item[aria-current="page"]{color:var(--ink)!important;background:transparent!important;box-shadow:none!important;font-weight:700}
+ html:root[data-tema="minimal"][data-glass="minimal"] .tabs a.nav-item[aria-current="page"]::before{display:none!important}
+}
+/* Innlogging */
+html:root[data-tema="minimal"][data-glass="minimal"] .rk-auth{background:var(--bg)!important}
+html:root[data-tema="minimal"][data-glass="minimal"] .rk-auth::before{display:none!important}
+html:root[data-tema="minimal"][data-glass="minimal"] .rk-auth-card{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:12px!important;box-shadow:none!important;color:var(--ink)!important}
+
+.tema-opt[data-tema-opt="minimal"] .tema-sw i{background:linear-gradient(#111 0 28%,#fff 28%)}
+
+/* Juletemaene er tatt bort: ingen nedtelling, julekalender eller julepynt-bryter */
+.idag-jul,.xmas-count,[data-cal-open],.gl-jul,[data-mm-jul]{display:none!important}
+@media(max-width:800px){
+ html.lg-lens-on:root[data-tema="minimal"][data-glass="minimal"] .tabs a.nav-item[aria-current="page"]{color:#ffffff!important}
+ html.lg-lens-on:root[data-tema="minimal"][data-glass="minimal"][data-theme="dark"] .tabs a.nav-item[aria-current="page"]{color:#111111!important}
+}

@@ -1,0 +1,7 @@
+/* Brand names supplied for the Rørkassa brand selector. */
+(function(root){
+'use strict';
+root.RorkassaBrands=Object.freeze([
+'1904','a-collection','ACO','Agru','Altech','AlternaBad','AQA','Armaturjonsson','AVK','Blücher','Broen','Canes','Cimberio','Clivet','Conel','Conti+','CTC','d line','Danfoss','Dansani','Düker','Duravit','Effebi','Elysator','Faluplast','Fima','Flamco','Flexit','FM Mattsson','Fossbad','Frico','Froster','Furnes Jernstøperi','Geberit','Geesa','Georg Fischer','Glava','GPA Flowsystem','Grinnell','Grohe','Grundfos','Gustavsberg','Gutermann','Hallingplast','Hansgrohe','Hawle','Helnor','Henco','Homa','Hüppe','Ibeco','Ifö','IMI','Infraplast','INR','Intra','Isan','Isiflo','Isoterm','Jafo','Jung Pumpen','Kelvion','Kessel','Kingspan','KJ-MA System','Klart Vann','Korado','Korsbakken Bad','KROHNE','KWC','Laufen','Linn Bad','LK Systems','Lyngson','Macro Design','NIBE','Nito','Noha','Norvann','OLI','Oras','OSO Hotwater','PAM','Panasonic','Paroc','Pax','Pipelife','Plasson','Porsgrund','Pressalit','Prevex','Purmo','Purus','Quooker','Raccorderie Metalliche','REHAU','Resideo','Roca','Rockwool','Roth','Saniflo','Scala Bad','Sealskin','Sentinel','Siemens','Slidedrain','Smedbo','Strømberg','Svedbergs','Systemair','Tapwell','Tectite','Tiger','Toshiba','Tsurumi Pump','Tyco','Ulefos','Unidrain','Unipak','Uponor','Vaillant','Värmebaronen','Victaulic','Viega','Vieser','Viking','Villeroy & Boch','Volution','vonRoll','VSH','Walraven','Waterguard','Wavin','Wilo'
+]);
+})(globalThis);

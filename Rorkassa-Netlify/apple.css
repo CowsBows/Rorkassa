@@ -1,0 +1,136 @@
+/* =========================================================
+   Rørkassa 9.9.29 – tema «Apple»: følger Apples Human Interface Guidelines.
+   https://developer.apple.com/design/human-interface-guidelines/
+   - Systemfarger for lys og mørk modus (begge ferdige).
+   - Tekst i rem fra -apple-system-body, så den følger «Tekststørrelse»
+     på iPhone (Dynamic Type). Brødtekst 17 pt, store titler 34 pt.
+   - Alt som kan trykkes er minst 44 × 44 punkter.
+   - Glass bare på navigasjon (toppfelt og fanelinje). Innholdet ligger på
+     faste flater, så det er lett å lese. Kontrast minst 4,5:1.
+   - Ingen bevegelse når «Reduser bevegelse» er på.
+   ========================================================= */
+
+/* ---------- Farger (systemfarger) ---------- */
+:root[data-tema="apple"]{
+ --bg:#f2f2f7;--surface:#ffffff;--surface-2:#f2f2f7;--surface-3:#e5e5ea;
+ --line:#e5e5ea;--line-2:#c6c6c8;--ink:#000000;--muted:#6c6c70;
+ --accent:#b03a0a;--accent-2:#8c2e08;--accent-soft:#fff1e6;--on-accent:#ffffff;
+ --fill:rgba(118,118,128,.12);--fill-2:rgba(118,118,128,.2);--sep:rgba(60,60,67,.29);
+ --bar:rgba(249,249,249,.78);--bar-line:rgba(0,0,0,.12);
+ --side-bg:#f2f2f7;--side-ink:#000;--side-muted:#3c3c43;--side-hover:rgba(118,118,128,.12);--side-active:#ffffff;--side-active-ink:#000;--side-active-shadow:0 1px 3px rgba(0,0,0,.08);--side-mark:var(--accent);--side-line:var(--sep);--side-logo:var(--accent);--side-drop:#000;
+ --top-bg:var(--bar);--top-ink:#000;--top-muted:#3c3c43;--top-hover:var(--fill);--top-logo:var(--accent);--top-o:var(--accent);--top-drop:#000;--top-line:var(--bar-line);
+ --auth-bg:#f2f2f7;--stripe:none;--page-art:none;
+ color-scheme:light;
+}
+:root[data-tema="apple"][data-theme="dark"]{
+ --bg:#000000;--surface:#1c1c1e;--surface-2:#2c2c2e;--surface-3:#3a3a3c;
+ --line:#38383a;--line-2:#48484a;--ink:#ffffff;--muted:#aeaeb2;
+ --accent:#ff9f0a;--accent-2:#ffb340;--accent-soft:#3a2a14;--on-accent:#000000;
+ --fill:rgba(118,118,128,.24);--fill-2:rgba(118,118,128,.32);--sep:rgba(84,84,88,.65);
+ --bar:rgba(22,22,24,.78);--bar-line:rgba(255,255,255,.12);
+ --side-bg:#000;--side-ink:#fff;--side-muted:#ebebf5;--side-hover:rgba(118,118,128,.24);--side-active:#1c1c1e;--side-active-ink:#fff;--side-active-shadow:none;--side-drop:#fff;
+ --top-ink:#fff;--top-muted:#ebebf5;--top-drop:#fff;
+ --auth-bg:#000;
+ color-scheme:dark;
+}
+
+/* ---------- Tekst: Dynamic Type ----------
+   -apple-system-body gir 17 px som standard og følger tekststørrelsen i
+   Innstillinger på iPhone. Alt under er i rem, så det skalerer med.
+   1rem = 17 pt (Body). */
+:root[data-tema="apple"]{font-size:17px}
+@supports (font:-apple-system-body){:root[data-tema="apple"]{font:-apple-system-body}}
+:root[data-tema="apple"] body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;font-size:1rem;line-height:1.35;letter-spacing:-.022em;background:var(--bg)!important;color:var(--ink)}
+:root[data-tema="apple"] :is(h1,.page-head h1,.gl-hero h1){font-size:2rem;line-height:1.15;font-weight:700;letter-spacing:.01em}       /* Large Title 34 */
+:root[data-tema="apple"] #view h2{font-size:1.294rem;line-height:1.25;font-weight:700;letter-spacing:-.02em}                     /* Title 2 22 */
+:root[data-tema="apple"] #view h3{font-size:1.176rem;line-height:1.25;font-weight:600}                                           /* Title 3 20 */
+:root[data-tema="apple"] #view :is(p,li,td,th,label,.lead,.gl-lead,.page-head p){font-size:1rem;line-height:1.35}                /* Body 17 */
+:root[data-tema="apple"] #view :is(.hint,small,.muted,.sub,.meta,.idag-txt small,.rk-row small,.card small){font-size:.882rem;line-height:1.3;color:var(--muted)} /* Subhead 15 */
+:root[data-tema="apple"] #view :is(.idag-txt b,.rk-row b,.card b,.card strong){font-size:1rem;font-weight:600}                    /* Headline 17 */
+:root[data-tema="apple"] #view :is(.lbl,.eyebrow,.gl-crumb,.section-label,.idag-head span){font-size:.765rem;letter-spacing:0;text-transform:none;color:var(--muted)} /* Footnote 13 */
+
+/* ---------- Navigasjon: glass, som i iOS ---------- */
+:root[data-tema="apple"] .top{background:var(--bar)!important;backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);border-bottom:.5px solid var(--bar-line)!important;box-shadow:none!important}
+:root[data-tema="apple"] .top :is(button,a,.icon-btn,.rk-userbtn){min-width:44px;min-height:44px}
+@media(max-width:800px){
+ :root[data-tema="apple"] .tabs{background:var(--bar)!important;backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);
+  border:.5px solid var(--bar-line)!important;border-radius:999px!important;left:12px!important;right:12px!important;bottom:calc(env(safe-area-inset-bottom) + 6px)!important;
+  box-shadow:0 8px 30px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.5)!important;padding:4px!important}
+ :root[data-tema="apple"][data-theme="dark"] .tabs{box-shadow:0 8px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)!important}
+ :root[data-tema="apple"] .tabs a.nav-item{min-height:54px;min-width:44px;border-radius:999px;color:var(--ink)!important;font-size:.647rem;font-weight:600}
+ :root[data-tema="apple"] .tabs a.nav-item[aria-current="page"]{color:var(--accent)!important;background:var(--fill)!important;box-shadow:none!important}
+ :root[data-tema="apple"] .tabs a.nav-item::before{display:none!important}
+ :root[data-tema="apple"] .workspace{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+ :root[data-tema="apple"] .gl-fold{display:none!important}
+}
+
+/* ---------- Innhold: faste flater ---------- */
+:root[data-tema="apple"] .workspace{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+:root[data-tema="apple"] #view :is(.card,.idag-row,.rk-row,.hy-card,.rk-block,.example-list,.guide-banner){background:var(--surface)!important;border:0!important;border-radius:16px!important;box-shadow:none!important;backdrop-filter:none!important}
+:root[data-tema="apple"] .idag-list{gap:0!important;border-radius:16px;overflow:hidden;background:var(--surface)}
+:root[data-tema="apple"] .idag-list .idag-row{border-radius:0!important;min-height:60px;position:relative}
+:root[data-tema="apple"] .idag-list .idag-row+.idag-row::before{content:"";position:absolute;left:60px;right:0;top:0;height:.5px;background:var(--sep)}
+:root[data-tema="apple"] .idag-ico{background:var(--accent)!important;color:var(--on-accent)!important;border-radius:9px!important;box-shadow:none!important}
+
+/* ---------- Kontroller: minst 44 × 44 ---------- */
+:root[data-tema="apple"] :is(.btn,button.chip,.chip,.chip.sm,.src-chip,.example-chip,[role="tab"],[role="radio"],.search-modes button,.calc-tabs button,.seg button,.fj-opt,.tema-opt,select,.mm-tile,.spor-ghost,.crew-joke){min-height:44px!important;height:auto!important}
+/* Tekstknapper og lenker som står alene: høyere trykkflate uten å endre utseendet */
+:root[data-tema="apple"] :is(.text-button,.rk-link,.spor-link,.hy-src a,#view details>summary){display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+:root[data-tema="apple"] #view details>summary{display:flex}
+:root[data-tema="apple"] .hy-src a{padding-block:4px}
+/* Enheter i feltetiketter: nok kontrast */
+:root[data-tema="apple"] #view label .u{color:var(--muted)!important}
+:root[data-tema="apple"] :is(.btn.sm,.icon-btn,button[aria-label]:not(.btn)){min-height:44px;min-width:44px}
+:root[data-tema="apple"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),:root[data-tema="apple"] textarea,:root[data-tema="apple"] select{min-height:44px;font-size:max(1rem,16px)!important;border-radius:12px!important;background:var(--fill)!important;border:0!important;color:var(--ink)!important;box-shadow:none!important}
+:root[data-tema="apple"] :is(input,textarea,select):focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent)!important}
+:root[data-tema="apple"] input:is([type="checkbox"],[type="radio"]){width:22px;height:22px;accent-color:var(--accent)}
+:root[data-tema="apple"] label:has(>input:is([type="checkbox"],[type="radio"])){min-height:44px;display:flex;align-items:center;gap:10px}
+:root[data-tema="apple"] #q{border-radius:12px!important}
+/* Knapper: kapsel, 17 pt halvfet */
+:root[data-tema="apple"] .btn{border-radius:999px!important;font-size:1rem;font-weight:600;padding-inline:18px;background:var(--fill)!important;color:var(--accent)!important;border:0!important;box-shadow:none!important;filter:none!important}
+:root[data-tema="apple"] .btn.primary,:root[data-tema="apple"] .search .search-submit{background:var(--accent)!important;color:var(--on-accent)!important}
+:root[data-tema="apple"] .btn.primary svg{color:var(--on-accent)}
+:root[data-tema="apple"] .btn.danger{background:var(--fill)!important;color:#d70015!important}
+:root[data-tema="apple"][data-theme="dark"] .btn.danger{color:#ff6961!important}
+:root[data-tema="apple"] :is(.btn,.search .search-submit)::before,:root[data-tema="apple"] :is(.btn,.search .search-submit)::after{display:none!important}
+/* Brikker */
+:root[data-tema="apple"] :is(.chip,.src-chip,.example-chip){border-radius:999px!important;background:var(--fill)!important;color:var(--ink)!important;border:0!important;box-shadow:none!important;font-size:.882rem;font-weight:500;padding-inline:14px}
+:root[data-tema="apple"] :is(.chip.on,.chip[aria-pressed="true"],.chip[aria-selected="true"],.src-chip.on,.example-chip.voice-chip){background:var(--accent)!important;color:var(--on-accent)!important}
+:root[data-tema="apple"] .example-chip.voice-chip svg{color:var(--on-accent)}
+/* Segmentert kontroll */
+:root[data-tema="apple"] .search-modes{background:var(--fill)!important;border:0!important;border-radius:999px!important;padding:3px!important;box-shadow:none!important}
+:root[data-tema="apple"] .search-modes button{border-radius:999px!important;color:var(--ink)!important;background:transparent!important;font-weight:500}
+:root[data-tema="apple"] .search-modes button[aria-pressed="true"]{background:var(--surface)!important;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)!important;font-weight:600}
+:root[data-tema="apple"][data-theme="dark"] .search-modes button[aria-pressed="true"]{background:#636366!important}
+
+/* Sidemenyen på PC/iPad: som en iPadOS-sidelinje */
+@media(min-width:801px){
+ :root[data-tema="apple"] .tabs{background:var(--side-bg)!important;border-right:.5px solid var(--sep)!important;box-shadow:none!important;backdrop-filter:none!important}
+ :root[data-tema="apple"] .tabs a.nav-item{min-height:44px;border-radius:10px;color:var(--ink)!important;font-size:1rem}
+ :root[data-tema="apple"] .tabs a.nav-item svg{color:var(--accent)}
+ :root[data-tema="apple"] .tabs a.nav-item[aria-current="page"]{background:var(--accent)!important;color:var(--on-accent)!important}
+ :root[data-tema="apple"] .tabs a.nav-item[aria-current="page"] :is(svg,.nav-num){color:var(--on-accent)!important}
+ :root[data-tema="apple"] .tabs a.nav-item[aria-current="page"]::before{display:none}
+ :root[data-tema="apple"] .top{border-radius:0!important}
+}
+
+/* Velkomst og innlogging: rolig og lesbar */
+:root[data-tema="apple"] .rk-auth{background:var(--bg)!important}
+:root[data-tema="apple"] .rk-auth::before{display:none!important}
+:root[data-tema="apple"] .rk-auth-card{background:var(--surface)!important;color:var(--ink)!important;border:0!important;border-radius:20px!important;box-shadow:0 10px 40px rgba(0,0,0,.08)!important}
+
+/* Ingen pynt som stjeler oppmerksomhet fra innholdet */
+:root[data-tema="apple"] :is(.top::after,.top::before){display:none!important}
+
+/* Reduser bevegelse */
+@media(prefers-reduced-motion:reduce){
+ :root[data-tema="apple"] *,:root[data-tema="apple"] *::before,:root[data-tema="apple"] *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+/* Fargeprøve i Innstillinger */
+.tema-opt[data-tema-opt="apple"] .tema-sw i{background:linear-gradient(#f2f2f7 0 50%,#000 50%),#fff}
+:root[data-tema="apple"] .top-search .search-examples .example-chip:not(.voice-chip),
+:root[data-tema="apple"] .time-quick .chip{min-height:44px!important;padding:6px 14px!important;background:var(--fill)!important;color:var(--accent)!important;border-radius:999px!important}
+/* Stor tittel øverst på Varesøk, som i iOS */
+:root[data-tema="apple"] .gl-hero{display:block!important;margin:4px 0 14px}
+:root[data-tema="apple"] .gl-hero .gl-crumb{display:none}
+:root[data-tema="apple"] .gl-hero .gl-lead{color:var(--muted);margin-top:6px;font-size:1rem}

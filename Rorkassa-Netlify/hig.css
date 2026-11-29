@@ -1,0 +1,31 @@
+/* Rørkassa 9.9.31 – Apples krav om trykkflater i ALLE temaer.
+   Alt som kan trykkes er minst 44 × 44 punkter. Utseendet beholdes; bare
+   høyden/bredden øker der den var for liten. Lastes sist, så den vinner. */
+html:root :is(.btn,.chip,.src-chip,.example-chip,.search-modes button,.mm-tile,.seg button,.calc-tabs button,.spor-ghost,.crew-joke,.fj-opt,.tema-opt,select,[role="tab"],[role="radio"]){min-height:44px!important}
+html:root .top-search .search-examples .example-chip,
+html:root .top-search .search-examples .example-chip.voice-chip,
+html:root .time-quick .chip{min-height:44px!important}
+html:root #view button[aria-label]:not(.btn):not(.chip),
+html:root .search button[aria-label],
+html:root .top :is(button,a.icon-btn,.rk-userbtn){min-width:44px!important;min-height:44px!important}
+html:root :is(.text-button,.rk-link,.spor-link,.hy-src a,.nw-side,.fb-side){display:inline-flex;align-items:center;min-height:44px}
+html:root #view details>summary{display:flex;align-items:center;min-height:44px}
+html:root :is(.nw-side,.fb-side){display:flex}
+html:root label:has(>input:is([type="checkbox"],[type="radio"])){display:inline-flex;align-items:center;gap:8px;min-height:44px}
+@media(max-width:800px){
+ html:root .gl-fold{display:none!important}
+ html:root .top{column-gap:0}
+ html:root .top .mobile-brand{min-width:0;flex:0 1 auto}
+ html:root .top .crew-mascot{flex:0 6 auto;min-width:30px;overflow:hidden}
+}
+/* Kontrast minst 4,5:1 */
+html:root #view label .u{color:var(--muted)!important}
+:root:not([data-theme="dark"]):is([data-tema="lys"],[data-tema="klassisk"]){--accent:#a84a10}
+:root[data-tema="jul-vhs"]:not([data-theme="dark"]){--accent:#c41a32}
+:root[data-tema="jul-arcade"]:not([data-theme="dark"]){--accent:#c42633}
+:root[data-tema="retro"]:not([data-theme="dark"]){--accent:#b3245a}
+html:root[data-glass="liquid"][data-tema]{--accent:#ad4a12;--top-logo:#ad4a12;--side-logo:#ad4a12;--lq-hot:linear-gradient(180deg,#f0884a,#c4450f 55%,#a5380a)}
+/* Julekulene man kan fange i Koselig jul: større trykkflate rundt kula */
+html:root .jw-orn::after{content:"";position:absolute;inset:-6px -10px}
+html:root[data-tema="jul-memphis"]:not([data-theme="dark"]){--accent:#c4134a}
+:root[data-tema="jul-koselig"][data-theme="dark"]{--accent:#f0626b;--on-accent:#2a0608}

@@ -1,0 +1,41 @@
+/* Rørkassa 8.8 – tilbakemelding */
+.fb-dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;box-shadow:var(--shadow)}
+.fb-dialog::backdrop{background:rgb(12 29 24/.6)}
+.fb-form{display:flex;flex-direction:column;gap:14px}
+.fb-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.fb-head h2{margin:2px 0 0;font-size:20px}
+.fb-dialog .hint{margin:0}
+.fb-stars{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.fb-stars legend{font-weight:600;font-size:13px;margin-bottom:6px;padding:0}
+.fb-star-row{display:flex;gap:6px}
+.fb-star{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font-size:24px;line-height:1;cursor:pointer;transition:transform .1s,color .1s,background .1s}
+.fb-star.on{color:#e2a400;background:rgb(226 164 0/.14);border-color:rgb(226 164 0/.5)}
+.fb-star:active{transform:scale(.92)}
+.fb-star:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fb-star-label{font-size:13px;color:var(--muted)}
+.fb-dialog textarea{width:100%;resize:vertical;min-height:64px;font:inherit}
+.fb-ideas{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.fb-idea{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:999px;padding:6px 11px;font:inherit;font-size:12px;cursor:pointer;min-height:32px}
+.fb-dialog .fb-ideas .fb-idea.on{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+.fb-status{min-height:1.2em;margin:0;font-size:13px;color:var(--muted)}
+.fb-status.bad{color:var(--bad,#b3261e)}
+.fb-thanks{text-align:center;padding:18px 6px 6px}
+.fb-thanks h2{margin:4px 0 6px}
+.fb-thanks p{color:var(--muted);margin:0 0 16px}
+.fb-big{font-size:42px;margin:0}
+.fb-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;width:100%;margin-top:12px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;background:var(--surface-2)}
+.fb-foot p{margin:0;flex:1 1 220px;font-size:13px}
+.fb-foot svg,.fb-side svg,.fb-nudge-ico svg{width:16px;height:16px;vertical-align:-3px}
+.fb-side{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:left}
+.fb-side:hover{border-color:var(--accent)}
+.fb-nudge{position:fixed;z-index:60;right:16px;bottom:16px;width:min(380px,calc(100vw - 24px));display:flex;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:0 10px 30px rgb(0 0 0/.18);animation:fb-in .25s ease-out}
+.fb-nudge p{margin:4px 0 10px;font-size:13px;color:var(--muted)}
+.fb-nudge .actions{display:flex;flex-wrap:wrap;gap:6px}
+.fb-nudge-ico{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgb(226 164 0/.15);color:#e2a400}
+@keyframes fb-in{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:760px){.fb-nudge{left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));width:auto}}
+@media (prefers-reduced-motion:reduce){.fb-nudge{animation:none}.fb-star{transition:none}}
+/* Admin-lista */
+.rk-feedback .rk-row{align-items:flex-start}
+.rk-stars{color:#e2a400;letter-spacing:1px;font-size:13px}
+.rk-fb-text{margin:6px 0 0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}

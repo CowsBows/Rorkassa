@@ -1,0 +1,114 @@
+/* Innlogging (versjon 8.6) */
+html.rk-locked body>*:not(#rk-auth):not(#toast){display:none!important}
+html.rk-locked body{background:#203b34}
+.rk-auth{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:max(28px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));background:radial-gradient(120% 80% at 50% 0%,#2b4c43 0%,#203b34 55%,#182d27 100%)}
+.rk-auth-card{width:min(420px,100%);display:grid;gap:16px;background:var(--surface,#fff);color:var(--ink,#14212c);border-radius:18px;padding:26px 22px 22px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.rk-auth-brand{display:flex;align-items:center;gap:12px}
+.rk-auth-brand .rk-logo{width:46px;height:46px;flex:none;background:#203b34;border-radius:12px;padding:6px}
+.rk-auth-brand b{display:block;font:800 21px/1.1 var(--f-display,system-ui);letter-spacing:-.01em}
+.rk-auth-brand small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.rk-tabs{width:100%}
+.rk-tabs button{font-size:14px;padding:10px 6px}
+.rk-auth-head h1{margin:0;font:750 24px/1.15 var(--f-display,system-ui);letter-spacing:-.01em}
+.rk-auth-head p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.rk-auth form{display:grid;gap:12px}
+.rk-auth form .btn.primary{width:100%;justify-content:center;min-height:50px;font-size:15px;margin-top:4px}
+.rk-auth>.rk-auth-card>.btn{width:100%;justify-content:center}
+.rk-auth input{font-size:16px}
+.rk-auth-status{margin:0;padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.45;background:var(--bad-soft,#fbe9e7);color:var(--bad,#a8321f)}
+.rk-auth-status:empty{display:none}
+.rk-auth-status.is-ok{background:var(--good-soft,#e5f2ea);color:var(--good,#2d6a4f)}
+.rk-link{justify-self:center;background:none;border:0;padding:8px 6px;color:var(--accent-2,#b45f29);font:650 14px var(--f-body,system-ui);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.rk-center{text-align:center;margin:0}
+.rk-auth-foot{margin:0;color:rgba(244,238,226,.72);font-size:12px;text-align:center}
+.rk-spin{width:34px;height:34px;margin:10px auto;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:rk-spin .8s linear infinite}
+@keyframes rk-spin{to{transform:rotate(360deg)}}
+.btn.is-busy{opacity:.75;cursor:progress}
+/* Passordfelt med vis/skjul */
+.rk-pw{position:relative}
+.rk-pw input{padding-right:48px;width:100%}
+.rk-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;border:0;background:none;color:var(--muted);border-radius:8px;cursor:pointer}
+.rk-eye .ico{width:20px;height:20px}
+.rk-eye.on{color:var(--accent-2)}
+/* Innstillinger: konto og administrasjon */
+.rk-settings{display:grid;gap:20px;margin-bottom:24px}
+.rk-who .ico{color:var(--accent)}
+.rk-admin h3{margin:0 0 8px;font-size:14px}
+.rk-block{display:grid;gap:4px}
+.rk-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rk-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.rk-row>div:first-child{min-width:0;flex:1 1 220px}
+.rk-row b{font-size:14px}
+.rk-row small{display:block;color:var(--muted);font-size:12px;margin-top:2px;overflow-wrap:anywhere}
+.rk-row.is-used,.rk-row.is-blocked{background:var(--surface-2)}
+.rk-row.is-used .rk-code{color:var(--muted);text-decoration:line-through}
+.rk-code{font-family:var(--f-mono,ui-monospace,monospace);letter-spacing:.06em}
+.rk-note{font-size:13px;color:var(--ink)}
+.rk-actions{display:flex;flex-wrap:wrap;gap:6px}
+.pill.rk-bad{background:var(--bad-soft);color:var(--bad)}
+.rk-newcode{display:grid;gap:8px;padding:16px;border-radius:12px;border:1px solid var(--accent);background:var(--accent-soft)}
+.rk-newcode .eyebrow{margin:0}
+.rk-codebig{font:800 34px/1.1 var(--f-mono,ui-monospace,monospace);letter-spacing:.08em;color:var(--ink);user-select:all}
+.rk-temp{flex-basis:100%;display:grid;gap:6px;padding:12px;border-radius:10px;background:var(--accent-soft)}
+.rk-temp p{margin:0;font-size:13px}
+.rk-temp code{font:700 20px var(--f-mono,ui-monospace,monospace);letter-spacing:.04em;user-select:all}
+.rk-temp .btn{justify-self:start}
+.rk-pwform .field{margin:0}
+@media(max-width:650px){.rk-auth-card{padding:22px 18px 18px;border-radius:16px}.rk-codebig{font-size:30px}.rk-row .rk-actions{width:100%}.rk-admin .g2,.rk-account .g2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rk-spin{animation-duration:2s}}
+
+/* Versjon 8.7: innlogging er valgfri */
+.rk-skip{background:none;border:0;color:#f4eee2;font:650 15px var(--f-body,system-ui);padding:12px 16px;min-height:48px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;border-radius:10px}
+.rk-skip:hover,.rk-skip:focus-visible{background:rgba(244,238,226,.1)}
+.rk-userbtn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:650 13px var(--f-body,system-ui);cursor:pointer;white-space:nowrap}
+.rk-userbtn .ico{width:17px;height:17px}
+.rk-userbtn.is-in{color:var(--accent)}
+.rk-userbtn.is-in .ico{color:var(--good,#2d6a4f)}
+.rk-userbtn:hover{border-color:var(--accent)}
+@media(max-width:800px){.rk-userbtn{padding:6px 8px;min-height:34px}.rk-userbtn span{display:none}}
+/* Navn for gjester og forespørsel om engangskode */
+.rk-or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin-top:2px}
+.rk-or::before,.rk-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.rk-guest-alt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rk-guest-alt .btn{min-height:46px;font-size:14.5px}
+.rk-auth textarea{font-size:16px;min-height:80px}
+.rk-req-list .rk-row small{white-space:normal}
+.rk-req-msg{display:block;margin-top:4px;font-style:italic;color:var(--ink)}
+.rk-push{display:grid;gap:10px;padding:14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.rk-push h3{margin:0;font-size:16px;display:flex;gap:8px;align-items:center}
+.rk-push h3 .ico{width:19px;height:19px;color:var(--accent)}
+.rk-push p{margin:0;font-size:13.5px;line-height:1.5}
+.rk-push .rk-push-state{font-weight:650}
+.rk-push .rk-push-state.is-on{color:var(--good,#2d6a4f)}
+.rk-push .rk-push-state.is-warn{color:var(--warn,#8a5a00)}
+.rk-push ol{margin:0;padding-left:20px;font-size:13.5px;display:grid;gap:3px}
+
+/* Versjon 8.7: navn for gjester, be om engangskode og varsler */
+.rk-or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:2px 0 -4px}
+.rk-or::before,.rk-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.rk-guest-alt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rk-guest-alt .btn{justify-content:center;min-height:46px;font-size:14px}
+.rk-auth .u{font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted)}
+.rk-push h3{display:flex;align-items:center;gap:8px}
+.rk-push h3 .ico{width:20px;height:20px;color:var(--accent)}
+.rk-push-note{margin:0;padding:12px 14px;border-radius:10px;background:var(--surface-2);font-size:14px;line-height:1.5}
+.rk-push-on{display:flex;align-items:center;gap:8px;margin:0;font-weight:650;color:var(--good,#2d6a4f)}
+.rk-push-on .ico{width:20px;height:20px}
+.rk-requests{border:2px solid var(--accent);border-radius:12px;padding:14px}
+.rk-req-note{font-style:italic}
+.rk-nouser{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:var(--good-soft,#e5f2ea);color:var(--good,#2d6a4f);border:1px solid transparent;text-align:left;font:inherit;width:100%}
+.rk-nouser>.ico{width:24px;height:24px;flex:none;stroke-width:2.4;margin-top:1px}
+.rk-nouser b{display:block;font-size:15.5px;line-height:1.35;color:var(--ink)}
+.rk-nouser span{display:block;font-size:13.5px;line-height:1.45;margin-top:3px;color:var(--ink);opacity:.8}
+.rk-nouser-link{cursor:pointer}
+.rk-nouser-link:hover,.rk-nouser-link:focus-visible{border-color:var(--good,#2d6a4f)}
+.rk-nouser-link span{color:var(--good,#2d6a4f);opacity:1;font-weight:650}
+
+/* Versjon 9.7: slett kontoen min */
+.rk-delzone{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.rk-delform h3{margin:0;font-size:1rem;color:var(--bad)}
+.rk-delform p{margin:0;color:var(--muted)}
+.rk-delform .field{margin:0}
+.rk-delform .btn.danger[type="submit"]{background:var(--bad-soft);border-color:var(--bad)}
+
+.rk-auth-brand .rk-logo-img{padding:0;object-fit:cover;box-shadow:0 4px 14px #0005}
