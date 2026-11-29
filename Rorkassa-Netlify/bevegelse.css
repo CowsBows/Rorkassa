@@ -1,4 +1,4 @@
-/* Rørkassa 10.0 – bevegelse og flytende glass (bevegelse.js).
+/* Rørkassa 9.9.36 – bevegelse og flytende glass (bevegelse.js).
    Én bevegelse for hele appen: to kurver (myk og fjær), en for det som forsvinner (ut),
    og fire tider. Alt som beveger seg i appen bruker disse. Lastes etter alle andre stilark,
    så de samme animasjonene som før får nye, felles tider.
@@ -152,7 +152,7 @@ html .bv-write textarea.bv-write-text,html .bv-write textarea.bv-write-text:focu
 html.bv-writing,html.bv-writing body{overflow:hidden}
 
 /* =========================================================
-   10.1 Bestilling, større sjekkliste og mer liv overalt
+   9.9.36 Bestilling, større sjekkliste og mer liv overalt
    ========================================================= */
 
 /* ---------- Bestillingsknappen (bestilling.js) ---------- */

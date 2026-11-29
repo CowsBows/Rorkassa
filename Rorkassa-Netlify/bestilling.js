@@ -1,4 +1,4 @@
-/* Rørkassa 10.1 – egen knapp for bestillingslisten (bevegelse.css).
+/* Rørkassa 9.9.36 – egen knapp for bestillingslisten (bevegelse.css).
    En flytende glassknapp «Bestilling» med antall varer ligger nederst til høyre.
    Trykk, så strekker den seg ut til en egen side med bestillingslisten for den aktive
    jobben: endre antall med + og −, sveip en vare mot venstre for å fjerne den,

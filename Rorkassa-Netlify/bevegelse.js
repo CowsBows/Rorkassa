@@ -1,4 +1,4 @@
-/* Rørkassa 10.0 – bevegelse og flytende glass (bevegelse.css).
+/* Rørkassa 9.9.36 – bevegelse og flytende glass (bevegelse.css).
    1) Glasset strekker seg litt når du slipper en knapp, og lyset følger fingeren.
    2) Menylinjen på mobil krymper til en liten kapsel når du scroller ned, og vokser ut igjen.
    3) «Mer»-knappen formes om til arket den åpner, og trekker seg tilbake når arket lukkes.
