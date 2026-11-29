@@ -356,3 +356,99 @@ html[data-tema="dypt"] body:not(#_a):not(#_b) #view :is(.card, .hy-card, .idag-l
 }
 html[data-tema="dypt"] body:not(#_a):not(#_b) #view :is(.card, .hy-card)::before,
 html[data-tema="dypt"] body:not(#_a):not(#_b) #view :is(.card, .hy-card)::after { display: none !important; }
+
+/* =========================================================
+   9.9.37 – De tre grossistene: én rad, levende logoer
+   Gjelder alle temaer.
+   ========================================================= */
+.supplier-wall:has(> .wall-tile > .supplier-tile[data-v="heidenreich"]) {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+.supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"]) {
+  --gr-c: #3f8f4a;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  min-height: 104px;
+  padding: 16px 8px 14px !important;
+  text-align: center;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s ease, background-color .25s ease;
+}
+.supplier-tile[data-v="ahlsell"] { --gr-c: #1f8fe0; }
+.supplier-tile[data-v="dahl"]    { --gr-c: #2f6fd0; }
+
+.supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"]) > img {
+  height: 30px !important; width: auto !important; max-width: 100% !important;
+  object-fit: contain;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"]) > span {
+  font-size: 14px !important; font-weight: 700; line-height: 1.2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+}
+.supplier-tile[data-v="dahl"] > span { font-size: 0 !important; }
+.supplier-tile[data-v="dahl"] > span::after { content: "Dahl"; font-size: 14px; }
+
+/* Strek i grossistens farge nederst */
+.supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"])::before {
+  content: ""; position: absolute; left: 50%; bottom: 0; height: 3px; width: 100%;
+  background: var(--gr-c); transform: translateX(-50%) scaleX(0); transform-origin: center;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1); z-index: 1; border-radius: 0 !important;
+  display: block !important;
+}
+/* Lysglimt som går over flisen */
+.supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"])::after {
+  content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.16) 45%, rgba(255,255,255,.28) 50%, rgba(255,255,255,.16) 55%, transparent);
+  transform: translateX(-160%) skewX(-12deg); pointer-events: none; z-index: 2;
+  display: block !important;
+}
+
+@media (hover: hover) {
+  .supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"]):hover { transform: translateY(-2px); border-color: var(--gr-c) !important; }
+  .supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"]):hover > img { transform: translateY(-2px) scale(1.06); }
+  .supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"]):hover::before { transform: translateX(-50%) scaleX(1); }
+}
+.supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"]):active { transform: scale(.97); }
+.supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"]):is([aria-pressed="true"], :focus-visible) { border-color: var(--gr-c) !important; }
+.supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"]):is([aria-pressed="true"], :focus-visible)::before { transform: translateX(-50%) scaleX(1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"]) {
+    animation: gr-inn .6s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .supplier-tile[data-v="ahlsell"] { animation-delay: .09s; }
+  .supplier-tile[data-v="dahl"]    { animation-delay: .18s; }
+  .supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"])::after {
+    animation: gr-glimt 6.5s ease-in-out 1.2s infinite;
+  }
+  .supplier-tile[data-v="ahlsell"]::after { animation-delay: 1.6s; }
+  .supplier-tile[data-v="dahl"]::after    { animation-delay: 2s; }
+  .supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"]) > img {
+    animation: gr-logo .7s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .supplier-tile[data-v="ahlsell"] > img { animation-delay: .15s; }
+  .supplier-tile[data-v="dahl"] > img    { animation-delay: .24s; }
+}
+@keyframes gr-inn {
+  from { opacity: 0; transform: translateY(14px) scale(.96); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes gr-logo {
+  0%   { opacity: 0; transform: translateY(8px) scale(.85); }
+  60%  { opacity: 1; transform: translateY(-2px) scale(1.04); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes gr-glimt {
+  0%, 70% { transform: translateX(-160%) skewX(-12deg); }
+  85%     { transform: translateX(260%) skewX(-12deg); }
+  100%    { transform: translateX(260%) skewX(-12deg); }
+}
+html[data-tema="dypt"] body:not(#_a):not(#_b) .supplier-tile { border-radius: var(--fg-r) !important; }

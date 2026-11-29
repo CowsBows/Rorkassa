@@ -4999,7 +4999,7 @@ function cabin(JW,hero){
 
 /* ---------- Versjon 9.9.8: lynraske søk – siste søk og delebanken ---------- */
 {
- const RK='rorkassa.sistesok.v1';
+ const RK='rorkassa.sistesok.v1';try{localStorage.removeItem(RK);}catch(e){}
  const recent=()=>{try{const a=JSON.parse(localStorage.getItem(RK)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}};
  function remember(q){
   q=String(q||'').trim();if(q.length<2||q.length>60)return;
@@ -5009,11 +5009,11 @@ function cabin(JW,hero){
   try{localStorage.setItem(RK,JSON.stringify(a.slice(0,10)));}catch(e){}
  }
  const runBefore998=runSearch;
- runSearch=function(q,resume){if(!resume)remember(q);return runBefore998.apply(this,arguments);};
+ runSearch=function(q,resume){return runBefore998.apply(this,arguments);}; /* «Nylig søkt» er fjernet (9.9.37) */
  const sokBefore998=viewSok;
  viewSok=function(){
   const t=document.createElement('template');t.innerHTML=sokBefore998();
-  const ex=t.content.querySelector('.top-search .search-examples'),a=recent().slice(0,5);
+  const ex=t.content.querySelector('.top-search .search-examples'),a=[];
   if(ex&&a.length&&!ex.querySelector('.recent-chip')){
    const w=document.createElement('template');
    w.innerHTML=a.map(x=>`<button type="button" class="example-chip recent-chip" data-act="query-example" data-v="${esc(x.q)}" title="Søk igjen">${icon('clock')}${esc(x.q)}</button>`).join('');

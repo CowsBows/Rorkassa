@@ -25,6 +25,13 @@ Ikke last opp bare HTML-filen. Behold _redirects-navnet nøyaktig.
 Ved en senere oppdatering laster du opp hele den oppdaterte mappen.
 
 
+NYTT I VERSJON 9.9.37 – GROSSIST-LOGOER OG INGEN «NYLIG SØKT»
+- «Nylig søkt» er fjernet fra Varesøk. Det som var lagret, slettes.
+- Heidenreich, Ahlsell og Dahl står i én rad med større logoer og animasjon:
+  de glir inn én etter én, et lysglimt går over logoene med jevne mellomrom,
+  og en strek i grossistens farge vises ved trykk. Av ved «Reduser bevegelse».
+
+
 NYTT I VERSJON 9.9.36 – GROSSIST-FORM (FAG)
 - Inspirert av Heidenreich, Brødrene Dahl og Ahlsell: flatt og saklig.
   De mørke fargene og kobberet er beholdt.
