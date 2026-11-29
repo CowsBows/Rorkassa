@@ -301,7 +301,15 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{font-size:14px;line-hei
 <link rel="stylesheet" href="hig.css?v=8">
 <link rel="stylesheet" href="bredde.css?v=1">
 <link rel="stylesheet" href="rydd.css?v=5">
-<link rel="stylesheet" href="fag.css?v=8">
+<link rel="stylesheet" href="fag.css?v=12">
+<script>/* Grossist-logoene glir inn første gang raden kommer til syne, og bare én gang */
+(function(){var H=document.documentElement,done=false,io=null;
+function start(){if(done)return;done=true;H.classList.add("gr-play");setTimeout(function(){H.classList.add("gr-seen")},1400);if(io)io.disconnect();mo.disconnect();}
+function watch(){var w=document.querySelector(".supplier-tile[data-v=heidenreich]");if(!w||done)return;
+ if(!("IntersectionObserver" in window)){start();return;}
+ if(io)io.disconnect();io=new IntersectionObserver(function(e){if(e[0]&&e[0].isIntersecting)start();},{threshold:.4});io.observe(w);}
+var mo=new MutationObserver(watch);
+document.addEventListener("DOMContentLoaded",function(){mo.observe(document.body,{childList:true,subtree:true});watch();});})();</script>
 <script src="auth-config.js?v=1"></script>
 <script src="auth.js?v=11"></script>
 </head>

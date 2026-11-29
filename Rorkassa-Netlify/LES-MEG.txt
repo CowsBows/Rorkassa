@@ -25,6 +25,16 @@ Ikke last opp bare HTML-filen. Behold _redirects-navnet nøyaktig.
 Ved en senere oppdatering laster du opp hele den oppdaterte mappen.
 
 
+NYTT I VERSJON 9.9.38 – LIQUID GLASS PÅ DEN RYDDIGE FORMEN
+- Standardtemaet har fått tilbake frostet glass: gjennomsiktige flater med
+  lys overkant over bildet av fordelerskapet (med mørkt slør for lesbarhet).
+- Formen fra 9.9.36 beholdes: toppstripe og bunnmeny i full bredde,
+  rolige hjørner (10 px), ingen pillevegg. På mobil er seksjonene flate.
+- Grossist-logoene glir inn første gang raden kommer til syne (bare én gang).
+- «Si hva du trenger», «Ta bilde» og «Spør Rørkassa» er tatt bort som egne
+  knapper også på PC – de finnes i søkefeltet og toppen.
+
+
 NYTT I VERSJON 9.9.37 – GROSSIST-LOGOER OG INGEN «NYLIG SØKT»
 - «Nylig søkt» er fjernet fra Varesøk. Det som var lagret, slettes.
 - Heidenreich, Ahlsell og Dahl står i én rad med større logoer og animasjon:

@@ -9,13 +9,17 @@
 
 html:root[data-tema="dypt"],
 html:root[data-glass="dypt"][data-tema="dypt"][data-theme][data-theme] {
-  --fg-r: 6px;
-  --fg-bg: #08191e;
-  --fg-surface: #0e252b;
-  --fg-surface-2: #112d34;
-  --fg-surface-3: #16373f;
-  --fg-line: #1d3d45;
-  --fg-line-2: #2a5059;
+  --fg-r: 10px;
+  --fg-base: #071a20;
+  --fg-bg: rgba(3, 14, 18, .38);                 /* felt: mørkt, litt gjennomsiktig */
+  --fg-surface: rgba(255, 255, 255, .07);        /* glassflate */
+  --fg-surface-2: rgba(255, 255, 255, .09);
+  --fg-surface-3: rgba(255, 255, 255, .16);
+  --fg-line: rgba(255, 255, 255, .12);
+  --fg-line-2: rgba(255, 255, 255, .2);
+  --fg-blur: blur(22px) saturate(1.6);
+  --fg-spec: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(255, 255, 255, .04);
+  --fg-bar: rgba(8, 26, 32, .55);                /* topp- og bunnstripe */
   --fg-cu: #ec9a66;
   --fg-cu-hover: #f2ab7d;
 
@@ -48,22 +52,28 @@ html:root[data-glass="dypt"][data-tema="dypt"][data-theme][data-theme] {
 }
 
 /* ---------- Bakgrunn: rolig og ensfarget, ikke foto ---------- */
-html[data-tema="dypt"] body { background: var(--fg-bg) !important; }
+html[data-tema="dypt"] body { background: var(--fg-base) !important; }
+/* Bildet av fordelerskapet bak glasset, med mørk slør så teksten leses godt */
 html[data-tema="dypt"] .dp-layer,
 html[data-tema="dypt"] .lq-layer {
-  background: var(--fg-bg) !important;
-  background-image: none !important;
+  background:
+    linear-gradient(180deg, rgba(5, 18, 23, .55), rgba(5, 18, 23, .78)),
+    #071a20 url("dypt-bg-d.webp") center / cover no-repeat !important;
+}
+@media (max-width: 800px) {
+  html[data-tema="dypt"] .dp-layer,
+  html[data-tema="dypt"] .lq-layer {
+    background:
+      linear-gradient(180deg, rgba(5, 18, 23, .5), rgba(5, 18, 23, .8)),
+      #071a20 url("dypt-bg-m.webp") center / cover no-repeat !important;
+  }
 }
 html[data-tema="dypt"] .dp-layer::before,
 html[data-tema="dypt"] .dp-layer::after,
 html[data-tema="dypt"] .lq-layer::before,
 html[data-tema="dypt"] .lq-layer::after { display: none !important; }
 
-/* ---------- Ingen glass, glød eller blanke kanter ---------- */
-html[data-tema="dypt"] body *:not(svg):not(svg *) {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
+/* ---------- Ingen glød eller blanke kanter fra det gamle temaet ---------- */
 html[data-tema="dypt"] :is(.btn, .chip, .card, .search, .top, .tabs, .idag-list, .seg, input, select, textarea,
   .src-chip, .example-chip, .search-modes > button, .search-submit, .nav-item, .gl-profile, details, .tema-opt, .fj-opt)::before,
 html[data-tema="dypt"] :is(.btn, .chip, .card, .search, .top, .tabs, .idag-list, .seg, input, select, textarea,
@@ -421,21 +431,21 @@ html[data-tema="dypt"] body:not(#_a):not(#_b) #view :is(.card, .hy-card)::after 
 .supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"]):is([aria-pressed="true"], :focus-visible)::before { transform: translateX(-50%) scaleX(1); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"]) {
+  html.gr-play .supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"]) {
     animation: gr-inn .6s cubic-bezier(.2,.8,.2,1) both;
   }
-  .supplier-tile[data-v="ahlsell"] { animation-delay: .09s; }
-  .supplier-tile[data-v="dahl"]    { animation-delay: .18s; }
+  html.gr-play .supplier-tile[data-v="ahlsell"] { animation-delay: .09s; }
+  html.gr-play .supplier-tile[data-v="dahl"]    { animation-delay: .18s; }
   .supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"])::after {
     animation: gr-glimt 6.5s ease-in-out 1.2s infinite;
   }
   .supplier-tile[data-v="ahlsell"]::after { animation-delay: 1.6s; }
   .supplier-tile[data-v="dahl"]::after    { animation-delay: 2s; }
-  .supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"]) > img {
+  html.gr-play .supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"]) > img {
     animation: gr-logo .7s cubic-bezier(.2,.8,.2,1) both;
   }
-  .supplier-tile[data-v="ahlsell"] > img { animation-delay: .15s; }
-  .supplier-tile[data-v="dahl"] > img    { animation-delay: .24s; }
+  html.gr-play .supplier-tile[data-v="ahlsell"] > img { animation-delay: .15s; }
+  html.gr-play .supplier-tile[data-v="dahl"] > img    { animation-delay: .24s; }
 }
 @keyframes gr-inn {
   from { opacity: 0; transform: translateY(14px) scale(.96); }
@@ -452,3 +462,63 @@ html[data-tema="dypt"] body:not(#_a):not(#_b) #view :is(.card, .hy-card)::after 
   100%    { transform: translateX(260%) skewX(-12deg); }
 }
 html[data-tema="dypt"] body:not(#_a):not(#_b) .supplier-tile { border-radius: var(--fg-r) !important; }
+
+/* =========================================================
+   9.9.38 – Liquid Glass på den ryddige formen
+   Frostet, gjennomsiktig glass med lys overkant over et mørkt bilde.
+   Formen fra grossistene beholdes: stripper i full bredde, rolige
+   hjørner, ingen pillevegg.
+   ========================================================= */
+html[data-tema="dypt"] body:not(#_a):not(#_b) :is(
+  header.top, nav.tabs, .card, .idag-list, .hy-card, .rk-auth-card, .fb-foot, dialog,
+  .btn, .chip, .src-chip, .example-chip, .search-modes > button, .seg, .supplier-tile, .fag-btn,
+  .tema-opt, .fj-opt, .storage-row, .search > #q, .spor-entry > div,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea
+) {
+  -webkit-backdrop-filter: var(--fg-blur) !important;
+  backdrop-filter: var(--fg-blur) !important;
+}
+/* Lys overkant – det som gjør at det ser ut som glass */
+html[data-tema="dypt"] body:not(#_a):not(#_b) :is(
+  .card, .idag-list, .hy-card, .rk-auth-card, .btn:not(.primary), .chip, .src-chip, .example-chip,
+  .search-modes > button, .supplier-tile, .fag-btn, .tema-opt, .fj-opt, .storage-row
+) {
+  box-shadow: var(--fg-spec) !important;
+}
+html[data-tema="dypt"] body:not(#_a):not(#_b) :is(.search > #q, .spor-entry > div,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .25), 0 1px 0 rgba(255, 255, 255, .06) !important;
+}
+/* Kobberknappen: blank glass-overflate, fortsatt ren farge */
+html[data-tema="dypt"] body:not(#_a):not(#_b) :is(.btn.primary, .search-submit, .idag-new) {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(0, 0, 0, .12) !important;
+}
+/* Topp- og bunnstripe: frostet glass i full bredde */
+html[data-tema="dypt"] body:not(#_a):not(#_b) :is(header.top, nav.tabs) {
+  background: var(--fg-bar) !important;
+}
+@media (max-width: 800px) {
+  html[data-tema="dypt"] body:not(#_a):not(#_b) header.top { box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .08) !important; }
+  html[data-tema="dypt"] body:not(#_a):not(#_b) nav.tabs { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14) !important; }
+}
+@media (min-width: 801px) {
+  html[data-tema="dypt"] body:not(#_a):not(#_b) nav.tabs { box-shadow: inset -1px 0 0 rgba(255, 255, 255, .1) !important; }
+}
+/* Valgt fane og valgt valg: litt lysere glass */
+html[data-tema="dypt"] body:not(#_a):not(#_b) :is(.chip, .src-chip, .example-chip, .search-modes > button, .seg > button):is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], .on) {
+  background: rgba(242, 180, 138, .16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25) !important;
+}
+/* Mobil: kortene er flate seksjoner – ingen glasskant eller uskarphet på dem */
+@media (max-width: 650px) {
+  html[data-tema="dypt"] body:not(#_a):not(#_b) #view .card:not(.order-card):not(.picker):not(.delfoto):not(.empty),
+  html[data-tema="dypt"] body:not(#_a):not(#_b) #view .idag-list {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    box-shadow: none !important; background: transparent !important;
+  }
+}
+/* Snarveiene som allerede finnes i søkefeltet og toppen, vises ikke som egne knapper (også på PC) */
+html[data-tema="dypt"] body:not(#_a):not(#_b) .search-hero :is(.voice-chip, .delfoto-chip, .spor-chip) { display: none !important; }
+/* Innkomsten spilles bare første gang – siden tegnes på nytt når data lastes */
+html.gr-seen .supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"]),
+html.gr-seen .supplier-tile:is([data-v="heidenreich"], [data-v="ahlsell"], [data-v="dahl"]) > img { animation: none !important; }
