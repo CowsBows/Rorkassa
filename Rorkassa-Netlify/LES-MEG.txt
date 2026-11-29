@@ -25,6 +25,22 @@ Ikke last opp bare HTML-filen. Behold _redirects-navnet nøyaktig.
 Ved en senere oppdatering laster du opp hele den oppdaterte mappen.
 
 
+NYTT I VERSJON 9.9.35 – ROLIGERE PÅ MOBIL, INGENTING KLIPPES
+- Mobil: kortene er ikke lenger bobler. Hver del er en flat seksjon i full
+  bredde med en tynn linje over. Ingenting ligger klistret mot en kant.
+- Varesøk på mobil: Delsøk/Behovssøk er én kontroll i full bredde.
+  Leverandørene står på én linje. Eksemplene er én rad som kan sveipes.
+  «Si hva du trenger», «Ta bilde» og «Spør Rørkassa» er tatt bort derfra,
+  fordi mikrofonen, kameraet og «Spør» allerede ligger i søkefeltet og toppen.
+- Søkefeltet: kortere tekst som får plass, og mikrofon og kamera overlapper
+  ikke lenger på små telefoner.
+- Verktøykasse på mobil: verktøyene er én rad som kan sveipes, og alle seks
+  fall-forhold får plass på én linje.
+- Kortere eksempeltekster i søkefelt (Fagguide, Timer, Kontakter, Spør).
+- Sidemenyen på PC: «Rørkassa» står midt på logoen.
+- Endret: rydd.css, app.js, handbook.js, spor.js, timer.js, index.html.
+
+
 NYTT I VERSJON 9.9.34 – RYDDIG
 - Liten forklaringstekst er fjernet overalt. Det som vises, forklarer seg selv.
 - Varesøk: undertittel, «1-2-3»-stegene, undertekstene i «I dag», favoritt-tipset

@@ -939,7 +939,7 @@ function refreshFilterUI(){
 }
 const earlierSearchView=viewSok;
 viewSok=function(){
- const html=earlierSearchView().replace('Finn delen.<br>Få NRF-nummeret.','Ett søk.<br>Flere leverandører.').replace('Søk i Heidenreichs produktkatalog. Finn riktig variant, kopier nummeret og legg delen rett i jobben.','Finn deler og produktmodeller fra Heidenreich, Ahlsell, Brødrene Dahl, Kruge, Tyco, Armatec og ABK-Qviller. Samle det du trenger til jobben.').replace('F.eks. ballofix 15 eller bend 45 110','Søk f.eks. kobber, ballofix eller NRF').replace("['Ballofix 15','Bend 45 110','PEX 15 mm']", "['Kobber','Bend 45 110','PEX 15 mm']");
+ const html=earlierSearchView().replace('Finn delen.<br>Få NRF-nummeret.','Ett søk.<br>Flere leverandører.').replace('Søk i Heidenreichs produktkatalog. Finn riktig variant, kopier nummeret og legg delen rett i jobben.','Finn deler og produktmodeller fra Heidenreich, Ahlsell, Brødrene Dahl, Kruge, Tyco, Armatec og ABK-Qviller. Samle det du trenger til jobben.').replace('F.eks. ballofix 15 eller bend 45 110',innerWidth<=650?(innerWidth<360?'Del eller NRF':'Søk del eller NRF'):'Søk f.eks. kobber, ballofix eller NRF').replace("['Ballofix 15','Bend 45 110','PEX 15 mm']", "['Kobber','Bend 45 110','PEX 15 mm']");
  return html.replace('<section class="remote-section" aria-label="Produkter fra Heidenreich">','<section class="remote-section" aria-label="Deler fra grossister og leverandører">'+filterHTML()).replace(/<div class="external-sources">[\s\S]*?<\/div>/,'').replace('data-v="Ballofix 15">Ballofix 15','data-v="Kobber">Kobber');
 };
 const beforeCatalogueSettings=viewOppsett;
@@ -5094,7 +5094,7 @@ function cabin(JW,hero){
   const bi=BUILTIN.filter(c=>showHidden||!hidden.has(c.id));
   return `${pageHeading('Kontakter','Ring eller send e-post til grossister, leverandører og selgerne dine med ett trykk.',`<button class="btn primary" data-act="ct-new">${icon('plus')} Ny kontakt</button>`)}
   ${ctEdit?formHTML(ctEdit):''}
-  <div class="search sm ct-search">${icon('search')}<input id="ct-q" type="search" placeholder="Søk på firma, navn eller nummer" aria-label="Søk i kontakter"></div>
+  <div class="search sm ct-search">${icon('search')}<input id="ct-q" type="search" placeholder="Firma, navn eller nummer" aria-label="Søk i kontakter"></div>
   <section class="ct-sec"><h2>Mine kontakter <span class="u">${own.length||''}</span></h2>
    ${own.length?`<ul class="ct-list">${own.map(c=>card(c,false)).join('')}</ul>`:`<p class="hint ct-empty">Legg inn din faste selger eller butikken du bruker mest – så ringer du dem med ett trykk. Kontakter med e-post brukes også når du sender en bestilling fra en jobb.</p>`}</section>
   <section class="ct-sec"><h2>Grossister</h2><p class="hint">Sentralbord og kundeservice. Finn din lokale butikk og selger på nettsiden deres, og legg dem inn under «Mine kontakter».</p>

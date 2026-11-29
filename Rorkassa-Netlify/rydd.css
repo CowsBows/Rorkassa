@@ -88,3 +88,156 @@ details.rk-privacy > p { margin: 4px 0 0; line-height: 1.5; }
 .time-nav-label small,
 .storage-row small,
 .gl-who small { font-size: 14px !important; }
+
+/* =====================================================================
+   9.9.35 – Ingenting klipper eller ligger mot kanten
+   ===================================================================== */
+
+/* Mobil: ikke alt skal være bobler. Kortene blir flate seksjoner i full
+   bredde, skilt med en tynn linje – slik ren.css var ment. Glass-temaene
+   la boble, kant og runde hjørner tilbake uten luft, så innholdet lå
+   klistret mot kanten. Nå er boblen borte i stedet. */
+@media (max-width: 650px) {
+  html #view { padding-left: 16px !important; padding-right: 16px !important; }
+  html #view .card:not(.order-card):not(.picker):not(.delfoto):not(.empty),
+  html #view .idag-list {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    border: 0 !important;
+    border-top: 1px solid var(--line, rgba(255,255,255,.12)) !important;
+    border-radius: 0 !important;
+    padding: 20px 0 4px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  html #view .card::before,
+  html #view .card::after,
+  html #view .idag-list::before,
+  html #view .idag-list::after { display: none !important; }
+  html #view details.card:not([open]) { padding-bottom: 0 !important; }
+  /* «I dag»-lista: rader i full bredde uten innrykk */
+  html #view .idag-list { padding-top: 0 !important; border-top: 0 !important; }
+  html #view .idag-row { padding-left: 0 !important; padding-right: 0 !important; }
+  /* Notat: «legg til»-raden er ikke en egen boble */
+  html #view .note-add {
+    background: transparent !important; border: 0 !important; box-shadow: none !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    padding: 0 !important; border-radius: 0 !important;
+  }
+}
+
+/* Søket på mobil: kompakt, ingen vegg av knapper */
+@media (max-width: 650px) {
+  /* Delsøk / Behovssøk: én segmentert kontroll i full bredde */
+  html .search-hero .search-modes {
+    display: grid !important; grid-template-columns: 1fr 1fr; gap: 4px;
+    width: 100%; padding: 3px; border-radius: 12px;
+    background: rgba(255,255,255,.06); border: 1px solid var(--line, rgba(255,255,255,.12));
+  }
+  html .search-hero .search-modes > button {
+    min-height: 38px !important; height: 38px; padding: 0 10px !important;
+    font-size: 15px !important; border-radius: 9px !important;
+    justify-content: center; border: 0 !important; box-shadow: none !important;
+  }
+  html .search-hero .search-modes > button:not([aria-pressed="true"]):not(.on) { background: transparent !important; }
+
+  /* Leverandører: fire like store valg på én linje */
+  html .search-hero .src-pick, html .search-hero .src-row { width: 100%; }
+  html .search-hero .src-row {
+    display: flex !important; flex-wrap: nowrap !important; gap: 6px; padding: 0 !important; overflow: visible !important;
+  }
+  html .search-hero .src-chip {
+    flex: 1 1 auto; min-height: 36px !important; height: 36px !important; min-width: 0 !important;
+    padding: 0 10px !important; font-size: 14px !important; justify-content: center; gap: 6px;
+    white-space: nowrap; transform: none !important; box-shadow: none !important;
+  }
+  html .search-hero .src-chip .src-dot { width: 7px !important; height: 7px !important; flex: none; }
+
+  /* Eksempler: én rad som kan sveipes sidelengs */
+  html .search-hero .search-examples {
+    flex-wrap: nowrap !important; overflow-x: auto; overscroll-behavior-x: contain;
+    scrollbar-width: none; gap: 6px; margin-right: -16px; padding-right: 16px;
+    -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+            mask-image: linear-gradient(90deg, #000 88%, transparent);
+  }
+  html .search-hero .search-examples::-webkit-scrollbar { display: none; }
+  html .search-hero .example-chip {
+    flex: none; min-height: 34px !important; height: 34px; padding: 0 12px !important;
+    font-size: 14px !important; white-space: nowrap; box-shadow: none !important;
+  }
+  /* Disse finnes allerede som mikrofon, kamera og «Spør» i søkefeltet og toppen */
+  html .search-hero .example-chip.voice-chip,
+  html .search-hero .example-chip.delfoto-chip,
+  html .search-hero .example-chip.spor-chip { display: none !important; }
+}
+
+/* Søkefeltet på mobil: plass til teksten, og mikrofon og kamera
+   overlapper ikke lenger hverandre. */
+@media (max-width: 650px) {
+  html .search > svg.ico { display: none !important; }
+  html .search > #q {
+    padding-left: 18px !important;
+    padding-right: 160px !important;
+    text-overflow: ellipsis;
+  }
+  html .search > .search-submit {
+    left: auto !important; right: 6px !important;
+    width: 60px !important; min-width: 60px !important;
+    padding-left: 0 !important; padding-right: 0 !important;
+  }
+  html .search > .delfoto-trigger { left: auto !important; right: 68px !important; width: 44px !important; }
+  html .search > .voice-trigger   { left: auto !important; right: 112px !important; width: 44px !important; }
+}
+
+input::placeholder { text-overflow: ellipsis; }
+@media (max-width: 360px) {
+  html .search > #q { padding-right: 150px !important; padding-left: 16px !important; }
+  html .search > .delfoto-trigger { right: 66px !important; width: 40px !important; min-width: 40px !important; }
+  html .search > .voice-trigger   { right: 106px !important; width: 40px !important; min-width: 40px !important; }
+}
+/* Tømmeknappen i søkefeltet tar plass selv når feltet er tomt */
+#q:placeholder-shown::-webkit-search-cancel-button { display: none; }
+
+/* Sidemenyen: «Rørkassa» midt på logoen nå som undertittelen er borte */
+html .side-brand { grid-template-rows: auto !important; align-items: center !important; }
+html .side-brand > .brand-logo,
+html .side-brand > .brand-name { grid-row: 1 !important; align-self: center !important; }
+@media (max-width: 650px) {
+  html #view .note-editor { padding-top: 0 !important; margin-top: 8px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+}
+
+/* Verktøykasse på mobil: verktøyene som én rad som kan sveipes,
+   ikke et rutenett av store bobler */
+@media (max-width: 650px) {
+  html #view .chips.calc-tabs {
+    display: flex !important; flex-wrap: nowrap !important; gap: 6px;
+    overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+    margin-right: -16px; padding: 2px 16px 2px 0 !important;
+    -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+            mask-image: linear-gradient(90deg, #000 88%, transparent);
+  }
+  html #view .chips.calc-tabs::-webkit-scrollbar { display: none; }
+  html #view .chips.calc-tabs > .chip {
+    flex: none !important; width: auto !important; min-width: 0 !important;
+    display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 6px;
+    height: 38px !important; min-height: 38px !important; padding: 0 14px !important;
+    font-size: 15px !important; white-space: nowrap; box-shadow: none !important; transform: none !important;
+  }
+  html #view .chips.calc-tabs > .chip svg { width: 18px !important; height: 18px !important; margin: 0 !important; }
+
+  /* Fall-forhold (1:40 … 1:200): alle seks på én linje */
+  html #view .calc-panel .chips:not(.calc-tabs) {
+    display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px;
+    overflow: visible !important; margin: 0 !important; padding: 0 !important; -webkit-mask-image: none; mask-image: none;
+  }
+  html #view .calc-panel .chips:not(.calc-tabs) > .chip {
+    min-width: 0 !important; width: auto !important; height: 36px !important; min-height: 36px !important;
+    padding: 0 !important; font-size: 14px !important; justify-content: center; white-space: nowrap;
+  }
+
+  /* Segmenterte valg: én linje */
+  html #view .seg > button { white-space: nowrap; font-size: 15px !important; padding-left: 8px !important; padding-right: 8px !important; }
+}

@@ -433,7 +433,7 @@ root.RorkassaSpor={
   if(location.hash!=='#spor')location.hash='spor';
   setTimeout(()=>{if(go&&S.draft.trim())send(S.draft,S.images);else{paint();const t=$('spor-input');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length);}}},60);
  },
- entryHTML(){return `<form class="spor-entry" data-spor-entry><label for="spor-entry-q">${ic('chat')}<b>Spør Rørkassa</b><span>Fagspørsmål, regler og bilder</span></label><div><input id="spor-entry-q" type="search" placeholder="F.eks. hvilket fall i dusjsonen?" enterkeyhint="send" autocomplete="off"><button type="submit" aria-label="Spør">${ic('send')}</button></div></form>`;}
+ entryHTML(){return `<form class="spor-entry" data-spor-entry><label for="spor-entry-q">${ic('chat')}<b>Spør Rørkassa</b><span>Fagspørsmål, regler og bilder</span></label><div><input id="spor-entry-q" type="search" placeholder="F.eks. fall i dusjsonen" enterkeyhint="send" autocomplete="off"><button type="submit" aria-label="Spør">${ic('send')}</button></div></form>`;}
 };
 doc.addEventListener('submit',e=>{
  if(!e.target.matches||!e.target.matches('[data-spor-entry]'))return;
