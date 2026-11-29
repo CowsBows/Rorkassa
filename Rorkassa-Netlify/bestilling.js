@@ -1,4 +1,4 @@
-/* Rørkassa 9.9.36 – egen knapp for bestillingslisten (bevegelse.css).
+/* Rørkassa 9.9.38 – egen knapp for bestillingslisten (bevegelse.css).
    En flytende glassknapp «Bestilling» med antall varer ligger nederst til høyre.
    Trykk, så strekker den seg ut til en egen side med bestillingslisten for den aktive
    jobben: endre antall med + og −, sveip en vare mot venstre for å fjerne den,
@@ -36,27 +36,32 @@ function persist(j){try{A().touch(j);A().save(j.id);}catch(e){}}
 /* ---------- Knappen ---------- */
 let fab=null,badge=null,P=null,lastN=-1;
 function makeFab(){
- fab=doc.createElement('button');fab.type='button';fab.className='bv-order-fab bv-glass';
- fab.innerHTML=`<i class="bv-light" aria-hidden="true"></i>${ic('list')}<span class="bv-order-label">Bestilling</span><b class="bv-order-badge">0</b>`;
+ /* Knappen ligger i toppfeltet ved siden av Spør og Konto, så den aldri dekker innhold */
+ fab=doc.createElement('button');fab.type='button';fab.className='bv-order-top rk-userbtn';
+ fab.innerHTML=`${ic('list')}<span class="bv-order-label">Bestilling</span><b class="bv-order-badge">0</b>`;
  badge=fab.querySelector('.bv-order-badge');
  fab.addEventListener('click',openPage);
- doc.body.appendChild(fab);
+ place();
  refresh();
+}
+function place(){
+ if(!fab)return;
+ const top=doc.querySelector('.top .top-right');
+ if(top&&fab.parentElement!==top)top.insertBefore(fab,top.querySelector('.rk-askbtn,.rk-userbtn:not(.bv-order-top)')||top.firstChild);
+ else if(!top&&!fab.isConnected)doc.body.appendChild(fab);
 }
 function refresh(){
  if(!fab)return;
  const j=job(),n=lineCount(j);
- const S=st();
- const ae=doc.activeElement,typing=!!(ae&&ae.matches&&ae.matches('input:not([type=checkbox]):not([type=radio]):not([type=button]),textarea,select,[contenteditable="true"]')&&!(P&&P.el.contains(ae)));
- const hide=typing||!ok()||html.classList.contains('rk-locked')||html.classList.contains('bv-writing')||!!P||(S.view==='jobber'&&S.editId);
+ place();
+ const hide=!ok()||html.classList.contains('rk-locked');
  fab.hidden=!!hide;
- html.classList.toggle('bv-has-fab',!hide);
  if(n!==lastN){
   badge.textContent=String(n);badge.hidden=n===0;
   fab.setAttribute('aria-label',`Bestilling: ${n} ${n===1?'vare':'varer'}${j?' i '+(j.title||'jobben'):''}`);
   if(lastN>=0&&n>lastN&&!calm()){
    badge.animate([{transform:'scale(1)'},{transform:'scale(1.45)'},{transform:'scale(1)'}],{duration:T.slow,easing:E.fjaer});
-   fab.animate([{transform:'none'},{transform:'translateY(-6px) scale(1.06,.96)'},{transform:'none'}],{duration:T.slow,easing:E.fjaer});
+   fab.animate([{transform:'none'},{transform:'scale(1.12)'},{transform:'none'}],{duration:T.slow,easing:E.fjaer});
   }
   lastN=n;
  }
@@ -132,7 +137,7 @@ function closePage(after){
   if(ok()&&st().view==='jobber')try{A().render();}catch(e){}
   if(after)after();};
  if(calm()){p.el.animate([{opacity:1},{opacity:0}],{duration:150,easing:'linear',fill:'both'}).finished.then(done);return;}
- fab.hidden=false;const to=morph(fab,p.el);fab.hidden=true;
+ const to=morph(fab,p.el);
  if(!to||after){p.el.animate([{opacity:1},{opacity:0}],{duration:T.fast,easing:E.ut,fill:'both'}).finished.then(done);return;}
  p.el.querySelectorAll('.bv-ol-head,.bv-ol-body,.bv-ol-tools').forEach(k=>k.animate([{opacity:1},{opacity:0}],{duration:T.fast,easing:E.ut,fill:'both'}));
  p.el.animate([{transform:'none',borderRadius:'0px'},{transform:to,borderRadius:'28px'}],{duration:T.base,easing:E.myk,fill:'both'}).finished.then(done);
@@ -201,7 +206,6 @@ function start(){
  new MutationObserver(refresh).observe(html,{attributes:true,attributeFilter:['class']});
  const v=doc.getElementById('view');if(v)new MutationObserver(()=>setTimeout(refresh,0)).observe(v,{childList:true});
  setInterval(refresh,1500);
- doc.addEventListener('focusin',()=>setTimeout(refresh,0));doc.addEventListener('focusout',()=>setTimeout(refresh,60));
 }
 if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',start,{once:true});else start();
 root.RorkassaBestilling={open:openPage,close:closePage};
