@@ -220,6 +220,80 @@ function closeWrite(){
 }
 addEventListener('hashchange',()=>{if(W){const w=W;W=null;clearInterval(w.sync);w.el.remove();html.classList.remove('bv-writing');}});
 
+/* ---------- 5. Sjekklisten: sveip, hake som spretter og feiring ---------- */
+let sw=null;
+doc.addEventListener('pointerdown',e=>{
+ const li=e.target.closest&&e.target.closest('.note-items .note-item');
+ if(!li||e.target.closest('button')||e.pointerType==='mouse'&&e.button!==0)return;
+ sw={li,x:e.clientX,y:e.clientY,dx:0,on:false,id:e.pointerId,kids:[...li.children].filter(k=>!k.classList.contains('bv-light'))};
+},true);
+doc.addEventListener('pointermove',e=>{
+ if(!sw||e.pointerId!==sw.id)return;
+ const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
+ if(!sw.on){if(Math.abs(dy)>10){sw=null;return;}if(Math.abs(dx)<12)return;sw.on=true;sw.li.classList.add('bv-swiping');const a=doc.activeElement;if(a&&sw.li.contains(a))a.blur();}
+ sw.dx=Math.max(-160,Math.min(160,dx));
+ sw.kids.forEach(k=>k.style.transform=`translateX(${sw.dx}px)`);
+ const dir=sw.dx>0?'right':'left';
+ if(sw.li.dataset.swipe!==dir)sw.li.dataset.swipe=dir;
+ sw.li.classList.toggle('bv-arm',Math.abs(sw.dx)>96);
+},{passive:true});
+function endSwipe(e){
+ if(!sw||e.pointerId!==sw.id)return;const s=sw;sw=null;
+ if(!s.on)return;
+ const arm=Math.abs(s.dx)>96,right=s.dx>0;
+ const reset=()=>{s.kids.forEach(k=>{const f=k.style.transform;k.style.transform='';if(!calm()&&f)k.animate([{transform:f},{transform:'none'}],{duration:T.base,easing:E.fjaer});});s.li.classList.remove('bv-swiping','bv-arm');delete s.li.dataset.swipe;};
+ if(!arm){reset();return;}
+ if(right){reset();const b=s.li.querySelector('[data-note="toggle"]');if(b)b.click();return;}
+ const del=s.li.querySelector('[data-note="del-item"]');
+ if(calm()||!del){reset();if(del)del.click();return;}
+ s.kids.forEach(k=>k.animate([{transform:k.style.transform},{transform:'translateX(-110%)'}],{duration:T.fast,easing:E.ut,fill:'forwards'}));
+ s.li.animate([{opacity:1},{opacity:0}],{duration:T.fast,easing:E.ut,delay:60,fill:'forwards'}).finished.then(()=>del.click());
+}
+doc.addEventListener('pointerup',endSwipe,true);doc.addEventListener('pointercancel',endSwipe,true);
+/* Et sveip skal ikke også bli et trykk */
+doc.addEventListener('click',e=>{const li=e.target.closest&&e.target.closest('.note-item.bv-swiping');if(li){e.preventDefault();e.stopPropagation();}},true);
+
+doc.addEventListener('click',e=>{
+ const b=e.target.closest&&e.target.closest('.note-items [data-note="toggle"]');if(!b)return;
+ const id=b.dataset.id,was=b.getAttribute('aria-checked')==='true';
+ setTimeout(()=>{
+  const li=doc.querySelector(`.note-item[data-item="${CSS.escape(id)}"]`);if(!li)return;
+  const now=li.classList.contains('is-done');if(now===was||calm())return;
+  const box=li.querySelector('.note-check');
+  if(now){
+   if(box)box.animate([{transform:'scale(.7)'},{transform:'scale(1)'}],{duration:T.base,easing:E.fjaer});
+   li.animate([{transform:'translateX(6px)'},{transform:'none'}],{duration:T.base,easing:E.fjaer});
+   const all=doc.querySelectorAll('.note-items .note-item'),done=doc.querySelectorAll('.note-items .note-item.is-done');
+   if(all.length>=2&&all.length===done.length)celebrate(box||li);
+  }else if(box)box.animate([{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:T.base,easing:E.fjaer});
+ },0);
+},true);
+function celebrate(from){
+ const r=from.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ const layer=doc.createElement('div');layer.className='bv-burst';layer.setAttribute('aria-hidden','true');doc.body.appendChild(layer);
+ const cols=['var(--accent)','var(--good,#2d6a4f)','#f2a365','#ffd166'];
+ for(let i=0;i<16;i++){
+  const p=doc.createElement('i');p.style.left=cx+'px';p.style.top=cy+'px';p.style.background=cols[i%cols.length];layer.appendChild(p);
+  const a=i/16*Math.PI*2+Math.random()*.3,d=60+Math.random()*70;
+  p.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d-30}px)) scale(.4) rotate(${(Math.random()*240)|0}deg)`,opacity:0}],{duration:700+Math.random()*250,easing:E.myk,fill:'forwards'});
+ }
+ setTimeout(()=>layer.remove(),1100);
+ const prog=doc.querySelector('.note-progress');if(prog)prog.animate([{transform:'scaleY(1)'},{transform:'scaleY(1.8)'},{transform:'scaleY(1)'}],{duration:T.slow,easing:E.fjaer});
+ try{if(root.RorkassaOrder)root.RorkassaOrder.toast('Alt er krysset av');}catch(e){}
+}
+
+/* ---------- 6. Lys der fingeren treffer kort og fliser ---------- */
+const CARDS='.card,.jobcard,.idag-main,.supplier-tile,.merke-tile,.brand-logo-tile,.fag-btn,.fag-cat,.mm-tile,.note-item,.metric,.tool-link,.bv-ol-in';
+doc.addEventListener('pointerdown',e=>{
+ if(calm())return;
+ const c=e.target.closest&&e.target.closest(CARDS);if(!c||c.closest('.bv-glass:not(.bv-card)'))return;
+ if(!c.classList.contains('bv-glass')){
+  if(getComputedStyle(c).position==='static')c.style.position='relative';
+  c.classList.add('bv-glass','bv-card');addLight(c);
+ }else if(!c.querySelector(':scope>.bv-light'))addLight(c);
+ moveLight(e);c.classList.add('bv-lit');
+},{passive:true,capture:true});
+
 /* ---------- Start ---------- */
 function start(){
  startBar();

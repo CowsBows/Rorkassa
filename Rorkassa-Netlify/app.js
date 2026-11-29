@@ -2917,6 +2917,8 @@ ${gs.map(g=>`<h2>${esc(g.name)} <small>${KIND_LABEL[g.kind]} · ${g.lines.length
   const solid=(top.match(/#[0-9a-f]{6}/i)||[])[0]||cs.getPropertyValue('--bg').trim();if(solid)m.content=solid;
  }
  window.RorkassaTema={apply:t=>applyTema(t,true),current:()=>document.documentElement.dataset.tema||'dypt'};
+/* Bestillingsknappen (bestilling.js) leser og endrer jobbene gjennom denne */
+window.RorkassaOrder={state:()=>S,jobs:()=>sortedJobs(),num:v=>num(v),field:n=>toField(n),touch:j=>touch(j),save:id=>save(id),saveUI:()=>saveUI(),orderText:j=>orderText(j),copy:(t,ok)=>copyText(t,ok),go:v=>go(v),render:()=>render(),toast:m=>toast(m)};
 function applyTema(t,persist=true){
   if(!TEMA.some(x=>x[0]===t))t='dypt';
   document.documentElement.dataset.tema=t;

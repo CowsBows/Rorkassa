@@ -150,3 +150,106 @@ html .bv-write textarea.bv-write-text,html .bv-write textarea.bv-write-text:focu
  html #toast{background:var(--ink)}
 }
 html.bv-writing,html.bv-writing body{overflow:hidden}
+
+/* =========================================================
+   10.1 Bestilling, større sjekkliste og mer liv overalt
+   ========================================================= */
+
+/* ---------- Bestillingsknappen (bestilling.js) ---------- */
+.bv-order-fab{position:fixed;z-index:60;right:max(16px,env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));
+ display:flex;align-items:center;gap:8px;height:56px;padding:0 18px 0 16px;border:0;border-radius:28px;cursor:pointer;
+ font:800 15px/1 var(--f-body,inherit);color:var(--ink);overflow:hidden;
+ background:color-mix(in srgb,var(--surface,var(--bg)) 66%,transparent);-webkit-backdrop-filter:var(--bv-glass-blur);backdrop-filter:var(--bv-glass-blur);
+ box-shadow:var(--bv-glass-spec),0 12px 32px rgba(10,20,16,.24),0 1px 3px rgba(10,20,16,.1);touch-action:manipulation}
+.bv-order-fab>:not(.bv-light){position:relative;z-index:1}
+.bv-order-fab svg{width:22px;height:22px;color:var(--accent)}
+.bv-order-badge{min-width:24px;height:24px;padding:0 7px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:13px;font-variant-numeric:tabular-nums}
+.bv-order-badge[hidden]{display:none}
+.bv-order-fab:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+html.mm-on .bv-order-fab{bottom:calc(var(--nav-h,64px) + env(safe-area-inset-bottom) + 22px)}
+@media(max-width:420px){.bv-order-fab .bv-order-label{display:none}.bv-order-fab{padding:0 12px 0 14px}}
+@media (prefers-reduced-motion:no-preference){
+ .bv-order-fab:not([hidden]){animation:bv-fab-in var(--m-slow) var(--m-fjaer) backwards}
+ @keyframes bv-fab-in{from{opacity:0;scale:.6;translate:0 20px}}
+}
+
+/* ---------- Bestillingssiden ---------- */
+.bv-order{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;background-color:#fbf8f2;color:var(--ink);transform-origin:0 0;
+ padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.bv-ol-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);max-width:720px;width:100%;margin:0 auto}
+.bv-ol-head>div{min-width:0;display:flex;flex-direction:column;gap:6px}
+.bv-ol-head h2{margin:0;font-size:28px;line-height:1.1;font-weight:850;letter-spacing:-.02em}
+.bv-ol-sub{margin:0;color:var(--muted,currentColor);font-weight:600}
+.bv-ol-pick select{font:600 15px var(--f-body,inherit);padding:8px 34px 8px 12px;border-radius:12px;max-width:100%}
+.bv-ol-count{flex:none;font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--accent);color:#fff;font-variant-numeric:tabular-nums}
+.bv-ol-body{flex:1;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 0 calc(110px + env(safe-area-inset-bottom));max-width:720px;width:100%;margin:0 auto}
+.bv-ol-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bv-ol-row{position:relative;border-radius:16px;overflow:hidden;background:transparent;touch-action:pan-y}
+.bv-ol-row.bv-swiping{background:#dc2626}
+.bv-ol-del{position:absolute;inset:0;opacity:0;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding-right:20px;color:#fff;font-weight:800}
+.bv-ol-del svg{width:20px;height:20px}
+.bv-ol-row.bv-swiping .bv-ol-del{opacity:1}
+.bv-ol-row.bv-arm .bv-ol-del svg{animation:bv-wiggle var(--m-base) var(--m-fjaer)}
+@keyframes bv-wiggle{50%{transform:scale(1.3) rotate(-8deg)}}
+.bv-ol-in{position:relative;display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 10px 10px 16px;background:linear-gradient(var(--surface,#fff),var(--surface,#fff)),var(--bv-solid,#fbf8f2);border:1px solid var(--line);border-radius:16px}
+.bv-ol-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.bv-ol-text b{font-size:16.5px;line-height:1.3;overflow-wrap:anywhere}
+.bv-ol-text span{font-size:13px;color:var(--muted,currentColor);font-family:var(--f-mono,ui-monospace,Menlo,monospace);font-variant-numeric:tabular-nums}
+.bv-ol-step{flex:none;display:flex;align-items:center;gap:2px;border-radius:999px;background:var(--surface-2,rgba(0,0,0,.06));padding:3px}
+.bv-ol-step button{width:40px;height:40px;border:0;border-radius:50%;background:var(--surface,#fff);color:var(--ink);font:800 20px/1 var(--f-body,inherit);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.bv-ol-step button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.bv-ol-step output{min-width:34px;text-align:center;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;display:inline-block}
+.bv-ol-step small{font-size:11px;color:var(--muted,currentColor);margin-right:4px}
+.bv-ol-hint{margin:14px 4px 0;font-size:13px;color:var(--muted,currentColor)}
+.bv-ol-empty{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:28px 4px}
+.bv-ol-empty b{font-size:19px}.bv-ol-empty p{margin:0;color:var(--muted,currentColor)}
+.bv-ol-tools{position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));
+ max-width:600px;margin:0 auto;min-height:60px;border-radius:30px;display:flex;align-items:center;gap:6px;padding:6px;overflow:hidden;
+ background:color-mix(in srgb,var(--surface,var(--bg)) 62%,transparent);-webkit-backdrop-filter:var(--bv-glass-blur);backdrop-filter:var(--bv-glass-blur);box-shadow:var(--bv-glass-spec),var(--bv-glass-drop)}
+.bv-ol-tools>:not(.bv-light){position:relative;z-index:1}
+.bv-ol-tools button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 16px;border:0;border-radius:24px;background:transparent;color:inherit;font:800 15px/1 var(--f-body,inherit);cursor:pointer}
+.bv-ol-tools button svg{width:18px;height:18px}
+.bv-ol-tools .bv-ol-done{color:var(--accent);margin-right:auto}
+.bv-ol-tools .bv-ol-copy{background:var(--accent);color:#fff}
+.bv-ol-tools button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* ---------- Sjekklisten: mer plass ---------- */
+html .note-editor{grid-template-columns:minmax(0,1fr) 260px}
+@media(max-width:900px){html .note-editor{grid-template-columns:1fr}}
+html .note-items{gap:10px}
+html .note-item{min-height:60px;padding:8px 8px 8px 10px;border-radius:16px;gap:12px;position:relative;touch-action:pan-y}
+html .note-check{width:44px;height:44px;border-radius:12px}
+html .note-check .ico{width:26px;height:26px}
+html .note-item-text{font-size:17px;line-height:1.45;padding:10px 4px}
+html .note-add input{font-size:17px;min-height:52px}
+html .note-text textarea#note-text{min-height:min(30vh,280px)}
+/* Sveip: grønt bak når du drar mot høyre, rødt mot venstre */
+html .note-item.bv-swiping{overflow:hidden;user-select:none;-webkit-user-select:none}
+html .note-item[data-swipe="right"]{background:color-mix(in srgb,var(--good,#2d6a4f) 22%,var(--surface))}
+html .note-item[data-swipe="left"]{background:color-mix(in srgb,#dc2626 20%,var(--surface))}
+html .note-item[data-swipe]::before{position:absolute;top:50%;translate:0 -50%;font-weight:800;font-size:14px;pointer-events:none}
+html .note-item[data-swipe="right"]::before{content:"✓ Kryss av";left:16px;color:var(--good,#2d6a4f)}
+html .note-item[data-swipe="left"]::before{content:"Slett";right:18px;color:#dc2626}
+html .note-item.bv-arm[data-swipe="right"]{background:var(--good,#2d6a4f)}
+html .note-item.bv-arm[data-swipe="left"]{background:#dc2626}
+html .note-item.bv-arm[data-swipe]::before{color:#fff}
+.bv-burst{position:fixed;inset:0;pointer-events:none;z-index:400}
+.bv-burst i{position:absolute;width:9px;height:9px;border-radius:2px}
+
+/* ---------- Lys på kort ---------- */
+.bv-card>.bv-light{background:radial-gradient(180px 120px at var(--lx,50%) var(--ly,50%),rgba(255,255,255,.5),transparent 70%)}
+
+/* ---------- Kort glir mykt opp når de kommer inn på skjermen ---------- */
+@media (prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()){
+  html #view :is(.card,.jobcard,.supplier-tile,.fag-btn):not(.row-in){animation:bv-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  @keyframes bv-reveal{from{opacity:.25;translate:0 28px;scale:.97}}
+ }
+}
+@media (prefers-reduced-transparency:reduce){
+ .bv-order-fab,.bv-ol-tools{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--surface,var(--bg))}
+}
+
+/* Plass nederst så bestillingsknappen aldri dekker det siste på siden */
+html #view{padding-bottom:calc(var(--bv-fab-room,0px) + 0px)}
+html.bv-has-fab #view{--bv-fab-room:84px}
