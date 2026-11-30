@@ -652,7 +652,7 @@ function render(){
   if(S.view==='kalk')(COMPUTE[S.calc.tab]||COMPUTE.fall)();
   $$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===S.view?'page':'false'));
 }
-function go(view){S.view=view;S.confirm=null;render();window.scrollTo(0,0);}
+function go(view){S.view=view;S.confirm=null;render();window.scrollTo(0,0);saveUI();}
 function fromHash(){const h=location.hash.slice(1);go(VIEWS.includes(h)?h:'sok');}
 window.addEventListener('hashchange',fromHash);
 document.addEventListener('focusout',()=>{if(S.renderPending)setTimeout(()=>{if(S.renderPending&&!isTyping())render();},200);});
@@ -798,8 +798,8 @@ lsWrite=function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;
 setSync=function(s){const el=$('#sync');if(!el)return;const t={local:'Lagres på enheten','local-saved':'Lagret på enheten',saving:'Lagrer …',error:'Lagring utilgjengelig'};el.dataset.s=s;el.textContent=t[s]||t.local;};
 saveLocalNow=function(){const ok=lsWrite(LS,{settings:S.settings,varer:S.varer,jobs:S.jobs});setSync(ok?'local-saved':'error');if(!ok&&!storageWarned){storageWarned=true;toast('Kunne ikke lagre på enheten. Ta en sikkerhetskopi under Innstillinger.');}return ok;};
 save=function(){setSync('saving');saveLocalSoon();};
-saveUI=function(){clearTimeout(uiT);uiT=setTimeout(()=>lsWrite(LSUI,{activeJob:S.activeJob,calc:S.calc,onlyFav:S.onlyFav,sort:S.sort}),250);};
-function flushDevice(){clearTimeout(lsT);clearTimeout(uiT);saveLocalNow();lsWrite(LSUI,{activeJob:S.activeJob,calc:S.calc,onlyFav:S.onlyFav,sort:S.sort});}
+saveUI=function(){clearTimeout(uiT);uiT=setTimeout(()=>lsWrite(LSUI,{activeJob:S.activeJob,calc:S.calc,onlyFav:S.onlyFav,sort:S.sort,view:S.view,editId:S.editId||''}),250);};
+function flushDevice(){clearTimeout(lsT);clearTimeout(uiT);saveLocalNow();lsWrite(LSUI,{activeJob:S.activeJob,calc:S.calc,onlyFav:S.onlyFav,sort:S.sort,view:S.view,editId:S.editId||''});}
 window.addEventListener('pagehide',flushDevice);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushDevice();});
 function applyTheme(theme,persist=true){S.theme=theme;const dark=theme==='dark'||(theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';if(persist){try{localStorage.setItem('rorkassa.theme.v1',theme);}catch(e){}}const b=$('#theme-toggle');if(b){b.innerHTML=icon(dark?'sun':'moon');b.setAttribute('aria-label',dark?'Bytt til lys visning':'Bytt til mørk visning');b.title=dark?'Lys visning':'Mørk visning';}}
@@ -2096,6 +2096,7 @@ if(NoteMod){
   search:q=>searchFor(q,true),
   jobs:()=>sortedJobs().map(j=>({id:j.id,title:jobTitle(j)})),
   activeJob:()=>S.jobs[S.activeJob]?S.activeJob:'',
+  suggest(q){q=String(q||'').trim().toLowerCase();if(q.length<2)return [];const out=[],seen=new Set();for(const v of S.varer){const name=String(v.navn||'').trim();if(!name)continue;const key=name.toLowerCase();if(seen.has(key))continue;if(key.includes(q)||String(v.nrf||'').includes(q)){seen.add(key);out.push(name);if(out.length>=6)break;}}return out;},
   addLines(jobId,title,lines){
    let j=S.jobs[jobId];
    if(!j){j=newJob({title:String(title||'').slice(0,120)});S.jobs[j.id]=j;}
@@ -5347,6 +5348,12 @@ if(SporMod){
  }
 }
 
+/* Husk hvor du var sist: hvis ingen side er valgt i URL-en, åpne den du forlot. */
+try{
+ const u=lsRead(LSUI)||{};
+ if(!location.hash && u.view && VIEWS.includes(u.view) && u.view!=='sok'){location.hash=u.view;}
+ if(u.editId && S.jobs[u.editId]) S.editId=u.editId;
+}catch(e){}
 fromHash();
 applyTheme(S.theme,false);
 const initialQuery=new URL(location.href).searchParams.get('q');

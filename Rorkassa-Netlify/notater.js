@@ -35,7 +35,7 @@ const ICON={
 const ic=(n,cls='ico')=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]||''}</svg>`;
 
 /* ---------- Lagring ---------- */
-function cleanItem(i){if(!i||typeof i!=='object')return null;const text=str(i.text,300).trim();if(!text)return null;const e=UNITS[String(i.enhet||'').toLowerCase()];return {id:str(i.id,40)||newId(),text,done:!!i.done,...(e?{enhet:e}:{})};}
+function cleanItem(i){if(!i||typeof i!=='object')return null;const text=str(i.text,300).trim();if(!text)return null;const e=UNITS[String(i.enhet||'').toLowerCase()];const a=str(i.ant,12).replace(/[^\d.,]/g,'');return {id:str(i.id,40)||newId(),text,done:!!i.done,...(e?{enhet:e}:{}),...(a?{ant:a}:{})};}
 function cleanNote(n){
  if(!n||typeof n!=='object')return null;
  const items=Array.isArray(n.items)?n.items.slice(0,500).map(cleanItem).filter(Boolean):[];
@@ -81,6 +81,35 @@ function parseLine(t){
  return {navn:s.slice(0,200),ant,enhet};
 }
 
+/* ---------- Forslag: hjelp til deler og størrelser så man slipper å skrive alt ---------- */
+const SUG_TERMS=['bend 90°','bend 45°','muffe','overgangsmuffe','overgang','overgangsnippel','nippel','dobbeltnippel','reduksjon','t-rør','kryss','plugg','kappe','pressmuffe','klemringskobling','unionkobling','kuleventil','ballofix','stoppekran','tilbakeslagsventil','sikkerhetsventil','blandeventil','termostatventil','radiatorventil','reduksjonsventil','smussfilter','manometer','kobberrør','pexrør','rør-i-rør','komposittrør','avløpsrør','grenrør','sluk','gulvsluk','vannlås','stakeluke','rørklammer','røroppheng','pakning','fordelerskap','veggboks','gjennomføring'];
+const SZ_MM=['15','22','28'],SZ_KOBBER=['15','18','22','28','35','42'],SZ_PEX=['16','20','25'],SZ_AVLOP=['32','40','50','75','110'],SZ_GJENGE=['1/2"','3/4"','1"','1 1/4"'];
+function sizeSet(t){
+ if(/kobber/.test(t))return SZ_KOBBER;
+ if(/pex|rør-i-rør|kompos/.test(t))return SZ_PEX;
+ if(/avløp|avlop|sluk|bend 45|bend 90|grenrør/.test(t))return SZ_AVLOP;
+ if(/nippel|gjeng|overgang|kuleventil|ballofix|stoppekran|ventil/.test(t))return SZ_GJENGE;
+ return SZ_MM;
+}
+/* Returnerer opptil 6 forslag for teksten som skrives. */
+function suggestFor(text){
+ const t=String(text||'').trim();if(t.length<1)return [];
+ const low=t.toLowerCase(),out=[],seen=new Set();
+ const add=s=>{s=s.trim();const k=s.toLowerCase();if(s&&!seen.has(k)){seen.add(k);out.push(s);}};
+ // 1) Dine egne deler
+ try{if(app&&app.suggest)app.suggest(low).forEach(add);}catch(e){}
+ const lastIsNum=/[\d/]["]?$/.test(low)||/\b\d+\s*(mm|")?$/.test(low);
+ // 2) Har du skrevet en del uten mål? Foreslå vanlige størrelser.
+ if(low.length>=3&&!lastIsNum)for(const s of sizeSet(low)){add(`${t} ${s}`);if(out.length>=6)break;}
+ // 3) Delnavn som starter med det du skriver
+ if(out.length<6)for(const term of SUG_TERMS){if(term.startsWith(low)&&term!==low){add(term);if(out.length>=6)break;}}
+ return out.slice(0,6);
+}
+function suggestHTML(list){
+ if(!list.length)return '';
+ return `<div class="note-suggest" role="listbox" aria-label="Forslag">${list.map(s=>`<button type="button" class="note-sug" data-sug="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
+}
+
 /* ---------- Visning ---------- */
 function head(title,sub,action){return `<div class="page-head"><div><h1>${title}</h1><p class="subtitle">${sub}</p></div>${action||''}</div>`;}
 function listHTML(){
@@ -94,12 +123,22 @@ function listHTML(){
 }
 const UNIT_OPTS=[['stk','stk'],['m','m'],['sett','sett'],['pk','pk'],['rull','rull'],['l','l'],['kg','kg']];
 function itemHTML(i,idx,n){
- const cur=i.enhet||parseLine(i.text).enhet;
- return `<li class="note-item${i.done?' is-done':''}" data-item="${esc(i.id)}">
-  <button class="note-check" data-note="toggle" data-id="${esc(i.id)}" role="checkbox" aria-checked="${i.done}" aria-label="${i.done?'Fjern kryss på':'Kryss av'} ${esc(i.text)}">${ic('check')}</button>
-  <textarea class="note-item-text" data-note-item="${esc(i.id)}" rows="1" maxlength="300" aria-label="Punkt ${idx+1}" autocomplete="off" enterkeyhint="next">${esc(i.text)}</textarea>
-  <select class="note-item-unit" data-note-unit="${esc(i.id)}" aria-label="Enhet for ${esc(i.text)}">${UNIT_OPTS.map(([v,t])=>`<option value="${v}"${v===cur?' selected':''}>${t}</option>`).join('')}</select>
-  <div class="note-item-tools"><button class="icon-only" data-note="search-item" data-id="${esc(i.id)}" aria-label="Søk etter ${esc(i.text)} hos grossistene" title="Søk etter delen">${ic('search')}</button><button class="icon-only" data-note="del-item" data-id="${esc(i.id)}" aria-label="Fjern ${esc(i.text)}" title="Fjern punktet">${ic('x')}</button></div>
+ const p=parseLine(i.text),cur=i.enhet||p.enhet,ant=i.ant||p.ant||'1';
+ const id=esc(i.id);
+ return `<li class="note-item${i.done?' is-done':''}" data-item="${id}">
+  <div class="note-item-main">
+   <button class="note-check" data-note="toggle" data-id="${id}" role="checkbox" aria-checked="${i.done}" aria-label="${i.done?'Fjern kryss på':'Kryss av'} ${esc(i.text)}">${ic('check')}</button>
+   <textarea class="note-item-text" data-note-item="${id}" rows="1" maxlength="300" aria-label="Punkt ${idx+1}" autocomplete="off" enterkeyhint="next">${esc(i.text)}</textarea>
+  </div>
+  <div class="note-item-row2">
+   <div class="note-qty" role="group" aria-label="Antall">
+    <button type="button" class="note-qty-btn" data-note="qty-dec" data-id="${id}" aria-label="Færre">−</button>
+    <input class="note-qty-in" data-note-qty="${id}" inputmode="decimal" autocomplete="off" value="${esc(ant)}" aria-label="Antall">
+    <button type="button" class="note-qty-btn" data-note="qty-inc" data-id="${id}" aria-label="Flere">+</button>
+   </div>
+   <select class="note-item-unit" data-note-unit="${id}" aria-label="Enhet">${UNIT_OPTS.map(([v,t])=>`<option value="${v}"${v===cur?' selected':''}>${t}</option>`).join('')}</select>
+   <span class="note-item-tools"><button class="icon-only" data-note="search-item" data-id="${id}" aria-label="Søk etter ${esc(i.text)} hos grossistene" title="Søk etter delen">${ic('search')}</button><button class="icon-only" data-note="del-item" data-id="${id}" aria-label="Fjern ${esc(i.text)}" title="Fjern punktet">${ic('x')}</button></span>
+  </div>
  </li>`;
 }
 function jobPickHTML(n){
@@ -118,7 +157,7 @@ function editorHTML(n){
   <div class="note-check-head"><h2>Sjekkliste${t?` <span class="count">${t}</span>`:''}</h2>${t?`<div class="note-check-actions">${d?`<button class="btn sm ghost" data-note="clear-checks">Fjern alle kryss</button><button class="btn sm ghost" data-note="remove-done">Slett avkryssede (${d})</button>`:`<button class="btn sm ghost" data-note="check-all">Kryss av alle</button>`}</div>`:''}</div>
   ${t?`<div class="note-progress big"><i style="width:${Math.round(d/t*100)}%"></i></div>`:''}
   <ul class="note-items">${n.items.map((i,idx)=>itemHTML(i,idx,n)).join('')}</ul>
-  <form class="note-add" data-note-form="add"><span class="note-add-box" aria-hidden="true">${ic('plus')}</span><input id="note-new" maxlength="300" placeholder="F.eks. 2 stk bend 22" autocomplete="off" enterkeyhint="done" aria-label="Nytt punkt i sjekklisten"><button class="btn primary sm" type="submit">Legg til</button></form>
+  <form class="note-add" data-note-form="add"><span class="note-add-box" aria-hidden="true">${ic('plus')}</span><input id="note-new" maxlength="300" placeholder="F.eks. 2 stk bend 22" autocomplete="off" enterkeyhint="done" aria-label="Nytt punkt i sjekklisten"><button class="btn primary sm" type="submit">Legg til</button></form><div id="note-suggest" class="note-suggest-wrap"></div>
   ${voiceHTML('items')}
   ${T.paste?`<div class="note-paste"><label for="note-paste">Lim inn en liste – én linje blir ett punkt</label><textarea id="note-paste" rows="6" placeholder="2 stk bend 22&#10;kuleventil 15&#10;3 m kobberrør 22">${esc(T.pasteText)}</textarea><div class="actions"><button class="btn primary sm" data-note="paste-add">Legg til linjene</button><button class="btn sm ghost" data-note="paste-toggle">Avbryt</button></div></div>`:`<button class="note-link" data-note="paste-toggle">${ic('list')} Lim inn mange linjer på en gang</button>`}
   <div class="field note-text"><div class="note-text-head"><label for="note-text">Notater</label>${SR?`<button class="btn sm ghost note-mic-sm${T.listen==='text'?' on':''}" type="button" data-note="${T.listen==='text'?'dictate-stop':'dictate'}" data-target="text" aria-pressed="${T.listen==='text'}">${ic(T.listen==='text'?'stop':'mic')} ${T.listen==='text'?'Stopp':'Snakk inn'}</button>`:''}</div>${T.listen==='text'?liveHTML('text'):''}<textarea id="note-text" rows="5" maxlength="20000" placeholder="Mål, adresse, hva kunden ønsker, hva som må sjekkes …">${esc(n.text)}</textarea></div>
@@ -277,6 +316,7 @@ doc.addEventListener('click',e=>{
  switch(act){
   case 'toggle':if(item){item.done=!item.done;touch(n);paint(false);}break;
   case 'del-item':if(item){n.items=n.items.filter(i=>i!==item);touch(n);paint(false);}break;
+  case 'qty-inc':case 'qty-dec':if(item){const cur=parseFloat(String(item.ant||parseLine(item.text).ant||'1').replace(',','.'))||0;const v=Math.max(0,Math.round((cur+(act==='qty-inc'?1:-1))*100)/100);item.ant=String(v).replace('.',',');touch(n);const inp=doc.querySelector(`[data-note-qty="${CSS.escape(item.id)}"]`);if(inp)inp.value=item.ant;}break;
   case 'search-item':if(item&&app&&app.search){saveNow();app.search(parseLine(item.text).navn);}break;
   case 'check-all':n.items.forEach(i=>i.done=true);touch(n);paint(false);break;
   case 'clear-checks':n.items.forEach(i=>i.done=false);touch(n);paint(false);break;
@@ -295,7 +335,7 @@ doc.addEventListener('click',e=>{
   case 'to-job':{
    const items=b.dataset.which==='open'?n.items.filter(i=>!i.done):n.items;if(!items.length||!app||!app.addLines)break;
    const sel=doc.getElementById('note-job'),jobId=sel?sel.value:'__new';
-   const id=app.addLines(jobId,titleOf(n),items.map(i=>{const p=parseLine(i.text);return {navn:p.navn,ant:p.ant,enhet:i.enhet||p.enhet};}));
+   const id=app.addLines(jobId,titleOf(n),items.map(i=>{const p=parseLine(i.text);return {navn:p.navn,ant:i.ant||p.ant,enhet:i.enhet||p.enhet};}));
    T.jobPick=false;paint(false);
    if(id)toast(`${items.length} ${items.length===1?'linje':'linjer'} lagt i jobben`);
    break;
@@ -307,10 +347,18 @@ doc.addEventListener('input',e=>{
  if(t.id==='note-q'){T.q=t.value.slice(0,80);const r=doc.getElementById('notes-root');if(r){const y=scrollY;paint(true);scrollTo(0,y);}return;}
  if(t.id==='note-paste'){T.pasteText=t.value.slice(0,20000);return;}
  if(t.id==='note-job'){T.jobId=t.value;return;}
+ if(t.id==='note-new'){const el=doc.getElementById('note-suggest');if(el)el.innerHTML=suggestHTML(suggestFor(t.value));return;}
  const n=T.open&&note(T.open);if(!n)return;
  if(t.id==='note-title'){n.title=t.value.slice(0,120);touch(n);const h=doc.querySelector('#notes-root .page-head h1');if(h)h.textContent=titleOf(n);return;}
  if(t.id==='note-text'){n.text=t.value.slice(0,20000);touch(n);return;}
+ if(t.dataset.noteQty){const i=n.items.find(x=>x.id===t.dataset.noteQty);if(i){i.ant=t.value.replace(/[^\d.,]/g,'').slice(0,12);touch(n);}return;}
  if(t.dataset.noteItem){const i=n.items.find(x=>x.id===t.dataset.noteItem);if(i){i.text=t.value.replace(/\s*\n\s*/g,' ').slice(0,300);touch(n);}fit(t);}
+});
+/* Trykk på et forslag: fyll «Legg til»-feltet. */
+doc.addEventListener('click',e=>{
+ const s=e.target.closest&&e.target.closest('.note-sug');if(!s)return;
+ const inp=doc.getElementById('note-new');if(inp){inp.value=s.dataset.sug||'';inp.focus({preventScroll:true});}
+ const el=doc.getElementById('note-suggest');if(el)el.innerHTML='';
 });
 doc.addEventListener('change',e=>{
  const t=e.target;if(t.id==='note-job'){T.jobId=t.value;return;}
@@ -324,7 +372,7 @@ doc.addEventListener('submit',e=>{
  e.preventDefault();
  const n=T.open&&note(T.open),inp=doc.getElementById('note-new');if(!n||!inp)return;
  const lines=inp.value.split(/\r?\n/);
- if(addItems(n,lines)){inp.value='';paint(false);const again=doc.getElementById('note-new');if(again)again.focus({preventScroll:true});again?.scrollIntoView({block:'nearest'});}
+ if(addItems(n,lines)){inp.value='';paint(false);const sg=doc.getElementById('note-suggest');if(sg)sg.innerHTML='';const again=doc.getElementById('note-new');if(again)again.focus({preventScroll:true});again?.scrollIntoView({block:'nearest'});}
 });
 doc.addEventListener('keydown',e=>{
  const t=e.target;if(e.key!=='Enter'||!t.dataset||!t.dataset.noteItem)return;
