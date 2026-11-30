@@ -35,7 +35,7 @@ const ICON={
 const ic=(n,cls='ico')=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]||''}</svg>`;
 
 /* ---------- Lagring ---------- */
-function cleanItem(i){if(!i||typeof i!=='object')return null;const text=str(i.text,300).trim();if(!text)return null;return {id:str(i.id,40)||newId(),text,done:!!i.done};}
+function cleanItem(i){if(!i||typeof i!=='object')return null;const text=str(i.text,300).trim();if(!text)return null;const e=UNITS[String(i.enhet||'').toLowerCase()];return {id:str(i.id,40)||newId(),text,done:!!i.done,...(e?{enhet:e}:{})};}
 function cleanNote(n){
  if(!n||typeof n!=='object')return null;
  const items=Array.isArray(n.items)?n.items.slice(0,500).map(cleanItem).filter(Boolean):[];
@@ -92,17 +92,20 @@ function listHTML(){
  ${list.length?`<ul class="note-list">${list.map(n=>{const d=doneCount(n),t=n.items.length,p=t?Math.round(d/t*100):0;const preview=n.items.filter(i=>!i.done).slice(0,3).map(i=>i.text).join(' · ')||n.text.trim().slice(0,120);return `<li><button class="note-card${t&&d===t?' is-done':''}" data-note="open" data-id="${esc(n.id)}"><span class="note-card-top"><b>${n.pinned?ic('pin','ico note-pin'):''}${esc(titleOf(n))}</b><small>${esc(dt(n.updatedAt))}</small></span>${t?`<span class="note-progress"><i style="width:${p}%"></i></span><span class="note-count">${d===t?'Alt krysset av':`${d} av ${t} krysset av`}</span>`:''}${preview?`<span class="note-preview">${esc(preview)}</span>`:''}</button></li>`;}).join('')}</ul>`:`<p class="hint">Ingen notater passer «${esc(T.q)}».</p>`}
  <p class="hint note-foot">Notatene lagres på denne enheten og er med i sikkerhetskopien under Innstillinger.</p>`;
 }
+const UNIT_OPTS=[['stk','stk'],['m','m'],['sett','sett'],['pk','pk'],['rull','rull'],['l','l'],['kg','kg']];
 function itemHTML(i,idx,n){
+ const cur=i.enhet||parseLine(i.text).enhet;
  return `<li class="note-item${i.done?' is-done':''}" data-item="${esc(i.id)}">
   <button class="note-check" data-note="toggle" data-id="${esc(i.id)}" role="checkbox" aria-checked="${i.done}" aria-label="${i.done?'Fjern kryss på':'Kryss av'} ${esc(i.text)}">${ic('check')}</button>
   <textarea class="note-item-text" data-note-item="${esc(i.id)}" rows="1" maxlength="300" aria-label="Punkt ${idx+1}" autocomplete="off" enterkeyhint="next">${esc(i.text)}</textarea>
+  <select class="note-item-unit" data-note-unit="${esc(i.id)}" aria-label="Enhet for ${esc(i.text)}">${UNIT_OPTS.map(([v,t])=>`<option value="${v}"${v===cur?' selected':''}>${t}</option>`).join('')}</select>
   <div class="note-item-tools"><button class="icon-only" data-note="search-item" data-id="${esc(i.id)}" aria-label="Søk etter ${esc(i.text)} hos grossistene" title="Søk etter delen">${ic('search')}</button><button class="icon-only" data-note="del-item" data-id="${esc(i.id)}" aria-label="Fjern ${esc(i.text)}" title="Fjern punktet">${ic('x')}</button></div>
  </li>`;
 }
 function jobPickHTML(n){
  const jobs=app&&app.jobs?app.jobs():[];
  const open=n.items.filter(i=>!i.done).length;
- return `<div class="note-jobpick card"><h3>Legg punktene i en jobb</h3><p class="hint">Punktene blir linjer i materiallisten. Antall og enhet leses fra starten av linjen, f.eks. «2 stk» eller «3 m». Søk opp NRF senere med «Finn NRF» i jobben.</p>
+ return `<div class="note-jobpick card"><h3>Legg punktene i en jobb</h3><p class="hint">Punktene blir linjer i materiallisten. Antall leses fra starten av linjen, f.eks. «2 stk» eller «3 m», og enhet kan du velge på hvert punkt (stk, m …). Søk opp NRF senere med «Finn NRF» i jobben.</p>
  <div class="field"><label for="note-job">Jobb</label><select id="note-job">${jobs.map(j=>`<option value="${esc(j.id)}"${j.id===T.jobId?' selected':''}>${esc(j.title)}</option>`).join('')}<option value="__new"${T.jobId==='__new'||!jobs.length?' selected':''}>+ Ny jobb: ${esc(titleOf(n))}</option></select></div>
  <div class="actions"><button class="btn primary" data-note="to-job" data-which="open"${open?'':' disabled'}>Legg inn ${open} som ikke er krysset av</button><button class="btn" data-note="to-job" data-which="all">Legg inn alle ${n.items.length}</button><button class="btn ghost" data-note="job-cancel">Avbryt</button></div></div>`;
 }
@@ -292,7 +295,7 @@ doc.addEventListener('click',e=>{
   case 'to-job':{
    const items=b.dataset.which==='open'?n.items.filter(i=>!i.done):n.items;if(!items.length||!app||!app.addLines)break;
    const sel=doc.getElementById('note-job'),jobId=sel?sel.value:'__new';
-   const id=app.addLines(jobId,titleOf(n),items.map(i=>parseLine(i.text)));
+   const id=app.addLines(jobId,titleOf(n),items.map(i=>{const p=parseLine(i.text);return {navn:p.navn,ant:p.ant,enhet:i.enhet||p.enhet};}));
    T.jobPick=false;paint(false);
    if(id)toast(`${items.length} ${items.length===1?'linje':'linjer'} lagt i jobben`);
    break;
@@ -311,6 +314,7 @@ doc.addEventListener('input',e=>{
 });
 doc.addEventListener('change',e=>{
  const t=e.target;if(t.id==='note-job'){T.jobId=t.value;return;}
+ if(t.dataset&&t.dataset.noteUnit){const nn=T.open&&note(T.open);if(nn){const it=nn.items.find(x=>x.id===t.dataset.noteUnit);if(it){it.enhet=UNITS[String(t.value).toLowerCase()]||'stk';touch(nn);}}return;}
  const n=T.open&&note(T.open);if(!n||!t.dataset||!t.dataset.noteItem)return;
  const i=n.items.find(x=>x.id===t.dataset.noteItem);
  if(i&&!i.text.trim()){n.items=n.items.filter(x=>x!==i);touch(n);paint(false);}

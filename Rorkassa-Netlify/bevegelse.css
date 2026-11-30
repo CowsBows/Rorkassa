@@ -378,3 +378,11 @@ html .hy-tags>span,html .hy-fig figcaption,html .hy-src small{font-size:12.5px}
 .bv-order .bv-ol-img{grid-row:1}
 .bv-order .bv-ol-right{grid-column:1/-1}
 .bv-order .bv-ol-text .bv-ol-sum{font-size:16px;margin-top:2px}
+
+/* 9.9.41 Enhet (stk/m …) per sjekklistepunkt i Notater (notater.js) */
+html .note-item{flex-wrap:nowrap}
+html .note-item-text{flex:1 1 auto!important;min-width:0!important}
+html .note-item-unit{flex:0 0 auto!important;width:66px!important;min-width:66px!important;max-width:66px!important;box-sizing:border-box!important;align-self:center;min-height:44px;border-radius:10px;border:1px solid var(--line)!important;background:var(--surface,var(--bg))!important;color:var(--ink)!important;font:700 14px var(--f-body,inherit);padding:0 4px!important;text-align:center}
+html .note-item-unit:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+html .note-item.is-done .note-item-unit{opacity:.55}
+@media(max-width:380px){html .note-item-unit{width:56px!important;min-width:56px!important;max-width:56px!important;font-size:13px}}
