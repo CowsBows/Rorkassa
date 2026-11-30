@@ -1,4 +1,5 @@
-/* Rørkassa 9.9.39 – bestilling (bevegelse.css), inspirert av Symbrio.
+/* Rørkassa 9.9.40 – bestilling (bevegelse.css), inspirert av Symbrio.
+   9.9.40: «Hent mine priser» og prisminne per NRF (dine egne tall, i Mine varer).
    Knappen «Bestilling» i toppfeltet viser antall varer og åpner en egen side:
    - Denne jobben: én bestilling per grossist med bilde av delene, innpris, antall og sum,
      status (Utkast → Bestilt → Levert → Fakturert) med dato, ordrenummer og fakturanummer.
@@ -22,6 +23,7 @@ const ICON={
  open:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
  box:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12 4 7.5"/>',
+ price:'<path d="M3 7a2 2 0 0 1 2-2h7l9 9-7 7-9-9z"/><circle cx="8" cy="10" r="1.4" fill="currentColor"/>',
  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'
 };
 const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
@@ -180,6 +182,7 @@ function pageHTML(){
  <div class="bv-ol-body">${tab==='alle'?allTabHTML():j?jobTabHTML(j):jobTabHTML({lines:[]})}</div>
  <div class="bv-ol-tools bv-glass"><i class="bv-light" aria-hidden="true"></i>
   <button type="button" class="bv-ol-done" data-ol="close">Ferdig</button>
+  ${n&&tab==='jobb'?`<button type="button" class="bv-ol-btn" data-ol="fill-prices">${ic('price')} Hent mine priser</button>`:''}
   ${j&&tab==='jobb'?`<button type="button" class="bv-ol-btn" data-ol="open">${ic('open')} Jobben</button>`:''}
   ${n&&tab==='jobb'?`<button type="button" class="bv-ol-copy" data-ol="copy">${ic('copy')} Kopier alt</button>`:''}
  </div>`;
@@ -261,6 +264,10 @@ function onClick(e){
  if(act==='search'){closePage(()=>{location.hash='#sok';});return;}
  if(act==='open'&&j){closePage(()=>{const S=st();S.editId=j.id;S.picker=false;if(location.hash!=='#jobber')location.hash='#jobber';else A().go('jobber');});return;}
  if(act==='copy'&&j){A().copy(A().orderText(j),'Bestillingslisten er kopiert');return;}
+ if(act==='fill-prices'&&j){let filled=0;try{filled=A().fillPrices(j)||0;}catch(x){}
+  paint(false);
+  try{A().toast(filled?`${filled} innpris hentet fra prisminnet`:'Ingen lagrede priser passet. Skriv inn innpris én gang, så huskes den til neste gang.');}catch(x){}
+  return;}
  if(act==='copy-group'&&j){const sec=b.closest('.bv-og'),g=groupsOf(j).find(x=>x.id===sec.dataset.group);if(g)A().copy(groupText(j,g),'Bestillingen til '+g.name+' er kopiert');return;}
  if(act==='status'&&j){
   const sec=b.closest('.bv-og'),gid=sec.dataset.group,o=orderOf(j,gid),v=b.dataset.v;
@@ -282,7 +289,7 @@ function onInput(e){
  if(t.id==='bv-ov-q'){P.q=t.value;paint(false);return;}
  const j=job();if(!j)return;
  if(t.dataset.of){const sec=t.closest('.bv-og');const o=orderOf(j,sec.dataset.group);o[t.dataset.of]=t.value.slice(0,60);saveSoon(j);return;}
- if(t.dataset.lp==='innpris'){const row=t.closest('[data-line]'),l=row&&j.lines.find(x=>x.id===row.dataset.line);if(!l)return;l.innpris=t.value.replace(/[^\d,.\s]/g,'').slice(0,14);saveSoon(j);updateSums(j);}
+ if(t.dataset.lp==='innpris'){const row=t.closest('[data-line]'),l=row&&j.lines.find(x=>x.id===row.dataset.line);if(!l)return;l.innpris=t.value.replace(/[^\d,.\s]/g,'').slice(0,14);if(l.nrf){try{A().rememberPrice(l.nrf,l.innpris,{navn:l.navn,enhet:l.enhet});}catch(x){}}saveSoon(j);updateSums(j);}
 }
 function onChange(e){
  if(e.target.id!=='bv-ol-job'||!ok())return;
