@@ -209,9 +209,12 @@ html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .p
    - NRF-nummeret er en tydelig merkelapp: NRF | 1080219 | Kopier.
    ========================================================= */
 @media (max-width: 599px) {
-  html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products { grid-template-columns: minmax(0, 1fr) !important; gap: 14px !important; }
-  html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-row > .product-img { aspect-ratio: 16 / 10 !important; max-height: 240px !important; }
-  html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-name { font-size: 19px !important; -webkit-line-clamp: 4; }
+  html:is(:not([data-kortvisning]), [data-kortvisning="stor"]) body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products { grid-template-columns: minmax(0, 1fr) !important; gap: 14px !important; }
+  html:is(:not([data-kortvisning]), [data-kortvisning="stor"]) body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-row > .product-img { aspect-ratio: 16 / 10 !important; max-height: 240px !important; }
+  html:is(:not([data-kortvisning]), [data-kortvisning="stor"]) body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-name { font-size: 19px !important; -webkit-line-clamp: 4; }
+}
+@media (min-width: 700px) {
+  html:is(:not([data-kortvisning]), [data-kortvisning="stor"]) body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)) !important; }
 }
 html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main { gap: 10px !important; padding: 14px 14px 0 !important; }
 html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-brand { font-size: 14px !important; gap: 6px !important; }
@@ -275,3 +278,196 @@ html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .r
 }
 html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-brand > :is(.supplier-label, .product-brand-name) + .product-brand-name::before,
 html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-brand > .product-brand-name:first-child::before { content: "Merke: " !important; display: inline !important; color: var(--muted, inherit); font-weight: 400; }
+
+/* =========================================================
+   9.9.55 – Størrelse og mengde, «Hvilken mener du?», like deler, visning
+   ========================================================= */
+/* Rekkefølge i kortet: NRF, navn, fakta, merke/grossist, samme del */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main > .pfacts { order: 2 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main > .product-brand { order: 3 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main > .kk-same { order: 4 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main > .category-text { order: 5 !important; }
+
+/* Fakta: Størrelse 22 mm · Tomme 3/4" · Lengde 5 m · Du får 1 stk = 5 m */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pfacts {
+  display: flex !important; flex-wrap: wrap !important; gap: 6px !important; margin: 0 !important; padding: 0 !important; width: 100%;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pfacts .pf {
+  display: flex; flex-direction: column; gap: 2px; padding: 6px 9px; margin: 0;
+  background: var(--st-box-2, rgba(255,255,255,.07)); border: 1px solid var(--st-edge, rgba(255,255,255,.08)); border-radius: 0;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pfacts dt { margin: 0; font-size: 11.5px; font-weight: 500; color: var(--muted, inherit); letter-spacing: .01em; display: block !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pfacts dd { margin: 0; font-size: 15.5px; font-weight: 700; color: var(--ink, inherit); font-variant-numeric: tabular-nums; white-space: nowrap; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pfacts .pf-buy { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pfacts .pf-inch dd { color: var(--accent); }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pfacts.mini .pf { padding: 3px 7px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pfacts.mini dt { display: none !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pfacts.mini dd { font-size: 13px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pfacts.pd-facts { margin-top: 12px !important; }
+
+/* Samme del hos en annen grossist */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .kk-same {
+  display: flex !important; align-items: flex-start; gap: 7px; margin: 0 !important; padding: 7px 9px !important; width: 100%;
+  font-size: 13.5px !important; line-height: 1.35; color: var(--ink, inherit);
+  background: rgba(47, 158, 91, .14); border: 1px solid rgba(47, 158, 91, .45);
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .kk-same .ico { width: 17px; height: 17px; flex: none; color: #46b871; margin-top: 1px; }
+
+/* «Hvilken muffe mener du?» */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-progress .kk-ask {
+  margin: 16px 0 0 !important; padding: 14px 14px 12px !important;
+  border: 2px solid var(--accent) !important; background: color-mix(in srgb, var(--accent) 8%, transparent) !important; border-radius: 0 !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-progress .kk-ask h3 { margin: 0 0 4px !important; font-size: 20px !important; line-height: 1.2 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-progress .kk-ask .kk-ask-l { display: block !important; margin: 10px 0 0 !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: .04em; text-transform: uppercase; color: var(--muted, inherit) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-progress .kk-ask .kk-kinds { margin-top: 6px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-progress .kk-ask .kk-ask-all { margin-top: 12px !important; min-height: 40px !important; border-radius: 0 !important; }
+
+/* Visning: Store kort · Rutenett · Liste */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-progress .kk-view {
+  display: flex !important; align-items: center !important; gap: 0 !important; margin: 14px 0 0 !important; flex-wrap: wrap;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-progress .kk-view-l { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted, inherit); margin-right: 10px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-progress .kk-view button {
+  display: inline-flex !important; align-items: center !important; gap: 7px !important; min-height: 42px !important; padding: 0 12px !important; margin: 0 0 0 -1px !important;
+  font: 600 14px/1 inherit !important; font-family: inherit !important; color: var(--ink, inherit) !important;
+  background: var(--st-box, rgba(255,255,255,.045)) !important; border: 1px solid var(--st-edge-2, rgba(255,255,255,.14)) !important; border-radius: 0 !important; cursor: pointer;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-progress .kk-view button .ico { width: 18px !important; height: 18px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-progress .kk-view button[aria-pressed="true"] { background: var(--ink, #fff) !important; color: var(--bg, #111) !important; border-color: var(--ink, #fff) !important; position: relative; z-index: 1; }
+
+/* --- Rutenett: to i bredden på mobil, mange på PC --- */
+html[data-kortvisning="rutenett"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+@media (min-width: 700px) { html[data-kortvisning="rutenett"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)) !important; } }
+html[data-kortvisning="rutenett"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main { padding: 10px 10px 0 !important; gap: 8px !important; }
+html[data-kortvisning="rutenett"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-name { font-size: 15px !important; }
+html[data-kortvisning="rutenett"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .nrf-tag > .nt-c i { display: none; }
+html[data-kortvisning="rutenett"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .nrf-tag > .nt-n { font-size: 16px !important; padding: 0 7px; }
+html[data-kortvisning="rutenett"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .nrf-tag > :is(.nt-l, .nt-c) { padding: 0 6px; }
+html[data-kortvisning="rutenett"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .pfacts dd { font-size: 13.5px; }
+html[data-kortvisning="rutenett"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-actions { padding: 10px !important; }
+html[data-kortvisning="rutenett"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-actions > .btn.primary { font-size: 15px !important; min-height: 46px !important; }
+html[data-kortvisning="rutenett"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-actions > :is(.icon-only, .asm-build) { font-size: 13px !important; height: 40px !important; min-height: 40px !important; padding: 0 4px !important; }
+html[data-kortvisning="rutenett"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-actions > :is(.icon-only, .asm-build) .kk-lbl { font-size: 13px !important; }
+
+/* --- Liste: lite bilde til venstre, alt annet til høyre --- */
+html[data-kortvisning="liste"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products { grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; }
+@media (min-width: 1100px) { html[data-kortvisning="liste"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+html[data-kortvisning="liste"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-row {
+  display: grid !important; grid-template-columns: 96px minmax(0, 1fr) !important; grid-template-areas: "img main" "img act" !important; column-gap: 12px !important; padding: 10px !important;
+}
+html[data-kortvisning="liste"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-row > .product-img { grid-area: img !important; width: 96px !important; height: 96px !important; aspect-ratio: 1 / 1 !important; max-height: none !important; align-self: start; }
+html[data-kortvisning="liste"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main { grid-area: main !important; padding: 0 !important; gap: 7px !important; }
+html[data-kortvisning="liste"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-name { font-size: 16.5px !important; }
+html[data-kortvisning="liste"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-actions { grid-area: act !important; padding: 10px 0 0 !important; margin: 0 !important; flex-wrap: nowrap !important; }
+html[data-kortvisning="liste"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-actions > .btn.primary { flex: 1 1 auto !important; min-height: 44px !important; font-size: 15px !important; }
+html[data-kortvisning="liste"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-actions > :is(.icon-only, .asm-build) { flex: 0 0 auto !important; width: 44px !important; height: 44px !important; min-height: 44px !important; padding: 0 !important; }
+html[data-kortvisning="liste"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-actions > :is(.icon-only, .asm-build) .kk-lbl { display: none !important; }
+html[data-kortvisning="liste"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .nrf-tag > .nt-c i { display: none; }
+html[data-kortvisning="liste"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .nrf-tag > .nt-n { font-size: 17px !important; }
+html[data-kortvisning="liste"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .pfacts .pf { padding: 4px 7px; }
+html[data-kortvisning="liste"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .pfacts dt { display: none !important; }
+html[data-kortvisning="liste"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .pfacts dd { font-size: 14px; }
+html[data-kortvisning="liste"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .kk-same { font-size: 12.5px !important; padding: 5px 7px !important; }
+
+/* Produktarket: samme og lignende deler */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pd-sim { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pd-sim > li {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px;
+  background: var(--st-box, rgba(255,255,255,.045)); border: 1px solid var(--st-edge, rgba(255,255,255,.08));
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pd-sim > li.is-same { border: 2px solid rgba(47, 158, 91, .7); background: rgba(47, 158, 91, .1); }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pd-sim-img { width: 64px; height: 64px; display: grid; place-items: center; background: var(--kk-photo); color: #8a918d; overflow: hidden; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pd-sim-img img { width: 88%; height: 88%; object-fit: contain; mix-blend-mode: multiply; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pd-sim-main { display: grid; gap: 6px; min-width: 0; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pd-sim-tag { margin: 0; font-size: 12.5px; font-weight: 700; color: #46b871; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pd-sim-name { all: unset; cursor: pointer; font-weight: 700; font-size: 15.5px; line-height: 1.3; color: var(--ink, inherit); }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pd-sim-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pd-sim-row .nrf-tag { min-height: 32px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pd-sim-row .nrf-tag > .nt-n { font-size: 15px; padding: 0 7px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pd-sim-row .nrf-tag > .nt-c i { display: none; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pd-sim-src { font-size: 13px; color: var(--muted, inherit); }
+@media (max-width: 480px) {
+  html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pd-sim > li { grid-template-columns: 56px minmax(0, 1fr); }
+  html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pd-sim > li > .btn { grid-column: 1 / -1; min-height: 42px; }
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-actions > .btn.primary { max-width: none !important; min-width: 0 !important; }
+html:not([data-kortvisning="liste"]) body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-actions > .btn.primary { min-width: 100% !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pfacts { border: 0 !important; background: none !important; box-shadow: none !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-actions > :is(.icon-only, .asm-build) { min-width: 0 !important; overflow: hidden; }
+/* Visningsknappene: tre like store i én rad */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-progress .kk-view { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; max-width: 520px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-progress .kk-view-l { grid-column: 1 / -1; margin: 0 0 6px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-progress .kk-view button { justify-content: center !important; padding: 0 6px !important; white-space: nowrap; }
+
+/* =========================================================
+   9.9.56 – Navnet først, NRF lite på siden, tydelig søkeboks
+   ========================================================= */
+/* Kortet: navn øverst og stort. Fakta. Merke/grossist til venstre, NRF lite til høyre. */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main {
+  display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; align-items: start !important;
+  column-gap: 10px !important; row-gap: 10px !important; padding: 16px 16px 0 !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main > * { grid-column: 1 / -1; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main > .product-name { order: 0 !important; font-size: 20px !important; line-height: 1.28 !important; -webkit-line-clamp: 5 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main > .pfacts { order: 1 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main > .product-brand { order: 2 !important; grid-column: 1 / 2 !important; align-self: center !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main > .remote-meta { order: 2 !important; grid-column: 2 / 3 !important; justify-content: flex-end !important; align-self: center !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main > .kk-same { order: 3 !important; }
+/* NRF lite og rolig */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-meta .nrf.nrf-tag,
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .lh-nrf.nrf-tag,
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pd-sim-row .nrf-tag {
+  min-height: 32px !important; border: 1px solid var(--st-edge-2, rgba(255,255,255,.18)) !important; background: transparent !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-meta .nrf.nrf-tag > .nt-l,
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .lh-nrf.nrf-tag > .nt-l,
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pd-sim-row .nrf-tag > .nt-l {
+  background: transparent !important; color: var(--muted, inherit) !important; font-size: 11px !important; padding: 0 2px 0 8px !important; font-weight: 700 !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-meta .nrf.nrf-tag > .nt-n,
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .lh-nrf.nrf-tag > .nt-n { font-size: 14.5px !important; padding: 0 6px !important; letter-spacing: .02em !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-meta .nrf.nrf-tag > .nt-c,
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .lh-nrf.nrf-tag > .nt-c { border-left: 0 !important; padding: 0 8px 0 2px !important; opacity: .7; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-meta .nrf.nrf-tag > .nt-c i { display: none !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-meta .nrf.nrf-tag > .nt-c .ico,
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .lh-nrf.nrf-tag > .nt-c .ico { width: 15px !important; height: 15px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .nrf-tag.is-copied { border-color: #2f9e5b !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .nrf-tag.is-copied > .nt-c { opacity: 1; background: #2f9e5b !important; color: #fff !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .nrf-tag.is-copied > .nt-c i { display: inline !important; }
+/* Liste og rutenett: NRF under navnet når plassen er liten */
+html:is([data-kortvisning="rutenett"], [data-kortvisning="liste"]) body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main > :is(.product-brand, .remote-meta) { grid-column: 1 / -1 !important; justify-content: flex-start !important; }
+html[data-kortvisning="rutenett"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main > .product-name { font-size: 15.5px !important; }
+html[data-kortvisning="liste"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main > .product-name { font-size: 17px !important; }
+html:is([data-kortvisning="rutenett"], [data-kortvisning="liste"]) body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main { padding: 10px 10px 0 !important; row-gap: 8px !important; }
+html[data-kortvisning="liste"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main { padding: 0 !important; }
+
+/* Hurtiglista: navnet tydelig */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .live-hits .lh-name { font-size: 17px !important; font-weight: 600 !important; line-height: 1.3 !important; }
+
+/* ---------- Søkeboksen ---------- */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .q-label {
+  display: flex !important; align-items: center; gap: 8px; margin: 0 0 8px !important; padding: 0 !important;
+  font-size: 16px !important; font-weight: 700 !important; color: var(--ink, inherit) !important; cursor: text;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .q-label .ico { width: 19px; height: 19px; color: var(--accent); stroke-width: 2.2; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view .search:has(#q) {
+  border: 2px solid var(--accent) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent) !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view .search:has(#q:focus) { box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 28%, transparent) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #q { font-size: 19px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #q::placeholder { opacity: .75; }
+/* «Tøm»-knappen: stor og tydelig */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .search .q-clear {
+  width: auto !important; height: 42px !important; padding: 0 12px 0 9px !important; gap: 5px !important;
+  display: inline-flex !important; align-items: center !important; opacity: 1 !important;
+  border: 1px solid var(--st-edge-2, rgba(255,255,255,.2)) !important; border-radius: 0 !important;
+  background: var(--st-box-2, rgba(255,255,255,.08)) !important; color: var(--ink, inherit) !important;
+  font: 700 15px/1 system-ui, -apple-system, sans-serif !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .search .q-clear[hidden] { display: none !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .search .q-clear .ico { width: 18px !important; height: 18px !important; stroke-width: 2.4; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .search .q-clear:active { transform: translateY(-50%) scale(.96); }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .search .q-clear .ico { position: static !important; inset: auto !important; transform: none !important; margin: 0 !important; flex: none; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .search .q-clear span { position: static !important; display: inline !important; }
+html[data-kortvisning="liste"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-actions > :is(.icon-only, .asm-build) { font-size: 0 !important; gap: 0 !important; }

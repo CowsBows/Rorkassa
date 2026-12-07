@@ -5359,7 +5359,7 @@ if(SporMod){
 
 /* ---------- 9.9.48: sørg for at nye stilark og skript er lastet, selv om telefonen har en gammel index.html ---------- */
 {
- const V='54';
+ const V='56';
  const css=['lynsok.css','produkt.css','stille.css','fullbredde.css','kort.css'];
  const has=f=>[...document.querySelectorAll('link[rel=stylesheet],script[src]')].some(e=>(e.getAttribute('href')||e.getAttribute('src')||'').split('?')[0].replace(/^\.?\//,'')===f);
  for(const f of css)if(!has(f)){const l=document.createElement('link');l.rel='stylesheet';l.href=f+'?v='+V;document.head.append(l);}
@@ -5472,21 +5472,21 @@ if(SporMod){
  function ensureClear(){
   const q=$('#q');if(!q)return;const wrap=q.closest('.search');if(!wrap)return;
   let b=wrap.querySelector('.q-clear');
-  if(!b){b=document.createElement('button');b.type='button';b.className='q-clear';b.setAttribute('aria-label','Tøm søket');b.innerHTML=icon('close');q.after(b);}
+  if(!b){b=document.createElement('button');b.type='button';b.className='q-clear';b.setAttribute('aria-label','Tøm søket');b.innerHTML=icon('close')+'<span>Tøm</span>';q.after(b);}
   b.hidden=!q.value;
   /* Plasser krysset rett til venstre for mikrofon/kamera/Søk – de som faktisk vises */
   const wr=wrap.getBoundingClientRect();let left=wr.right;
   for(const el of wrap.children){if(el===b||el===q||el.tagName==='svg')continue;const cs=getComputedStyle(el);if(cs.position!=='absolute'||cs.display==='none'||el.hidden)continue;const r=el.getBoundingClientRect();if(r.width&&r.left<left&&r.left>wr.left+wr.width/3)left=r.left;}
   const right=Math.max(6,Math.round(wr.right-left+2));b.style.right=right+'px';
   if(!q.dataset.padR)q.dataset.padR=parseFloat(getComputedStyle(q).paddingRight)||0;
-  q.style.paddingRight=b.hidden?'':Math.max(+q.dataset.padR,right+46)+'px';
+  q.style.paddingRight=b.hidden?'':Math.max(+q.dataset.padR,right+(b.offsetWidth||80)+8)+'px';
  }
  window.addEventListener('resize',()=>ensureClear());
  document.addEventListener('input',e=>{if(e.target&&e.target.id==='q')ensureClear();},true);
  document.addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('.q-clear');if(!b)return;
   e.preventDefault();e.stopPropagation();
-  const q=$('#q');if(!q)return;q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));q.focus();ensureClear();
+  const q=$('#q');if(!q)return;q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));q.focus();ensureClear();try{q.closest('.search').scrollIntoView({block:'nearest',behavior:'smooth'});}catch(err){}
  },true);
  const renderBeforeClear=render;
  render=function(){const r=renderBeforeClear.apply(this,arguments);ensureClear();return r;};
@@ -5526,7 +5526,7 @@ if(SporMod){
   h+=pics.length?`<div class="pd-gallery${pics.length>1?' many':''}">${pics.map((u,i)=>`<img src="${esc(u)}" alt="${i?'':esc(v.navn)}" loading="${i?'lazy':'eager'}" decoding="async" referrerpolicy="no-referrer">`).join('')}</div>`:`<div class="pd-gallery none">${icon('box')}</div>`;
   h+=`<div class="pd-head">${brand?`<p class="pd-brand">${esc(brand)}</p>`:''}<h2 class="pd-name">${esc(v.navn)}</h2>`;
   h+=v.nrf?`<button type="button" class="pd-nrf nrf-tag" data-act="copy-nrf" data-v="${esc(v.nrf)}" aria-label="NRF-nummer ${esc(v.nrf)}. Trykk for å kopiere.">${nrfTagInner(v.nrf)}</button>`:'';
-  h+=`</div><div class="pd-actions"><button type="button" class="btn primary" data-act="catalog-add" data-key="${esc(v.key)}">+ Jobb</button><button type="button" class="btn" data-act="catalog-save" data-key="${esc(v.key)}">Lagre</button></div>`;
+  h+=`${partFactsHTML(v,'pd-facts')}</div><div class="pd-actions"><button type="button" class="btn primary" data-act="catalog-add" data-key="${esc(v.key)}">+ Legg i jobb</button><button type="button" class="btn" data-act="catalog-save" data-key="${esc(v.key)}">Lagre</button></div>`;
   if(state==='loading')h+=`<div class="pd-loading" role="status"><span class="lh-dot"></span>Henter produktinfo …</div>`;
   if(d){
    const text=[d.intro,...(d.text||[])].filter(Boolean);
@@ -5542,6 +5542,7 @@ if(SporMod){
    h+=`<section class="pd-sec"><h3>Tekniske data</h3>${rows(item.attributes.filter(a=>a&&a.name&&a.value).map(a=>({name:a.name,value:a.value+(a.unit?' '+a.unit:'')})))}</section>`;
   }
   if(state==='error')h+=`<p class="pd-loading">Fikk ikke hentet mer om varen nå.</p>`;
+  h+=similarHTML(v);
   if(item.url)h+=`<a class="pd-out" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Åpne hos ${esc(shop)} ${icon('external')}</a>`;
   return h+`</div>`;
  }
@@ -5605,6 +5606,7 @@ if(SporMod){
  let rt=0;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>later(true),120);});
 }
 
+globalThis.__rkSafe={productHTML,progressHTML,visibleItems,variantsHTML};
 /* ---------- 9.9.53: Katalogkort – store bildekort, tydelig nummer, deltype-knapper med antall ---------- */
 if(!I.filter)I.filter='<path d="M4 6h16M7 12h10M10 18h4"/>';
 {
@@ -5627,6 +5629,7 @@ if(!I.filter)I.filter='<path d="M4 6h16M7 12h10M10 18h4"/>';
  ];
  const kindOf=v=>{if(v.__kind!==undefined)return v.__kind;const n=String(v.navn||'').toLowerCase();let k='annet';for(const [id,,re] of KINDS)if(re.test(n)){k=id;break;}try{Object.defineProperty(v,'__kind',{value:k,enumerable:false,configurable:true});}catch(e){}return k;};
  const K={pick:'',q:null};
+ globalThis.__rkKind={of:kindOf,label:id=>(KINDS.find(k=>k[0]===id)||[0,'Annet'])[1]};
  const sync=()=>{if(K.q!==Fed.query){K.q=Fed.query;K.pick='';}};
  const visBeforeKind=visibleItems;
  visibleItems=function(){const all=visBeforeKind.apply(this,arguments);sync();return K.pick?all.filter(v=>kindOf(v)===K.pick):all;};
@@ -5691,6 +5694,137 @@ function nrfTagInner(nrf){return `<span class="nt-l">NRF</span><span class="nt-n
  /* Søkefeltet forklarer seg selv */
  const fixPlaceholder=()=>{const q=document.getElementById('q');if(q&&q.placeholder!=='Skriv hva du trenger – f.eks. kobberrør 22'){q.placeholder='Skriv hva du trenger – f.eks. kobberrør 22';}};
  fixPlaceholder();new MutationObserver(fixPlaceholder).observe(document.getElementById('view')||document.body,{childList:true,subtree:true});
+}
+
+/* ---------- 9.9.55: Størrelse og mengde tydelig, «Hvilken mener du?», like og lignende deler, valgfri visning ---------- */
+const INCH_DN={'1/8':6,'1/4':8,'3/8':10,'1/2':15,'3/4':20,'1':25,'1 1/4':32,'5/4':32,'1 1/2':40,'6/4':40,'2':50,'2 1/2':65,'3':80,'4':100,'5':125,'6':150};
+const DN_INCH={6:'1/8',8:'1/4',10:'3/8',15:'1/2',20:'3/4',25:'1',32:'1 1/4',40:'1 1/2',50:'2',65:'2 1/2',80:'3',100:'4',125:'5',150:'6'};
+const MM_INCH={12:'3/8',15:'1/2',18:'1/2',22:'3/4',28:'1',35:'1 1/4',42:'1 1/2',54:'2'};
+const UNIT_TXT={stk:'stk',m:'meter',pk:'pakke',sett:'sett',rull:'rull',l:'liter',kg:'kg',t:'time'};
+/* Leser størrelse, lengde, vinkel, volum og hva du får per kjøp ut av produktnavnet */
+function partFacts(v){
+ if(v&&v.__facts)return v.__facts;
+ const n=String(v&&v.navn||'').replace(/,(\d)/g,'.$1'),low=n.toLowerCase(),out=[];
+ const num=x=>String(x).replace('.',',');
+ const dims=n.match(/\b\d+(?:\.\d+)?(?:\s*[x×*]\s*\d+(?:\.\d+)?)*\s*mm\b/i);
+ const inch=n.match(/(?:^|[\s(x×\-])((?:\d\s)?\d\/\d|\d{1,2}(?:\s\d\/\d)?)\s*(?:"|”|''|tommer\b|tomme\b|tom\b)/i);
+ const dn=n.match(/\bDN\s?(\d{1,3})\b/i);
+ let inchTxt='';
+ if(dims){const t=dims[0].replace(/\s*[x×*]\s*/g,' × ').replace(/\s*mm$/i,' mm');out.push({k:'dim',l:'Størrelse',v:num(t)});}
+ if(inch){inchTxt=inch[1].replace(/\s+/g,' ');const d=INCH_DN[inchTxt];out.push({k:'inch',l:'Tomme',v:inchTxt+'"'+(d?' · DN'+d:'')});}
+ else if(dn){const i=DN_INCH[+dn[1]];out.push({k:'inch',l:'Dimensjon',v:'DN'+dn[1]+(i?' · '+i+'"':'')});}
+ else if(dims&&!/avløp|avlop|\bpp\b|\bpe\b|\bpvc\b|pex|plast|kompositt|alupex|sml|drens|grunn|isolasjon/.test(low)){const first=parseFloat(dims[0]);const i=MM_INCH[first];if(i&&/kobber|press|klem|lodd/.test(low))out.push({k:'inch',l:'Tilsvarer ca.',v:i+'"'});}
+ const len=n.match(/\b(\d+(?:\.\d+)?)\s*(?:m|meter|mtr)\b(?!m)/i);
+ if(len&&!/\bm\d/i.test(len[0]))out.push({k:'len',l:'Lengde',v:num(len[1])+' m'});
+ const ang=n.match(/\b(\d{1,3})\s*(?:°|grader|gr\.)/i);if(ang)out.push({k:'ang',l:'Vinkel',v:ang[1]+'°'});
+ const lit=n.match(/\b(\d{2,4})\s*(?:l|liter)\b/i);if(lit)out.push({k:'vol',l:'Volum',v:lit[1]+' liter'});
+ const pn=n.match(/\bPN\s?(\d{1,3})\b/i);if(pn)out.push({k:'pn',l:'Trykklasse',v:'PN'+pn[1]});
+ const pack=n.match(/\b(\d{1,4})\s*(?:stk|pk|pakk|pcs|st)\b\.?(?!\s*\/)/i);
+ const unit=String(v&&v.enhet||'').toLowerCase();
+ let buy='';
+ if(pack&&+pack[1]>1)buy='Pakke med '+pack[1]+' stk';
+ else if(unit==='m')buy='Selges per meter';
+ else if(len&&(unit==='stk'||!unit)&&/rør|ror|slange|stang|skinne|kabel/.test(low))buy='1 stk = '+num(len[1])+' m';
+ else if(unit&&UNIT_TXT[unit])buy='Selges per '+UNIT_TXT[unit];
+ if(buy)out.push({k:'buy',l:'Du får',v:buy});
+ try{Object.defineProperty(v,'__facts',{value:out,enumerable:false,configurable:true});}catch(e){}
+ return out;
+}
+function partFactsHTML(v,cls){const f=partFacts(v);return f.length?`<dl class="pfacts ${cls||''}">${f.map(x=>`<div class="pf pf-${x.k}"><dt>${esc(x.l)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl>`:'';}
+const MATS=[['rustfri','Rustfritt stål',/rustfri|inox|syrefast|aisi|\b316l?\b|\b304\b/],['galv','Galvanisert stål',/galv|forsinket/],['pp','PP-plast',/\bpp\b|polypropylen/],['pex','PEX',/\bpex|pe-x/],['komposit','Komposittrør',/kompositt|alupex|multilayer|\bmlc\b/],['pe','PE-plast',/\bpe\b|pe100|pe80|polyetylen/],['pvc','PVC',/\bpvc\b/],['kobber','Kobber',/kobber|\bcu\b/],['messing','Messing',/messing|\bms\b|\bdzr\b|avsinkingsfri/],['rodgods','Rødgods / bronse',/rødgods|bronse|\brg\b/],['stopejern','Støpejern',/støpejern|\bsml\b|\bsmu\b/],['sort','Sort stål',/\bsort\b|svart|sortrør|\bstål\b|stålrør/],['plast','Plast',/plast|\babs\b/]];
+const SYSS=[['press','Press',/press/],['klem','Klemring',/klem/],['lodd','Lodd',/lodd|kapillar/],['stikk','Stikk / push',/stikk|push|instikk|sharkbite/],['sveis','Sveis',/sveis/],['gjenget','Gjenget',/gjeng|\bi\.?g\.?\b|\bu\.?g\.?\b|\bbsp|\d\/\d\s*(?:"|”)|\d\s*(?:"|”)/],['muffe','Muffeskjøt',/muffe(?!.*gjeng)|spissende/]];
+const pickOf=(list,v,prop)=>{if(v[prop]!==undefined)return v[prop];const n=String(v.navn||'').toLowerCase();let k='';for(const [id,,re] of list)if(re.test(n)){k=id;break;}try{Object.defineProperty(v,prop,{value:k,enumerable:false,configurable:true});}catch(e){}return k;};
+const matOf=v=>pickOf(MATS,v,'__mat'),sysOf=v=>pickOf(SYSS,v,'__sys');
+/* Samme NRF hos flere grossister = samme del */
+const SameNRF={size:-1,map:new Map()};
+function sameNrfMap(){
+ const all=[...Fed.items.values()];if(SameNRF.size===all.length)return SameNRF.map;
+ const m=new Map();for(const v of all){if(!v.nrf)continue;let a=m.get(v.nrf);if(!a)m.set(v.nrf,a=[]);a.push(v);}
+ SameNRF.size=all.length;SameNRF.map=m;return m;
+}
+function similarHTML(v){
+ const kindF=globalThis.__rkKind;if(!kindF)return '';
+ const pool=new Map();for(const x of Fed.items.values())pool.set(x.key,x);if(globalThis.__rkBank)for(const [k,x] of globalThis.__rkBank)if(!pool.has(k))pool.set(k,x);
+ const kind=kindF.of(v),mat=matOf(v),dimOf=x=>{const f=partFacts(x);const d=f.find(y=>y.k==='dim'||y.k==='inch');return d?d.v.split(' ')[0]:'';},dim=dimOf(v);
+ const sc=[];
+ for(const x of pool.values()){
+  if(!x||x.key===v.key||!x.navn)continue;
+  let s=0;
+  if(v.nrf&&x.nrf===v.nrf)s=100;
+  else{if(kindF.of(x)!==kind||kind==='annet')continue;s=20;if(dim&&dimOf(x)===dim)s+=30;else if(dim)s-=8;if(mat&&matOf(x)===mat)s+=10;if(sysOf(x)&&sysOf(x)===sysOf(v))s+=6;}
+  sc.push([s,x]);
+ }
+ sc.sort((a,b)=>b[0]-a[0]);const top=sc.slice(0,8);if(!top.length)return '';
+ const thumb=x=>{const u=String(x.image||'');return /^https:\/\//.test(u)?`<img src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:icon('box');};
+ return `<section class="pd-sec pd-sim-sec"><h3>Samme og lignende deler</h3><ul class="pd-sim">${top.map(([s,x])=>`<li${s>=100?' class="is-same"':''}><span class="pd-sim-img">${thumb(x)}</span><div class="pd-sim-main">${s>=100?'<p class="pd-sim-tag">Samme del – annen grossist</p>':''}<button type="button" class="pd-sim-name" data-act="product-open" data-key="${esc(x.key)}">${esc(x.navn)}</button>${partFactsHTML(x,'mini')}<div class="pd-sim-row">${x.nrf?`<button class="nrf-tag" data-act="copy-nrf" data-v="${esc(x.nrf)}" aria-label="NRF-nummer ${esc(x.nrf)}. Trykk for å kopiere.">${nrfTagInner(x.nrf)}</button>`:''}<span class="pd-sim-src">${esc(x.kilde||'')}</span></div></div>${Fed.items.has(x.key)?`<button type="button" class="btn sm primary" data-act="catalog-add" data-key="${esc(x.key)}">+ Jobb</button>`:''}</li>`).join('')}</ul></section>`;
+}
+{
+ /* Kortet: fakta om størrelse og mengde + «samme del hos» */
+ const prodBeforeFacts=productHTML;
+ productHTML=function(v){
+  let h=prodBeforeFacts.apply(this,arguments);
+  const facts=partFactsHTML(v,'card');
+  if(facts)h=h.replace('</span><div class="remote-meta">','</span>'+facts+'<div class="remote-meta">');
+  if(v.nrf){const same=(sameNrfMap().get(v.nrf)||[]).filter(x=>x.source!==v.source);if(same.length){const names=[...new Set(same.map(x=>x.kilde))];h=h.replace('<div class="remote-meta">',`<p class="kk-same">${icon('check')}<span>Samme del finnes også hos <b>${esc(names.join(', '))}</b></span></p><div class="remote-meta">`);}}
+  return h;
+ };
+ /* «Hvilken muffe mener du?» – materiale og koblingstype */
+ const Q={mat:'',sys:'',q:null};
+ const syncQ=()=>{if(Q.q!==Fed.query){Q.q=Fed.query;Q.mat='';Q.sys='';}};
+ const visBeforeQ=visibleItems;
+ visibleItems=function(){const all=visBeforeQ.apply(this,arguments);syncQ();if(!Q.mat&&!Q.sys)return all;return all.filter(v=>(!Q.mat||matOf(v)===Q.mat)&&(!Q.sys||sysOf(v)===Q.sys));};
+ const VIEW_KEY='rorkassa.kortvisning.v1';
+ const view=()=>{try{return localStorage.getItem(VIEW_KEY)||'stor';}catch(e){return 'stor';}};
+ document.documentElement.dataset.kortvisning=view();
+ const progBeforeQ=progressHTML;
+ progressHTML=function(){
+  syncQ();
+  let html=progBeforeQ.apply(this,arguments);
+  const base=visBeforeQ();
+  const cnt=(list,fn)=>{const m=new Map();for(const v of list){const k=fn(v);if(k)m.set(k,(m.get(k)||0)+1);}return m;};
+  const mats=cnt(base.filter(v=>!Q.sys||sysOf(v)===Q.sys),matOf),syss=cnt(base.filter(v=>!Q.mat||matOf(v)===Q.mat),sysOf);
+  if(Q.mat&&!mats.get(Q.mat))Q.mat='';if(Q.sys&&!syss.get(Q.sys))Q.sys='';
+  const chips=(list,m,cur,act)=>list.filter(([id])=>m.get(id)).sort((a,b)=>m.get(b[0])-m.get(a[0])).map(([id,label])=>`<button type="button" class="kk-kind" data-kk="${act}" data-v="${id}" aria-pressed="${cur===id}">${esc(label)}<span>${fmtA(m.get(id))}</span></button>`).join('');
+  const needMat=mats.size>1||Q.mat,needSys=syss.size>1||Q.sys;
+  const word=(String(Fed.query||'').toLowerCase().split(/\s+/).find(w=>w.length>2&&!/\d/.test(w))||'del');
+  const ask=(needMat||needSys)&&base.length>1?`<section class="kk-ask" aria-label="Hva mener du?"><h3>Hvilken ${esc(word)} mener du?</h3>${needMat?`<p class="kk-ask-l">Materiale</p><div class="kk-kinds">${chips(MATS,mats,Q.mat,'mat')}</div>`:''}${needSys?`<p class="kk-ask-l">Kobling</p><div class="kk-kinds">${chips(SYSS,syss,Q.sys,'sys')}</div>`:''}${Q.mat||Q.sys?'<button type="button" class="btn sm kk-ask-all" data-kk="ask-all">Vis alle igjen</button>':''}</section>`:'';
+  const v=view();
+  const viewBtns=`<div class="kk-view" role="group" aria-label="Visning"><span class="kk-view-l">Visning</span>${[['stor','Store kort','<rect x="4" y="4" width="16" height="16"/>'],['rutenett','Rutenett','<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>'],['liste','Liste','<path d="M9 6h11M9 12h11M9 18h11"/><rect x="3.5" y="4.5" width="3" height="3"/><rect x="3.5" y="10.5" width="3" height="3"/><rect x="3.5" y="16.5" width="3" height="3"/>']].map(([id,label,svg])=>`<button type="button" data-kk="view" data-v="${id}" aria-pressed="${v===id}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">${svg}</svg><span>${label}</span></button>`).join('')}</div>`;
+  return html+ask+(base.length?viewBtns:'');
+ };
+ document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-kk]');if(!b)return;const a=b.dataset.kk;
+  if(a==='view'){const v=b.dataset.v;try{localStorage.setItem(VIEW_KEY,v);}catch(err){}document.documentElement.dataset.kortvisning=v;document.querySelectorAll('[data-kk="view"]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===v)));return;}
+  if(a!=='mat'&&a!=='sys'&&a!=='ask-all')return;
+  if(a==='ask-all'){Q.mat='';Q.sys='';}else{const v=b.dataset.v||'';Q[a]=Q[a]===v?'':v;}
+  if(typeof FastUI==='object'&&FastUI){FastUI.limit=80;FastUI.items=null;}
+  paintRemote(true);
+  const head=document.getElementById('catalog-products');if(head){const y=head.getBoundingClientRect().top+scrollY-140;if(a!=='ask-all'&&Math.abs(scrollY-y)>40)scrollTo({top:Math.max(0,y),behavior:'smooth'});}
+ });
+}
+
+/* ---------- 9.9.56: Ingen feil skal synes, navnet først, tydelig søkeboks ---------- */
+{
+ /* Går noe galt i våre tillegg, vises kortet/listen slik det var før – brukeren merker ingenting */
+ const SAFE=globalThis.__rkSafe||{};
+ const quiet=e=>{try{console.warn('[Rørkassa] håndtert feil:',e);}catch(x){}};
+ for(const name of ['productHTML','progressHTML','visibleItems','variantsHTML']){
+  const cur={productHTML,progressHTML,visibleItems,variantsHTML}[name],safe=SAFE[name];if(!cur||!safe||cur===safe)continue;
+  const g=function(){try{return cur.apply(this,arguments);}catch(e){quiet(e);try{return safe.apply(this,arguments);}catch(e2){quiet(e2);return name==='visibleItems'?[]:'';}}};
+  if(name==='productHTML')productHTML=g;else if(name==='progressHTML')progressHTML=g;else if(name==='visibleItems')visibleItems=g;else variantsHTML=g;
+ }
+ window.addEventListener('error',e=>{quiet(e.error||e.message);},true);
+ window.addEventListener('unhandledrejection',e=>{quiet(e.reason);e.preventDefault();});
+ /* Søkeboksen: tydelig merket. Etter et søk markeres ordet når du trykker i feltet, så du bare skriver det neste. */
+ const label=()=>{const q=$('#q');if(!q)return;const w=q.closest('.search');if(!w||w.previousElementSibling&&w.previousElementSibling.classList.contains('q-label'))return;const l=document.createElement('label');l.className='q-label';l.htmlFor='q';l.innerHTML=icon('search')+'<span>Søk etter deler her</span>';w.before(l);};
+ const renderBeforeLabel=render;
+ render=function(){const r=renderBeforeLabel.apply(this,arguments);try{label();}catch(e){quiet(e);}return r;};
+ try{label();}catch(e){}
+ let searched=false;
+ document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='q'&&e.key==='Enter')searched=true;},true);
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.search-submit,[data-act="live-all"]'))searched=true;},true);
+ document.addEventListener('input',e=>{if(e.target&&e.target.id==='q')searched=false;},true);
+ document.addEventListener('focusin',e=>{const q=e.target;if(!q||q.id!=='q'||!searched||!q.value)return;setTimeout(()=>{try{q.select();}catch(err){}},0);searched=false;});
 }
 
 /* Husk hvor du var sist: hvis ingen side er valgt i URL-en, åpne den du forlot. */

@@ -1776,3 +1776,18 @@ Katalogene er offentlige nettsideoppslag og kan endres av grossistene.
 - NRF-nummeret er en tydelig merkelapp overalt: [NRF | 1080219 | Kopier]. Blir grønn med «Kopiert» når du trykker.
 - Produktkort: ett kort i bredden på mobil, større tekst, «Merke: …», knapper med ord: «+ Legg i jobb», «Bygg», «Lagre».
 - Søkefeltet: «Skriv hva du trenger – f.eks. kobberrør 22».
+
+9.9.55 – «Hvilken mener du?», like deler, størrelse og mengde, valgfri visning
+- Søk på f.eks. «muffe»: boksen «Hvilken muffe mener du?» med Materiale (Kobber, PP-plast, Messing, Sort stål, Galvanisert …) og Kobling (Press, Gjenget, Klemring …) med antall. Trykk for å vise bare dem.
+- Visning: Store kort · Rutenett · Liste. Valget huskes.
+- Kortet viser størrelse (mm), tomme med DN, lengde, vinkel, volum, trykklasse og «Du får» (per stk / per meter / pakke med 10 stk / 1 stk = 5 m).
+- Samme NRF hos en annen grossist merkes grønt på kortet: «Samme del finnes også hos …».
+- Produktarket: ny seksjon «Samme og lignende deler» (samme NRF først, så samme type og dimensjon).
+
+9.9.56 – Ingen feil skal synes, navnet først, tydelig søkeboks
+- Går noe galt i tilleggene, vises lista slik den var før – brukeren merker ingenting.
+- Kortet: navnet øverst og stort. NRF lite og rolig på siden.
+- Hurtiglista: større navn, mindre NRF.
+- Søkeboksen: «Søk etter deler her», oransje ramme, større skrift og en stor «Tøm»-knapp som tømmer og gjør klar for neste ord.
+- Etter et søk markeres søkeordet når du trykker i feltet, så du bare skriver det neste.
+- Materiale gjettes bare ut fra ord i navnet, aldri ut fra merke. Tomme-omregning fra mm bare for kobber, press, klem og lodd.
