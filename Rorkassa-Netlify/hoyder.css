@@ -110,7 +110,7 @@ html:root[data-glass="jul"][data-tema] .hy-card{border-color:color-mix(in srgb,#
 .tabs a.nav-more{display:none}
 @media(max-width:800px){
  html.mm-on .tabs-in{grid-template-columns:repeat(5,minmax(0,1fr))!important}
- html.mm-on .tabs-in>a.nav-item:not([data-v="sok"]):not([data-v="jobber"]):not([data-v="timer"]):not([data-v="handbok"]):not(.nav-more){display:none!important}
+ html.mm-on .tabs-in>a.nav-item:not([data-v="sok"]):not([data-v="jobber"]):not([data-v="timer"]):not([data-v="notater"]):not(.nav-more){display:none!important}
  html.mm-on .tabs a.nav-more{display:flex}
  html.mm-on .tabs a.nav-item{font-size:11px!important}
  html.mm-on .tabs a.nav-more.is-current{color:var(--accent)}

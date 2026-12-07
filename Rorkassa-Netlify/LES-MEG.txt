@@ -1747,3 +1747,6 @@ Katalogene er offentlige nettsideoppslag og kan endres av grossistene.
 
 9.9.49
 - Fjernet beskjedene fra grossistene i søkeresultatet («kunne ikke levere hele søket», «HTTP 500», «Lagrede produktopplysninger fra kl. …», «Tyco: offentlige modeller …»). De vises bare når søket gir null treff, så du ser hvorfor.
+
+9.9.50
+- Notater ligger nå i bunnmenyen på mobil (Varesøk · Jobber · Timer · Notater · Mer). Fagguide er flyttet inn under «Mer».

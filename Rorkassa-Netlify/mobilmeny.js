@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const doc=document,html=doc.documentElement,root=window;
-const PRIMARY=['sok','jobber','timer','handbok'];
+const PRIMARY=['sok','jobber','timer','notater'];
 const mq=matchMedia('(max-width: 800px)');
 const DOTS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18.5" cy="12" r="1.6" fill="currentColor"/></svg>';
 let more=null,sheet=null;
