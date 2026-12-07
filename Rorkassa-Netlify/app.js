@@ -5357,6 +5357,15 @@ if(SporMod){
  }
 }
 
+/* ---------- 9.9.48: sørg for at nye stilark og skript er lastet, selv om telefonen har en gammel index.html ---------- */
+{
+ const V='48';
+ const css=['lynsok.css','produkt.css','stille.css','fullbredde.css'];
+ const has=f=>[...document.querySelectorAll('link[rel=stylesheet],script[src]')].some(e=>(e.getAttribute('href')||e.getAttribute('src')||'').split('?')[0].replace(/^\.?\//,'')===f);
+ for(const f of css)if(!has(f)){const l=document.createElement('link');l.rel='stylesheet';l.href=f+'?v='+V;document.head.append(l);}
+ for(const f of ['sokemotor.js','produkt-data.js'])if(!has(f)){const sc=document.createElement('script');sc.src=f+'?v='+V;sc.async=false;document.head.append(sc);}
+}
+
 /* ---------- Versjon 9.9.43: lynsøk – deler rett under søkefeltet mens du skriver ----------
    Hvert tastetrykk viser treff med en gang: først fra Mine varer og delebanken på telefonen,
    så fylles lista med svar fra grossistene etter hvert som de kommer. */
@@ -5418,8 +5427,9 @@ if(SporMod){
  function schedule(){if(!raf)raf=requestAnimationFrame(paintLive);}
  /* Tegn med en gang på hvert tastetrykk – før søket mot grossistene starter */
  view.addEventListener('input',e=>{if(e.target.id==='q'){dismissed=false;const D=Catalogue.delebank;if(D)D.load();schedule();}});
- view.addEventListener('focusin',e=>{if(e.target.id==='q'){if(Catalogue.delebank)Catalogue.delebank.load();if(dismissed){dismissed=false;schedule();}}});
- view.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.id==='q'){dismissed=true;const b=$('#live-hits');if(b)b.hidden=true;}});
+ view.addEventListener('focusin',e=>{if(e.target.id==='q'){if(Catalogue.delebank)Catalogue.delebank.load();}});
+ view.addEventListener('keydown',e=>{if((e.key==='Escape'||e.key==='Enter')&&e.target.id==='q'){dismissed=true;const b=$('#live-hits');if(b)b.hidden=true;}},true);
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.search-submit,[data-act="search-submit"],.search button[type="submit"]')){dismissed=true;const b=$('#live-hits');if(b)b.hidden=true;}},true);
  const paintBeforeLive=paintRemote;
  paintRemote=function(){const r=paintBeforeLive.apply(this,arguments);schedule();return r;};
  const renderBeforeLive=render;

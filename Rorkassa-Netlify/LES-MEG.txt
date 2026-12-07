@@ -25,6 +25,17 @@ Ikke last opp bare HTML-filen. Behold _redirects-navnet nøyaktig.
 Ved en senere oppdatering laster du opp hele den oppdaterte mappen.
 
 
+NYTT I VERSJON 9.9.48 – FEILRETTING I SØKET
+- Når du har skrevet og trykker «Søk» (eller Enter), forsvinner lynlista
+  under søkefeltet, og resultatene tar over. Den kommer tilbake når du
+  skriver igjen.
+- Hvis telefonen (eller iPhone-appen) holder på en gammel index.html,
+  henter Rørkassa selv de nye stilarkene og skriptene. Før kunne
+  lynlista og slett-krysset vises uten stil (med prikk og knapper hulter
+  til bulter).
+- Endret: app.js, index.html.
+
+
 NYTT I VERSJON 9.9.47 – FULL BREDDE, INGEN RUNDE BOKSER
 - Boksene er ikke lenger runde. Flater som fyller bredden, går helt ut
   til skjermkanten med tynne linjer mellom – som hos grossistene.
