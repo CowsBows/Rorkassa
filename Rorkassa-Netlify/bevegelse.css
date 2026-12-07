@@ -1,0 +1,406 @@
+/* Rørkassa 9.9.36 – bevegelse og flytende glass (bevegelse.js).
+   Én bevegelse for hele appen: to kurver (myk og fjær), en for det som forsvinner (ut),
+   og fire tider. Alt som beveger seg i appen bruker disse. Lastes etter alle andre stilark,
+   så de samme animasjonene som før får nye, felles tider.
+   Glass ligger bare over innholdet (menylinje, ark, meldinger, skrivemodus), aldri på
+   lister og tekst. Redusert bevegelse: bare en rolig toning, ingen flytting. */
+
+:root,
+html:root[data-glass][data-tema]{
+ --m-press:90ms;   /* trykk ned */
+ --m-fast:180ms;   /* forsvinne */
+ --m-base:320ms;   /* det meste */
+ --m-slow:450ms;   /* ark, glass som formes om, skrivemodus */
+ --m-myk:cubic-bezier(.22,1,.36,1);
+ --m-fjaer:cubic-bezier(.34,1.56,.64,1);
+ --m-ut:cubic-bezier(.5,0,.75,0);
+ /* de gamle navnene peker på de nye kurvene */
+ --ease-out:var(--m-myk);
+ --spring:var(--m-fjaer);
+ --gl-ease:var(--m-myk);
+ /* glasset */
+ --bv-glass-blur:blur(18px) saturate(1.8);
+ --bv-glass-spec:inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.16);
+ --bv-glass-drop:0 10px 30px rgba(10,20,16,.18),0 1px 3px rgba(10,20,16,.08);
+}
+
+/* ---------- Bevegelse (bare når redusert bevegelse er av) ---------- */
+@media (prefers-reduced-motion:no-preference){
+ /* Alt som kan trykkes: ned på 90 ms, fjærer tilbake på 320 ms */
+ html :is(button,a[href],[role="button"],summary){transition:scale var(--m-base) var(--m-fjaer),translate var(--m-base) var(--m-myk),transform var(--m-base) var(--m-fjaer),background-color var(--m-fast) ease,border-color var(--m-fast) ease,color var(--m-fast) ease,box-shadow var(--m-base) ease,opacity var(--m-fast) ease,filter var(--m-fast) ease}
+ html .tap-down{scale:var(--press,.96)!important;transition:scale var(--m-press) var(--m-myk),background-color var(--m-press) ease,box-shadow var(--m-press) ease!important}
+ /* Glass-temaene blåste knappen opp når du trykket; nå er trykket likt i alle temaer */
+ html:root[data-glass][data-tema] :is(.btn,.src-chip,.example-chip,.mm-tile,.tabs a.nav-item):active{transform:none}
+ html:root[data-glass][data-tema] :is(.btn,.src-chip,.example-chip,.mm-tile,.tabs a.nav-item,.idag-row){transition:transform var(--m-base) var(--m-fjaer),scale var(--m-base) var(--m-fjaer),background var(--m-fast),box-shadow var(--m-fast),color var(--m-fast)}
+ /* Glasset strekker seg litt når du slipper (bevegelse.js legger på klassen) */
+ html .bv-release{animation:bv-release var(--m-base) var(--m-myk)}
+ @keyframes bv-release{0%{scale:.96}45%{scale:1.04 1}100%{scale:1}}
+
+ /* Bytte side: ny side glir 24 px inn fra den siden du går mot */
+ html #view.view-in{animation:bv-view var(--m-base) var(--m-myk) backwards}
+ html #view.view-in[data-dir="back"]{animation-name:bv-view-back}
+ @keyframes bv-view{from{opacity:0;translate:24px 0}}
+ @keyframes bv-view-back{from{opacity:0;translate:-24px 0}}
+
+ /* Nye rader glir opp og fjærer på plass, 40 ms mellom hver (app.js) */
+ html .row-in{animation:bv-row var(--m-base) var(--m-fjaer) backwards}
+ @keyframes bv-row{from{opacity:0;translate:0 14px}}
+ html li.row-new{animation-duration:calc(var(--m-slow) * 2)}
+
+ /* Meldingen: en glassdråpe som fjærer fram, og glir stille bort */
+ html #toast:not([hidden]){animation:bv-drop var(--m-base) var(--m-fjaer) both}
+ html #toast.t-again{animation:toast-again var(--m-base) var(--m-fjaer)}
+ html #toast.t-out{animation:bv-out var(--m-fast) var(--m-ut) both}
+ @keyframes bv-drop{from{opacity:0;translate:0 18px;scale:.6 .8}}
+ @keyframes bv-out{to{opacity:0;translate:0 8px;scale:.96}}
+
+ /* Vinduer og ark */
+ html :is(.copy-dialog,.assortment-menu,.product-image-dialog,.nj-dialog,.cal-dialog,.pk-dialog)[open]{animation:dlg-in var(--m-slow) var(--m-myk) backwards}
+ html :is(.copy-dialog,.assortment-menu,.product-image-dialog,.nj-dialog,.cal-dialog,.pk-dialog)[open]::backdrop{animation:fade-in var(--m-base) var(--m-myk) backwards}
+ @media(max-width:650px){
+  html .nj-dialog[open],html :is(.pk-dialog,.cal-dialog)[open]{animation:sheet-in var(--m-slow) var(--m-myk) backwards}
+ }
+ .mm-sheet[open]{animation:mm-up var(--m-slow) var(--m-myk)}
+ /* «Mer»-knappen formes om til arket (bevegelse.js) – da tar JavaScript over */
+ html.bv-morph .mm-sheet[open]{animation:none}
+
+ /* Små ting */
+ html .ck-pop{animation:bv-check var(--m-base) var(--m-fjaer)}
+ @keyframes bv-check{from{scale:.8}}
+ html .num-pop{animation:num-pop var(--m-base) var(--m-fjaer)}
+ html details.det-in>:not(summary){animation:det-in var(--m-base) var(--m-myk)}
+
+ /* Linsen i menylinjen glir med fjær */
+ @media(max-width:800px){
+  html.lg-lens-on .tabs .lg-lens{transition:transform var(--m-slow) var(--m-fjaer)}
+  html.lg-lens-on .tabs .lg-lens.lg-move{animation-duration:var(--m-slow)}
+ }
+
+ /* Dråpen fra røret på forsiden drypper to ganger, ikke i det uendelige */
+ html .hero-pipe .drop{animation-iteration-count:2}
+}
+
+/* ---------- Flytende glass ---------- */
+/* Lyset som følger fingeren (bevegelse.js legger inn <i class="bv-light">) */
+.bv-glass{isolation:isolate}
+.bv-light{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+ background:radial-gradient(140px 90px at var(--lx,30%) var(--ly,0%),rgba(255,255,255,.55),transparent 70%);
+ mix-blend-mode:soft-light;opacity:.5;transition:opacity var(--m-base) var(--m-myk)}
+.bv-lit>.bv-light{opacity:1;transition-duration:var(--m-press)}
+
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+ /* Meldingen er glass i alle temaer: mørk dråpe som lar fargene bak skinne gjennom */
+ html #toast{background:color-mix(in srgb,var(--ink) 74%,transparent);-webkit-backdrop-filter:var(--bv-glass-blur);backdrop-filter:var(--bv-glass-blur);box-shadow:var(--bv-glass-spec),var(--bv-glass-drop);border-radius:999px;padding-inline:20px}
+
+ /* Temaer uten glass fra før får glass på menylinjen og «Mer»-arket på mobil */
+ @media(max-width:800px){
+  html:not([data-glass]) .mm-sheet{background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6);box-shadow:var(--bv-glass-spec),0 -10px 40px rgba(0,0,0,.18);border-radius:32px 32px 0 0}
+  html.mm-on:not([data-glass]) .tabs{background:color-mix(in srgb,var(--surface,var(--bg)) 70%,transparent)!important;-webkit-backdrop-filter:blur(24px) saturate(1.7);backdrop-filter:blur(24px) saturate(1.7);box-shadow:var(--bv-glass-spec),var(--bv-glass-drop)}
+ }
+}
+
+/* ---------- Menylinjen krymper når du scroller ned (bevegelse.js) ---------- */
+@media(max-width:800px){
+ html.bv-mini-ok.mm-on .tabs{clip-path:inset(-24px -24px -48px -24px round 30px);transition:clip-path var(--m-slow) var(--m-fjaer)}
+ html.bv-mini-ok.mm-on.bv-mini .tabs{clip-path:inset(var(--bv-t,6px) var(--bv-r,60%) var(--bv-b,6px) var(--bv-l,6px) round 999px)}
+ html.bv-mini-ok.mm-on .tabs a.nav-item{transition:opacity var(--m-base) var(--m-myk),scale var(--m-base) var(--m-fjaer)}
+ html.bv-mini-ok.mm-on.bv-mini .tabs a.nav-item:not(.bv-keep){opacity:0;transition:opacity var(--m-fast) var(--m-ut)}
+}
+
+/* ---------- Notater: større skrivefelt ---------- */
+html .note-text textarea#note-text{min-height:min(48vh,420px);font-size:16px;line-height:1.6}
+html .note-text-head{flex-wrap:wrap}
+html .note-text-head .bv-write-btn{margin-left:auto}
+html .note-text-head .bv-write-btn+.note-mic-sm{margin-left:0}
+
+/* ---------- Skrivemodus (bevegelse.js) ---------- */
+.bv-write{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;background-color:#fbf8f2;color:var(--ink);transform-origin:0 0;
+ padding:calc(14px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+.bv-write-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.bv-write-head h2{margin:0;font-size:20px;line-height:1.25;font-weight:800;letter-spacing:-.01em;min-width:0;overflow-wrap:anywhere}
+.bv-write-head span{flex:none;font-size:13px;color:var(--muted,currentColor);opacity:.8}
+.bv-write-text{flex:1;width:100%;max-width:72ch;margin:0 auto;border:0;outline:0;resize:none;background:transparent;color:inherit;
+ font:500 18px/1.65 var(--f-body,inherit);padding:14px 2px calc(96px + var(--bv-kb,0px) + env(safe-area-inset-bottom))}
+html .bv-write textarea.bv-write-text,html .bv-write textarea.bv-write-text:focus{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important;min-height:0!important}
+.bv-write-text::placeholder{color:var(--muted,currentColor);opacity:.7}
+.bv-write-text:focus-visible{outline:0}
+.bv-write-tools{position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));
+ bottom:calc(12px + var(--bv-kb,0px) + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;height:56px;border-radius:28px;
+ display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px 0 8px;overflow:hidden;isolation:isolate;
+ background:color-mix(in srgb,var(--surface,var(--bg)) 62%,transparent);-webkit-backdrop-filter:var(--bv-glass-blur);backdrop-filter:var(--bv-glass-blur);
+ box-shadow:var(--bv-glass-spec),var(--bv-glass-drop)}
+.bv-write-tools>:not(.bv-light){position:relative;z-index:1}
+.bv-write-tools button{border:0;background:transparent;color:inherit;font:800 16px/1 var(--f-body,inherit);min-height:44px;min-width:44px;border-radius:22px;padding:0 16px}
+.bv-write-tools .bv-done{color:var(--accent)}
+.bv-write-tools .bv-count{font-size:12px;opacity:.7;font-variant-numeric:tabular-nums}
+.bv-write-tools .bv-mic{display:grid;place-items:center;padding:0;width:44px;background:var(--accent);color:#fff}
+.bv-write-tools .bv-mic svg{width:20px;height:20px}
+.bv-write-tools .bv-mic.on{background:#dc2626;color:#fff}
+.bv-write-tools button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){
+ .bv-write-tools .bv-mic.on{animation:bv-mic 1.2s var(--m-myk) infinite}
+ @keyframes bv-mic{0%{box-shadow:0 0 0 0 rgba(220,38,38,.5)}100%{box-shadow:0 0 0 14px rgba(220,38,38,0)}}
+}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+ .bv-write-tools{background:var(--surface,var(--bg))}
+}
+@media (prefers-reduced-transparency:reduce){
+ .bv-write-tools,html #toast,html .mm-sheet,html.mm-on .tabs{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .bv-write-tools{background:var(--surface,var(--bg))}
+ html #toast{background:var(--ink)}
+}
+html.bv-writing,html.bv-writing body{overflow:hidden}
+
+/* =========================================================
+   9.9.36 Bestilling, større sjekkliste og mer liv overalt
+   ========================================================= */
+
+/* ---------- Bestillingsknappen i toppfeltet (bestilling.js) ---------- */
+.bv-order-top{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 8px;border:0;border-radius:12px;background:transparent;color:inherit;font:800 14px/1 var(--f-body,inherit);cursor:pointer;touch-action:manipulation}
+.bv-order-top svg{width:22px;height:22px}
+.bv-order-top .bv-order-badge{position:absolute;top:3px;right:1px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px var(--bv-solid,var(--bg))}
+.bv-order-top .bv-order-badge[hidden]{display:none}
+.bv-order-top:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:800px){.bv-order-top .bv-order-label{display:none}}
+@media(min-width:801px){.bv-order-top{padding:0 14px 0 10px}.bv-order-top .bv-order-badge{position:static;box-shadow:none}}
+
+/* ---------- Bestillingssiden ---------- */
+.bv-order{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;background-color:#fbf8f2;color:var(--ink);transform-origin:0 0;
+ padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.bv-ol-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);max-width:720px;width:100%;margin:0 auto}
+.bv-ol-head>div{min-width:0;display:flex;flex-direction:column;gap:6px}
+.bv-ol-head h2{margin:0;font-size:28px;line-height:1.1;font-weight:850;letter-spacing:-.02em}
+.bv-ol-sub{margin:0;color:var(--muted,currentColor);font-weight:600}
+.bv-ol-pick select{font:600 15px var(--f-body,inherit);padding:8px 34px 8px 12px;border-radius:12px;max-width:100%}
+.bv-ol-count{flex:none;font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--accent);color:#fff;font-variant-numeric:tabular-nums}
+.bv-ol-body{flex:1;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 0 calc(110px + env(safe-area-inset-bottom));max-width:720px;width:100%;margin:0 auto}
+.bv-ol-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bv-ol-row{position:relative;border-radius:16px;overflow:hidden;background:transparent;touch-action:pan-y}
+.bv-ol-row.bv-swiping{background:#dc2626}
+.bv-ol-del{position:absolute;inset:0;opacity:0;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding-right:20px;color:#fff;font-weight:800}
+.bv-ol-del svg{width:20px;height:20px}
+.bv-ol-row.bv-swiping .bv-ol-del{opacity:1}
+.bv-ol-row.bv-arm .bv-ol-del svg{animation:bv-wiggle var(--m-base) var(--m-fjaer)}
+@keyframes bv-wiggle{50%{transform:scale(1.3) rotate(-8deg)}}
+.bv-ol-in{position:relative;display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 10px 10px 16px;background:linear-gradient(var(--surface,#fff),var(--surface,#fff)),var(--bv-solid,#fbf8f2);border:1px solid var(--line);border-radius:16px}
+.bv-ol-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.bv-ol-text b{font-size:16.5px;line-height:1.3;overflow-wrap:anywhere}
+.bv-ol-text span{font-size:13px;color:var(--muted,currentColor);font-family:var(--f-mono,ui-monospace,Menlo,monospace);font-variant-numeric:tabular-nums}
+.bv-ol-step{flex:none;display:flex;align-items:center;gap:2px;border-radius:999px;background:var(--surface-2,rgba(0,0,0,.06));padding:3px}
+.bv-ol-step button{width:40px;height:40px;border:0;border-radius:50%;background:var(--surface,#fff);color:var(--ink);font:800 20px/1 var(--f-body,inherit);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.bv-ol-step button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.bv-ol-step output{min-width:34px;text-align:center;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;display:inline-block}
+.bv-ol-step small{font-size:11px;color:var(--muted,currentColor);margin-right:4px}
+.bv-ol-hint{margin:14px 4px 0;font-size:13px;color:var(--muted,currentColor)}
+.bv-ol-empty{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:28px 4px}
+.bv-ol-empty b{font-size:19px}.bv-ol-empty p{margin:0;color:var(--muted,currentColor)}
+.bv-ol-tools{position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));
+ max-width:600px;margin:0 auto;min-height:60px;border-radius:30px;display:flex;align-items:center;gap:6px;padding:6px;overflow:hidden;
+ background:color-mix(in srgb,var(--surface,var(--bg)) 62%,transparent);-webkit-backdrop-filter:var(--bv-glass-blur);backdrop-filter:var(--bv-glass-blur);box-shadow:var(--bv-glass-spec),var(--bv-glass-drop)}
+.bv-ol-tools>:not(.bv-light){position:relative;z-index:1}
+.bv-ol-tools button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 16px;border:0;border-radius:24px;background:transparent;color:inherit;font:800 15px/1 var(--f-body,inherit);cursor:pointer}
+.bv-ol-tools button svg{width:18px;height:18px}
+.bv-ol-tools .bv-ol-done{color:var(--accent);margin-right:auto}
+.bv-ol-tools .bv-ol-copy{background:var(--accent);color:#fff}
+.bv-ol-tools button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* ---------- Sjekklisten: mer plass ---------- */
+html .note-editor{grid-template-columns:minmax(0,1fr) 260px}
+@media(max-width:900px){html .note-editor{grid-template-columns:1fr}}
+html .note-items{gap:10px}
+html .note-item{min-height:60px;padding:8px 8px 8px 10px;border-radius:16px;gap:12px;position:relative;touch-action:pan-y}
+html .note-check{width:44px;height:44px;border-radius:12px}
+html .note-check .ico{width:26px;height:26px}
+html .note-item-text{font-size:17px;line-height:1.45;padding:10px 4px}
+html .note-add input{font-size:17px;min-height:52px}
+html .note-text textarea#note-text{min-height:min(30vh,280px)}
+/* Sveip: grønt bak når du drar mot høyre, rødt mot venstre */
+html .note-item.bv-swiping{overflow:hidden;user-select:none;-webkit-user-select:none}
+html .note-item[data-swipe="right"]{background:color-mix(in srgb,var(--good,#2d6a4f) 22%,var(--surface))}
+html .note-item[data-swipe="left"]{background:color-mix(in srgb,#dc2626 20%,var(--surface))}
+html .note-item[data-swipe]::before{position:absolute;top:50%;translate:0 -50%;font-weight:800;font-size:14px;pointer-events:none}
+html .note-item[data-swipe="right"]::before{content:"✓ Kryss av";left:16px;color:var(--good,#2d6a4f)}
+html .note-item[data-swipe="left"]::before{content:"Slett";right:18px;color:#dc2626}
+html .note-item.bv-arm[data-swipe="right"]{background:var(--good,#2d6a4f)}
+html .note-item.bv-arm[data-swipe="left"]{background:#dc2626}
+html .note-item.bv-arm[data-swipe]::before{color:#fff}
+.bv-burst{position:fixed;inset:0;pointer-events:none;z-index:400}
+.bv-burst i{position:absolute;width:9px;height:9px;border-radius:2px}
+
+/* ---------- Lys på kort ---------- */
+.bv-card>.bv-light{background:radial-gradient(180px 120px at var(--lx,50%) var(--ly,50%),rgba(255,255,255,.5),transparent 70%)}
+
+/* ---------- Kort glir mykt opp når de kommer inn på skjermen ---------- */
+@media (prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()){
+  /* Kort, jobber og leverandørfliser glir opp de første 120 px de er synlige. Hele flisen
+     (med stjernen) beveger seg samlet, og store kort blir fullt synlige med en gang. */
+  html #view :is(.card,.jobcard,.wall-tile,.fag-btn):not(.row-in){animation:bv-reveal linear both;animation-timeline:view();animation-range:entry 0px entry 120px}
+  @keyframes bv-reveal{from{opacity:.5;translate:0 24px}}
+ }
+}
+@media (prefers-reduced-transparency:reduce){
+ .bv-ol-tools{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--surface,var(--bg))}
+}
+
+
+/* «Finn fram»-menyen: toppen er tett, så lenkene ikke synes gjennom når du scroller */
+html .assortment-menu .menu-head{background:linear-gradient(var(--surface),var(--surface)),var(--bv-solid,var(--surface));padding-top:calc(24px + env(safe-area-inset-top))}
+/* Safari på iPhone tegnet lenkene oppå den faste toppen i «Finn fram». Toppen får sitt eget lag
+   øverst, og innholdet under legges i et lavere lag. */
+html .assortment-menu .menu-head{z-index:5;-webkit-transform:translateZ(0);transform:translateZ(0)}
+html .assortment-menu :is(.menu-links,#assortment-groups){position:relative;z-index:0;isolation:isolate}
+
+/* 9.9.37 Varesøk: eksempelknappene (Kobber, Bend 45 110, PEX 15 mm) er fjernet */
+html .search-examples .example-chip[data-act="query-example"]{display:none!important}
+
+/* Behovssøk: stort skrivefelt som vokser med teksten, og knappen i full bredde under */
+html:root body:not(#_a):not(#_b):not(#_c) .search.needs-search{flex-wrap:wrap!important;align-items:flex-start!important;height:auto!important;min-height:0!important;row-gap:10px!important;padding-bottom:10px!important}
+html:root body:not(#_a):not(#_b):not(#_c) .search.needs-search > textarea#q{flex:1 1 0!important;min-width:0!important;height:auto!important;min-height:132px!important;max-height:45vh!important;resize:none!important;overflow-y:auto!important;font-size:17px!important;line-height:1.5!important;padding-top:12px!important;padding-bottom:12px!important;padding-right:52px!important;white-space:pre-wrap!important}
+html:root body:not(#_a):not(#_b):not(#_c) .search.needs-search > .search-submit{position:static!important;inset:auto!important;transform:none!important;flex:1 1 100%!important;order:10;width:100%!important;max-width:none!important;height:auto!important;min-height:48px!important;white-space:normal!important;margin:0!important;top:auto!important;bottom:auto!important;border-radius:12px!important}
+html:root body:not(#_a):not(#_b):not(#_c) .search.needs-search > .voice-trigger{position:absolute!important;left:auto!important;right:8px!important;top:auto!important;bottom:76px!important;transform:none!important;translate:none!important}
+
+/* 9.9.37 Gjennomgang: trykkflater på mobil skal være minst 44 px høye (Apples krav) */
+@media(max-width:800px){
+ html .brand-name-chip{min-height:44px;min-width:44px;padding-inline:14px}
+ html .wall-fav{min-width:44px;min-height:44px}
+ html .hy-view{min-height:44px}
+ html button.catalog-source{min-height:40px}
+}
+/* Fagguiden: merkelappene (Krav i TEK17, Anbefaling …), bildetekster og kilder var 11 px – for smått ute på jobb */
+html .hy-tags>span,html .hy-fig figcaption,html .hy-src small{font-size:12.5px}
+
+/* =========================================================
+   9.9.39 Bestilling inspirert av Symbrio (bestilling.js)
+   Én bestilling per grossist: status med dato, ordre- og fakturanummer,
+   bilde av delene, pris × antall = sum. Egen fane med alle bestillinger.
+   ========================================================= */
+.bv-tabs{display:flex;gap:4px;padding:4px;margin:12px auto 0;max-width:720px;width:100%;border-radius:14px;background:var(--surface-2,rgba(127,127,127,.12))}
+.bv-tabs button{flex:1;min-height:44px;border:0;border-radius:11px;background:transparent;color:inherit;font:800 15px/1 var(--f-body,inherit);cursor:pointer}
+.bv-tabs button[aria-selected="true"]{background:var(--surface,#fff);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.bv-tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bv-order .bv-ol-body{display:flex;flex-direction:column;gap:16px}
+
+/* Én bestilling per grossist */
+.bv-og{display:flex;flex-direction:column;gap:12px;padding:14px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(var(--surface,#fff),var(--surface,#fff)),var(--bv-solid,#fbf8f2)}
+.bv-og-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bv-og-head h3{margin:0;font-size:19px;line-height:1.2}
+.bv-og-head div>span{font-size:13px;color:var(--muted,currentColor)}
+.bv-pill{flex:none;font-size:12.5px;font-weight:800;letter-spacing:.02em;padding:6px 11px;border-radius:999px;display:inline-block}
+.bv-pill.s-utkast{background:color-mix(in srgb,var(--muted,#888) 22%,transparent);color:var(--ink)}
+.bv-pill.s-bestilt{background:color-mix(in srgb,#2563eb 22%,transparent);color:color-mix(in srgb,#2563eb 70%,var(--ink))}
+.bv-pill.s-levert{background:color-mix(in srgb,var(--accent) 24%,transparent);color:color-mix(in srgb,var(--accent) 75%,var(--ink))}
+.bv-pill.s-fakturert{background:color-mix(in srgb,var(--good,#2d6a4f) 26%,transparent);color:color-mix(in srgb,var(--good,#2d6a4f) 75%,var(--ink))}
+
+/* Statussteg som tidslinje */
+.bv-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.bv-steps li{position:relative}
+.bv-steps li::before{content:"";position:absolute;top:13px;left:-50%;width:100%;height:3px;background:var(--line);z-index:0}
+.bv-steps li:first-child::before{display:none}
+.bv-steps li.done::before,.bv-steps li.now::before{background:var(--accent)}
+.bv-steps button{position:relative;z-index:1;width:100%;min-height:58px;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;color:inherit;cursor:pointer;padding:0 2px;font:inherit}
+.bv-steps i{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);background:var(--bv-solid,var(--surface));display:block}
+.bv-steps li.done i{background:var(--accent);border-color:var(--accent)}
+.bv-steps li.now i{border-color:var(--accent);box-shadow:inset 0 0 0 5px var(--bv-solid,var(--surface));background:var(--accent)}
+.bv-steps b{font-size:12.5px;line-height:1.2}
+.bv-steps li:not(.done):not(.now) b{color:var(--muted,currentColor);font-weight:600}
+.bv-steps small{font-size:12px;color:var(--muted,currentColor);font-variant-numeric:tabular-nums}
+.bv-steps button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px}
+
+.bv-og-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bv-og-fields label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.bv-og-fields span{font-size:12.5px;font-weight:700;color:var(--muted,currentColor)}
+.bv-og-fields input{min-height:44px;font:600 16px var(--f-body,inherit);font-variant-numeric:tabular-nums;border-radius:10px;padding:0 10px;width:100%;min-width:0}
+@media(max-width:360px){.bv-og-fields{grid-template-columns:1fr}}
+
+/* Varelinjer med bilde, pris og sum */
+.bv-order .bv-ol-in{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px}
+.bv-ol-img,.bv-ov-thumb{display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#fff;border:1px solid var(--line);color:#9aa5a0}
+.bv-ol-img{width:64px;height:64px}
+.bv-ol-img img,.bv-ov-thumb img{width:100%;height:100%;object-fit:contain;padding:4px}
+.bv-ol-img svg{width:26px;height:26px}
+.bv-ol-img.rl-noimg,.bv-ov-thumb.rl-noimg{background:var(--surface-2,rgba(127,127,127,.12))}
+.bv-ol-price{display:flex;align-items:center;gap:6px;margin-top:4px}
+.bv-ol-price input{width:88px;min-height:36px;padding:0 8px;border-radius:8px;font:700 15px var(--f-body,inherit);font-variant-numeric:tabular-nums}
+.bv-ol-price small{font-size:12.5px;color:var(--muted,currentColor)}
+.bv-ol-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.bv-ol-sum{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bv-og-foot{display:flex;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--line)}
+.bv-og-foot span{font-size:13px;color:var(--muted,currentColor)}
+.bv-og-foot b{font-size:18px;font-variant-numeric:tabular-nums;margin-right:auto}
+.bv-og-copy{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;font:800 14px var(--f-body,inherit);cursor:pointer}
+.bv-og-copy svg{width:16px;height:16px}
+.bv-ol-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 4px 0;border-top:2px solid var(--ink)}
+.bv-ol-total span{font-weight:700}
+.bv-ol-total b{font-size:22px;font-variant-numeric:tabular-nums}
+
+/* Alle bestillinger */
+.bv-ov-search{position:relative}
+.bv-ov-search svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:20px;height:20px;color:var(--muted,currentColor);pointer-events:none}
+.bv-ov-search input{width:100%;min-height:50px;padding:0 14px 0 44px;border-radius:14px;font:600 16px var(--f-body,inherit)}
+.bv-ov-filter{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.bv-ov-filter button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:700 14px var(--f-body,inherit);cursor:pointer}
+.bv-ov-filter button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.bv-ov-filter small{opacity:.75;font-variant-numeric:tabular-nums;margin-left:2px}
+.bv-ov-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.bv-ov-card{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(var(--surface,#fff),var(--surface,#fff)),var(--bv-solid,#fbf8f2);color:inherit;text-align:left;font:inherit;cursor:pointer}
+.bv-ov-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bv-ov-thumbs{display:grid;grid-template-columns:repeat(2,26px);gap:3px}
+.bv-ov-thumb{width:26px;height:26px;border-radius:7px}
+.bv-ov-thumb img{padding:2px}.bv-ov-thumb svg{width:14px;height:14px}
+.bv-ov-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bv-ov-main b{font-size:16px}
+.bv-ov-main>span{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bv-ov-main small{font-size:12.5px;color:var(--muted,currentColor);font-variant-numeric:tabular-nums}
+.bv-ov-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.bv-ov-side b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bv-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.bv-stats{grid-template-columns:1fr}}
+.bv-stat{padding:14px;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;gap:8px}
+.bv-stat h4{margin:0 0 2px;font-size:15px}
+.bv-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;font-size:13.5px}
+.bv-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bv-bar b{font-variant-numeric:tabular-nums}
+.bv-bar i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+.bv-bar i::after{content:"";position:absolute;inset:0;width:var(--w);border-radius:4px;background:var(--accent);transform-origin:left}
+@media (prefers-reduced-motion:no-preference){.bv-bar i::after{animation:bv-grow var(--m-slow) var(--m-fjaer) backwards}@keyframes bv-grow{from{transform:scaleX(0)}}}
+/* Varelinjen: bilde og navn øverst, pris – antall – sum på egen rad, så navnet får hele bredden */
+.bv-order .bv-ol-in{grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto;row-gap:8px}
+.bv-order .bv-ol-img{grid-row:1/3;align-self:start}
+.bv-order .bv-ol-text b{overflow-wrap:break-word;word-break:normal;hyphens:auto}
+.bv-order .bv-ol-right{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+.bv-ol-price input{width:104px}
+/* Innholdet i den scrollbare siden skal aldri klemmes sammen */
+.bv-order .bv-ol-body>*{flex-shrink:0}
+.bv-ov-search svg{z-index:1}
+.bv-order .bv-ol-right .bv-ol-price{margin:0}
+/* Rad 1: bilde + navn, NRF og sum. Rad 2 i full bredde: pris og antall. */
+.bv-order .bv-ol-img{grid-row:1}
+.bv-order .bv-ol-right{grid-column:1/-1}
+.bv-order .bv-ol-text .bv-ol-sum{font-size:16px;margin-top:2px}
+
+/* 9.9.42 Sjekkliste i Notater: to rader – tekst i full bredde, kompakte kontroller under */
+html .note-item{display:flex!important;flex-direction:column;align-items:stretch;gap:6px;min-height:0;padding:8px 10px;touch-action:pan-y}
+html .note-item-main{display:flex;align-items:flex-start;gap:10px}
+html .note-check{width:34px!important;height:34px!important;border-radius:9px;flex:none;margin-top:2px}
+html .note-check .ico{width:22px!important;height:22px!important}
+html .note-item-text{flex:1 1 auto!important;min-width:0!important;font-size:16px;line-height:1.35;padding:6px 2px;min-height:38px}
+html .note-item-row2{display:flex;align-items:center;gap:8px;padding-left:44px}
+html .note-qty{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;background:var(--surface,var(--bg));padding:2px;flex:none}
+html .note-qty-btn{width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--ink);font:800 18px/1 var(--f-body,inherit);cursor:pointer;display:grid;place-items:center}
+html .note-qty-btn:active{background:var(--surface-2,rgba(127,127,127,.15))}
+html .note-qty-in{width:34px;border:0;background:transparent;color:var(--ink);text-align:center;font:700 15px var(--f-body,inherit);font-variant-numeric:tabular-nums;min-height:32px}
+html .note-qty-in:focus{outline:none}
+html .note-item-unit{flex:none;width:58px!important;min-width:58px!important;max-width:58px!important;box-sizing:border-box!important;min-height:36px;border-radius:9px;border:1px solid var(--line)!important;background:var(--surface,var(--bg))!important;color:var(--ink)!important;font:700 14px var(--f-body,inherit);padding:0 4px!important;text-align:center}
+html .note-item-unit:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+html .note-item-tools{display:inline-flex;gap:2px;margin-left:auto;flex:none}
+html .note-item-tools .icon-only{width:36px!important;height:36px!important}
+html .note-item-tools .ico{width:17px!important;height:17px!important}
+html .note-item.is-done .note-item-row2{opacity:.6}
+@media(max-width:380px){html .note-item-row2{padding-left:0}}
+/* Forslag (hjelp til deler og størrelser) */
+.note-suggest-wrap:empty{display:none}
+.note-suggest-wrap{margin-top:8px}
+.note-suggest{display:flex;flex-wrap:wrap;gap:6px}
+.note-sug{border:1px solid var(--line);background:var(--surface,var(--bg));color:var(--ink);border-radius:999px;padding:7px 12px;font:600 14px var(--f-body,inherit);min-height:40px;cursor:pointer}
+.note-sug:active{background:var(--accent);border-color:var(--accent);color:#13241f}

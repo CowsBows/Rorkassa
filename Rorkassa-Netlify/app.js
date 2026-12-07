@@ -347,8 +347,10 @@ function doImport(){
     if(ex){if(it.navn)ex.navn=it.navn;if(it.enhet)ex.enhet=it.enhet;if(it.pris)ex.pris=it.pris;if(kilde||it.kilde)ex.kilde=kilde||it.kilde;upd++;}
     else{const v={id:newId(),nrf:it.nrf,navn:it.navn,enhet:it.enhet||'stk',kilde:kilde||it.kilde||'',pris:it.pris||''};S.varer.push(v);if(v.nrf)by.set(v.nrf,v);add++;}
   }
-  S.imp=null;save('varer');render();
-  toast(`${add} nye varer${upd?`, ${upd} oppdatert`:''}`);
+  S.imp=null;save('varer');
+  const aj=S.jobs[S.activeJob];const filled=aj?fillPrices(aj):0;
+  render();
+  toast(`${add} nye varer${upd?`, ${upd} oppdatert`:''}${filled?` · ${filled} innpris fylt i jobben`:''}`);
 }
 
 /* ---------- Jobber ---------- */
@@ -376,9 +378,29 @@ function addToJob(j,v){
   const ex=j.lines.find(l=>(v.nrf&&l.nrf===v.nrf)||(!v.nrf&&l.navn===v.navn&&!l.nrf));
   let n=1;
   if(ex){n=(num(ex.ant)||0)+1;ex.ant=toField(n);}
-  else j.lines.push({id:newId(),nrf:v.nrf||'',navn:v.navn||'',ant:'1',enhet:v.enhet||'stk',innpris:v.pris||'',paslag:S.settings.paslag||''});
+  else j.lines.push({id:newId(),nrf:v.nrf||'',navn:v.navn||'',ant:'1',enhet:v.enhet||'stk',innpris:v.pris||priceFor(v.nrf)||'',paslag:S.settings.paslag||''});
   touch(j);save(j.id);
   return{n,unit:(ex||v).enhet||'stk'};
+}
+/* ---------- Prisminne: din egen innpris huskes per NRF i Mine varer ----------
+   Dine egne tall. Ingenting hentes fra andres systemer. Grossistens offisielle
+   pris-API kan kobles på senere som en egen serverfunksjon. */
+const cleanNrf=v=>String(v||'').replace(/\s/g,'');
+function priceFor(nrf){nrf=cleanNrf(nrf);if(!nrf)return'';const v=S.varer.find(x=>x.nrf===nrf);return v&&v.pris?v.pris:'';}
+function rememberPrice(nrf,pris,extra){
+  nrf=cleanNrf(nrf);pris=String(pris==null?'':pris).trim();
+  if(!nrf||!pris)return;
+  let v=S.varer.find(x=>x.nrf===nrf);
+  if(v){if(v.pris===pris)return;v.pris=pris;if(extra&&extra.enhet&&!v.enhet)v.enhet=extra.enhet;if(extra&&extra.kilde&&!v.kilde)v.kilde=extra.kilde;}
+  else{v={id:newId(),nrf,navn:(extra&&extra.navn)||'',enhet:(extra&&extra.enhet)||'stk',kilde:(extra&&extra.kilde)||'',pris};S.varer.push(v);}
+  save('varer');
+}
+/* Fyll tomme innpriser i en jobb fra prisminnet. Returnerer antall fylt. */
+function fillPrices(j){
+  if(!j||!Array.isArray(j.lines))return 0;let n=0;
+  for(const l of j.lines){if(l.nrf&&!String(l.innpris||'').trim()){const p=priceFor(l.nrf);if(p){l.innpris=p;n++;}}}
+  if(n){touch(j);save(j.id);}
+  return n;
 }
 function viewJobber(){
   if(S.editId&&S.jobs[S.editId])return viewJob(S.jobs[S.editId]);
@@ -630,7 +652,7 @@ function render(){
   if(S.view==='kalk')(COMPUTE[S.calc.tab]||COMPUTE.fall)();
   $$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===S.view?'page':'false'));
 }
-function go(view){S.view=view;S.confirm=null;render();window.scrollTo(0,0);}
+function go(view){S.view=view;S.confirm=null;render();window.scrollTo(0,0);saveUI();}
 function fromHash(){const h=location.hash.slice(1);go(VIEWS.includes(h)?h:'sok');}
 window.addEventListener('hashchange',fromHash);
 document.addEventListener('focusout',()=>{if(S.renderPending)setTimeout(()=>{if(S.renderPending&&!isTyping())render();},200);});
@@ -651,7 +673,10 @@ view.addEventListener('input',e=>{
   if(t.dataset.s){S.settings[t.dataset.s]=t.value;save('settings');return;}
   const j=S.jobs[S.editId];if(!j)return;
   if(t.dataset.j){j[t.dataset.j]=t.value;touch(j);save(j.id);updateTotals();return;}
-  if(t.dataset.l){const li=t.closest('[data-line]');const l=li&&j.lines.find(x=>x.id===li.dataset.line);if(!l)return;l[t.dataset.l]=t.value;touch(j);save(j.id);updateTotals();}
+  if(t.dataset.l){const li=t.closest('[data-line]');const l=li&&j.lines.find(x=>x.id===li.dataset.line);if(!l)return;l[t.dataset.l]=t.value;
+    if(t.dataset.l==='innpris'&&l.nrf)rememberPrice(l.nrf,t.value,{navn:l.navn,enhet:l.enhet});
+    if(t.dataset.l==='nrf'&&!String(l.innpris||'').trim()){const p=priceFor(t.value);if(p){l.innpris=p;const pe=li.querySelector('[data-l="innpris"]');if(pe)pe.value=p;}}
+    touch(j);save(j.id);updateTotals();}
 });
 view.addEventListener('change',e=>{if(e.target.id==='imp-file'&&e.target.files&&e.target.files[0])readImportFile(e.target.files[0]);});
 view.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='q'&&(e.target.tagName!=='TEXTAREA'||e.ctrlKey||e.metaKey)){e.preventDefault();if(S.q.trim().length>=2){clearTimeout(searchTimer);runSearch(S.q.trim());e.target.blur();if(S.renderPending)render();$('#remote')?.scrollIntoView({behavior:'smooth',block:'start'});}else e.target.blur();}});
@@ -773,8 +798,8 @@ lsWrite=function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;
 setSync=function(s){const el=$('#sync');if(!el)return;const t={local:'Lagres på enheten','local-saved':'Lagret på enheten',saving:'Lagrer …',error:'Lagring utilgjengelig'};el.dataset.s=s;el.textContent=t[s]||t.local;};
 saveLocalNow=function(){const ok=lsWrite(LS,{settings:S.settings,varer:S.varer,jobs:S.jobs});setSync(ok?'local-saved':'error');if(!ok&&!storageWarned){storageWarned=true;toast('Kunne ikke lagre på enheten. Ta en sikkerhetskopi under Innstillinger.');}return ok;};
 save=function(){setSync('saving');saveLocalSoon();};
-saveUI=function(){clearTimeout(uiT);uiT=setTimeout(()=>lsWrite(LSUI,{activeJob:S.activeJob,calc:S.calc,onlyFav:S.onlyFav,sort:S.sort}),250);};
-function flushDevice(){clearTimeout(lsT);clearTimeout(uiT);saveLocalNow();lsWrite(LSUI,{activeJob:S.activeJob,calc:S.calc,onlyFav:S.onlyFav,sort:S.sort});}
+saveUI=function(){clearTimeout(uiT);uiT=setTimeout(()=>lsWrite(LSUI,{activeJob:S.activeJob,calc:S.calc,onlyFav:S.onlyFav,sort:S.sort,view:S.view,editId:S.editId||''}),250);};
+function flushDevice(){clearTimeout(lsT);clearTimeout(uiT);saveLocalNow();lsWrite(LSUI,{activeJob:S.activeJob,calc:S.calc,onlyFav:S.onlyFav,sort:S.sort,view:S.view,editId:S.editId||''});}
 window.addEventListener('pagehide',flushDevice);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushDevice();});
 function applyTheme(theme,persist=true){S.theme=theme;const dark=theme==='dark'||(theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';if(persist){try{localStorage.setItem('rorkassa.theme.v1',theme);}catch(e){}}const b=$('#theme-toggle');if(b){b.innerHTML=icon(dark?'sun':'moon');b.setAttribute('aria-label',dark?'Bytt til lys visning':'Bytt til mørk visning');b.title=dark?'Lys visning':'Mørk visning';}}
@@ -2071,6 +2096,7 @@ if(NoteMod){
   search:q=>searchFor(q,true),
   jobs:()=>sortedJobs().map(j=>({id:j.id,title:jobTitle(j)})),
   activeJob:()=>S.jobs[S.activeJob]?S.activeJob:'',
+  suggest(q){q=String(q||'').trim().toLowerCase();if(q.length<2)return [];const out=[],seen=new Set();for(const v of S.varer){const name=String(v.navn||'').trim();if(!name)continue;const key=name.toLowerCase();if(seen.has(key))continue;if(key.includes(q)||String(v.nrf||'').includes(q)){seen.add(key);out.push(name);if(out.length>=6)break;}}return out;},
   addLines(jobId,title,lines){
    let j=S.jobs[jobId];
    if(!j){j=newJob({title:String(title||'').slice(0,120)});S.jobs[j.id]=j;}
@@ -2373,6 +2399,8 @@ if(globalThis.RorkassaNews){
   if(f){l.image=f.src;l.imgFor=lineKey(l);if(!l.url&&f.url)l.url=f.url;if(!l.source&&f.source)l.source=f.source;if(jid)imgDirty.add(jid);return f.src;}
   return '';
  }
+ /* Bestillingssiden (bestilling.js) viser de samme bildene */
+ window.RorkassaLineImage=(l,jid)=>lineImage(l,jid);window.RorkassaFindImages=j=>queueLookups(j);
  const imgTag=(src,alt)=>`<img src="${esc(src)}" alt="${esc(alt||'')}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
 
  /* Hent bilde for linjer med NRF som ikke har bilde ennå (f.eks. skrevet inn for hånd). */
@@ -2917,6 +2945,8 @@ ${gs.map(g=>`<h2>${esc(g.name)} <small>${KIND_LABEL[g.kind]} · ${g.lines.length
   const solid=(top.match(/#[0-9a-f]{6}/i)||[])[0]||cs.getPropertyValue('--bg').trim();if(solid)m.content=solid;
  }
  window.RorkassaTema={apply:t=>applyTema(t,true),current:()=>document.documentElement.dataset.tema||'dypt'};
+/* Bestillingsknappen (bestilling.js) leser og endrer jobbene gjennom denne */
+window.RorkassaOrder={group:l=>lineGroup(l),kr:n=>kr(n),image:(l,jid)=>{try{return (window.RorkassaLineImage||(()=>''))(l,jid);}catch(e){return '';}},findImages:j=>{try{(window.RorkassaFindImages||(()=>{}))(j);}catch(e){}},fillPrices:j=>fillPrices(j),rememberPrice:(nrf,pris,x)=>rememberPrice(nrf,pris,x),priceFor:nrf=>priceFor(nrf),state:()=>S,jobs:()=>sortedJobs(),num:v=>num(v),field:n=>toField(n),touch:j=>touch(j),save:id=>save(id),saveUI:()=>saveUI(),orderText:j=>orderText(j),copy:(t,ok)=>copyText(t,ok),go:v=>go(v),render:()=>render(),toast:m=>toast(m)};
 function applyTema(t,persist=true){
   if(!TEMA.some(x=>x[0]===t))t='dypt';
   document.documentElement.dataset.tema=t;
@@ -4090,8 +4120,8 @@ function stangText(l){
    if(gone.has(id))continue;
    const r=el.getBoundingClientRect();if(r.bottom<-1600||r.top>vh+1600)continue;
    if(el.matches('li[data-line]')&&gone.size){el.classList.add('row-new');setTimeout(()=>el.classList.remove('row-new'),1000);continue;}
-   if(i>13)continue;
-   const d=i++*34;rowAnim.set(id,now+d);rowIn(el,d);
+   if(i>7)continue;
+   const d=i++*40;rowAnim.set(id,now+d);rowIn(el,d);
   }
  });
  const rowAnim=new Map();
@@ -5318,6 +5348,12 @@ if(SporMod){
  }
 }
 
+/* Husk hvor du var sist: hvis ingen side er valgt i URL-en, åpne den du forlot. */
+try{
+ const u=lsRead(LSUI)||{};
+ if(!location.hash && u.view && VIEWS.includes(u.view) && u.view!=='sok'){location.hash=u.view;}
+ if(u.editId && S.jobs[u.editId]) S.editId=u.editId;
+}catch(e){}
 fromHash();
 applyTheme(S.theme,false);
 const initialQuery=new URL(location.href).searchParams.get('q');
