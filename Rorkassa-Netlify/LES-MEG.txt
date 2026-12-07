@@ -1814,3 +1814,7 @@ Katalogene er offentlige nettsideoppslag og kan endres av grossistene.
 - «Merke: Pipelife» (produsenten) står tydelig ved siden av grossisten, og merket følger med inn i Bestilling.
 - Feil rettet: Ahlsell-kort uten NRF fikk varenummer og «Velg størrelse» oppå merket.
 - Fakturanummer-feltet viser ikke lenger avkuttet tekst.
+
+9.9.60 – Feilretting
+- Søketeksten gikk under «Tøm»-knappen. Nå stopper teksten før knappen.
+- «Søk hos»-knappene har samme farger som resten: Heidenreich grønn, Ahlsell gul/oransje, Dahl blå.

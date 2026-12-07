@@ -208,3 +208,12 @@ html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .r
 }
 html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main:has(.remote-meta > :nth-child(2), .remote-meta .supplier-number) > .remote-meta { order: 3 !important; flex-wrap: wrap !important; gap: 8px !important; }
 html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-brand-name { white-space: nowrap !important; }
+
+/* 9.9.60: samme grossist-farge overalt – også prikkene i «Søk hos» */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .src-dot { width: 10px !important; height: 10px !important; border-radius: 2px !important; box-shadow: none !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .src-dot.d-heidenreich { background: #2e7d22 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .src-dot.d-dahl { background: #1d5fb8 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .src-dot.d-ahlsell { background: #f0a020 !important; }
+#catalog-products .supplier-heidenreich { --kk-dot: #2e7d22; }
+#catalog-products .supplier-dahl { --kk-dot: #1d5fb8; }
+#catalog-products .supplier-ahlsell { --kk-dot: #f0a020; }

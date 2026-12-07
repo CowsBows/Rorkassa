@@ -5359,7 +5359,7 @@ if(SporMod){
 
 /* ---------- 9.9.48: sørg for at nye stilark og skript er lastet, selv om telefonen har en gammel index.html ---------- */
 {
- const V='59';
+ const V='60';
  const css=['lynsok.css','produkt.css','stille.css','fullbredde.css','kort.css','proff.css'];
  const has=f=>[...document.querySelectorAll('link[rel=stylesheet],script[src]')].some(e=>(e.getAttribute('href')||e.getAttribute('src')||'').split('?')[0].replace(/^\.?\//,'')===f);
  for(const f of css)if(!has(f)){const l=document.createElement('link');l.rel='stylesheet';l.href=f+'?v='+V;document.head.append(l);}
@@ -5482,8 +5482,11 @@ if(SporMod){
   const wr=wrap.getBoundingClientRect();let left=wr.right;
   for(const el of wrap.children){if(el===b||el===q||el.tagName==='svg')continue;const cs=getComputedStyle(el);if(cs.position!=='absolute'||cs.display==='none'||el.hidden)continue;const r=el.getBoundingClientRect();if(r.width&&r.left<left&&r.left>wr.left+wr.width/3)left=r.left;}
   const right=Math.max(6,Math.round(wr.right-left+2));b.style.right=right+'px';
-  if(!q.dataset.padR)q.dataset.padR=parseFloat(getComputedStyle(q).paddingRight)||0;
-  q.style.paddingRight=b.hidden?'':Math.max(+q.dataset.padR,right+(b.offsetWidth||80)+8)+'px';
+  /* 9.9.60: teksten skal aldri gå under «Tøm» – avstanden settes med !important så ingen annen stil overstyrer den */
+  if(b.hidden){q.style.removeProperty('padding-right');}
+  else{q.style.removeProperty('padding-right');const base=parseFloat(getComputedStyle(q).paddingRight)||0;const qr=q.getBoundingClientRect(),br=b.getBoundingClientRect();
+   const need=br.width&&qr.width?Math.round(qr.right-br.left+8):right+(b.offsetWidth||90)+8;
+   q.style.setProperty('padding-right',Math.max(base,need)+'px','important');}
  }
  window.addEventListener('resize',()=>ensureClear());
  document.addEventListener('input',e=>{if(e.target&&e.target.id==='q')ensureClear();},true);
