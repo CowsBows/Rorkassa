@@ -217,7 +217,7 @@ function itemHTML(v){
   return `<li class="item">
     <div class="item-main">
       <div class="item-name">${esc(v.navn||'Uten beskrivelse')}</div>
-      <div class="item-meta">${v.nrf?`<button class="nrf" data-act="copy-nrf" data-v="${esc(v.nrf)}" aria-label="Kopier NRF ${esc(v.nrf)}">NRF ${esc(v.nrf)}</button>`:''}${v.kilde?`<span class="tag">${esc(v.kilde)}</span>`:''}<span>${esc(v.enhet||'stk')}</span>${num(v.pris)?`<span>${kr(num(v.pris))}</span>`:''}</div>
+      <div class="item-meta">${v.nrf?`<button class="nrf nrf-tag" data-act="copy-nrf" data-v="${esc(v.nrf)}" aria-label="NRF-nummer ${esc(v.nrf)}. Trykk for å kopiere.">${nrfTagInner(v.nrf)}</button>`:''}${v.kilde?`<span class="tag">${esc(v.kilde)}</span>`:''}<span>${esc(v.enhet||'stk')}</span>${num(v.pris)?`<span>${kr(num(v.pris))}</span>`:''}</div>
     </div>
     <div class="item-act"><button class="btn sm" data-act="item-edit" data-id="${v.id}">Endre</button><button class="btn sm primary" data-act="item-add" data-id="${v.id}" aria-label="Legg ${esc(v.navn)} i jobb">+ Jobb</button></div>
   </li>`;
@@ -5359,11 +5359,11 @@ if(SporMod){
 
 /* ---------- 9.9.48: sørg for at nye stilark og skript er lastet, selv om telefonen har en gammel index.html ---------- */
 {
- const V='53';
+ const V='54';
  const css=['lynsok.css','produkt.css','stille.css','fullbredde.css','kort.css'];
  const has=f=>[...document.querySelectorAll('link[rel=stylesheet],script[src]')].some(e=>(e.getAttribute('href')||e.getAttribute('src')||'').split('?')[0].replace(/^\.?\//,'')===f);
  for(const f of css)if(!has(f)){const l=document.createElement('link');l.rel='stylesheet';l.href=f+'?v='+V;document.head.append(l);}
- for(const f of ['sokemotor.js','produkt-data.js'])if(!has(f)){const sc=document.createElement('script');sc.src=f+'?v='+V;sc.async=false;document.head.append(sc);}
+ for(const f of ['sokeord.js','sokemotor.js','produkt-data.js'])if(!has(f)){const sc=document.createElement('script');sc.src=f+'?v='+V;sc.async=false;document.head.append(sc);}
 }
 
 /* ---------- Versjon 9.9.43: lynsøk – deler rett under søkefeltet mens du skriver ----------
@@ -5401,7 +5401,7 @@ if(SporMod){
   const img=safeImg(v.image||(Array.isArray(v.images)&&v.images[0]));
   const pic=`<span class="lh-img">${img?`<img src="${esc(img)}" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:icon('box')}</span>`;
   const sub=kind==='mine'?'Mine varer':(v.kilde||'');
-  const num=v.nrf?`<button class="lh-nrf" data-act="copy-nrf" data-v="${esc(v.nrf)}" aria-label="Kopier NRF ${esc(v.nrf)}">NRF ${esc(v.nrf)} ${icon('copy')}</button>`:(v.artnr?`<span class="lh-sub">Varenr. ${esc(v.artnr)}</span>`:'');
+  const num=v.nrf?`<button class="lh-nrf nrf-tag" data-act="copy-nrf" data-v="${esc(v.nrf)}" aria-label="NRF-nummer ${esc(v.nrf)}. Trykk for å kopiere.">${nrfTagInner(v.nrf)}</button>`:(v.artnr?`<span class="lh-sub">Varenr. ${esc(v.artnr)}</span>`:'');
   const add=kind==='mine'
    ?`<button class="btn sm primary lh-add" data-act="item-add" data-id="${esc(v.id)}" aria-label="Legg ${esc(v.navn)} i jobb">+ Jobb</button>`
    :(needsVariant(v)
@@ -5525,7 +5525,7 @@ if(SporMod){
   h+=`<div class="pd-scroll">`;
   h+=pics.length?`<div class="pd-gallery${pics.length>1?' many':''}">${pics.map((u,i)=>`<img src="${esc(u)}" alt="${i?'':esc(v.navn)}" loading="${i?'lazy':'eager'}" decoding="async" referrerpolicy="no-referrer">`).join('')}</div>`:`<div class="pd-gallery none">${icon('box')}</div>`;
   h+=`<div class="pd-head">${brand?`<p class="pd-brand">${esc(brand)}</p>`:''}<h2 class="pd-name">${esc(v.navn)}</h2>`;
-  h+=v.nrf?`<button type="button" class="pd-nrf" data-act="copy-nrf" data-v="${esc(v.nrf)}" aria-label="Kopier NRF ${esc(v.nrf)}">NRF ${esc(v.nrf)} ${icon('copy')}</button>`:'';
+  h+=v.nrf?`<button type="button" class="pd-nrf nrf-tag" data-act="copy-nrf" data-v="${esc(v.nrf)}" aria-label="NRF-nummer ${esc(v.nrf)}. Trykk for å kopiere.">${nrfTagInner(v.nrf)}</button>`:'';
   h+=`</div><div class="pd-actions"><button type="button" class="btn primary" data-act="catalog-add" data-key="${esc(v.key)}">+ Jobb</button><button type="button" class="btn" data-act="catalog-save" data-key="${esc(v.key)}">Lagre</button></div>`;
   if(state==='loading')h+=`<div class="pd-loading" role="status"><span class="lh-dot"></span>Henter produktinfo …</div>`;
   if(d){
@@ -5662,6 +5662,35 @@ if(!I.filter)I.filter='<path d="M4 6h16M7 12h10M10 18h4"/>';
    box.scrollIntoView({behavior:'smooth',block:'start'});
   }
  });
+}
+
+/* ---------- 9.9.54: Tydelig NRF-nummer, knapper med tekst og smartere søk mot grossistene ---------- */
+function nrfTagInner(nrf){return `<span class="nt-l">NRF</span><span class="nt-n">${esc(nrf)}</span><span class="nt-c">${icon('copy')}<i>Kopier</i></span>`;}
+{
+ const NRF_RE=/<button class="nrf" data-act="copy-nrf" data-v="([^"]+)" aria-label="[^"]*">NRF [^<]*(?:<svg[\s\S]*?<\/svg>)?<\/button>/g;
+ const tag=(m,v)=>`<button class="nrf nrf-tag" data-act="copy-nrf" data-v="${v}" aria-label="NRF-nummer ${v}. Trykk for å kopiere.">${nrfTagInner(v.replace(/&amp;/g,'&'))}</button>`;
+ const prodBeforeNrf=productHTML;
+ productHTML=function(v){
+  return prodBeforeNrf.apply(this,arguments).replace(NRF_RE,tag)
+   .replace(/(data-act="catalog-add" data-key="[^"]*">)\+ Jobb<\/button>/,'$1+ Legg i jobb</button>')
+   .replace(/(<button class="icon-only" data-act="catalog-save"[^>]*aria-label="(Lagret|Lagre)[^"]*"[^>]*>)(<svg[\s\S]*?<\/svg>)<\/button>/,(m,open,state,svg)=>`${open}${svg}<span class="kk-lbl">${state==='Lagret'?'Lagret':'Lagre'}</span></button>`);
+ };
+ const varBeforeNrf=variantsHTML;
+ variantsHTML=function(){return varBeforeNrf.apply(this,arguments).replace(NRF_RE,tag);};
+ /* «Kopiert» rett på knappen, så du ser at det gikk */
+ document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('.nrf-tag');if(!b)return;
+  setTimeout(()=>{const i=b.querySelector('.nt-c i');if(!i)return;b.classList.add('is-copied');i.textContent='Kopiert';clearTimeout(b._kt);b._kt=setTimeout(()=>{b.classList.remove('is-copied');i.textContent='Kopier';},2200);},0);
+ },true);
+ /* Søket til grossistene bruker ordene de selv bruker (albue → bend). Det du skrev, står urørt. */
+ if(Catalogue&&typeof Catalogue.searchAll==='function'&&!Catalogue.__rkSupplierWords){
+  const sa=Catalogue.searchAll;
+  Catalogue.searchAll=function(src,q,...rest){const Sk=globalThis.RorkassaSok;const q2=Sk&&Sk.supplierQuery?Sk.supplierQuery(q):q;return sa.call(this,src,q2,...rest);};
+  Catalogue.__rkSupplierWords=true;
+ }
+ /* Søkefeltet forklarer seg selv */
+ const fixPlaceholder=()=>{const q=document.getElementById('q');if(q&&q.placeholder!=='Skriv hva du trenger – f.eks. kobberrør 22'){q.placeholder='Skriv hva du trenger – f.eks. kobberrør 22';}};
+ fixPlaceholder();new MutationObserver(fixPlaceholder).observe(document.getElementById('view')||document.body,{childList:true,subtree:true});
 }
 
 /* Husk hvor du var sist: hvis ingen side er valgt i URL-en, åpne den du forlot. */

@@ -61,14 +61,24 @@ function tidy(s){
 }
 /* Fraser og synonymer gjøres om til ett felles ord, både i søket og i produktnavnet */
 const PHRASES=[],WORD=new Map();
-for(const g of GROUPS){const canon=tidy(g[0]).replace(/\s+/g,'');for(const w of g){const t=tidy(w);if(t.includes(' '))PHRASES.push([new RegExp('(^| )'+t.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')+'(?= |$)','g'),'$1'+canon]);else WORD.set(t,canon);}}
+/* 9.9.54: den store ordlista (sokeord.js) legges til. Fagordene øverst i denne fila vinner hvis et ord står to steder. */
+if(Array.isArray(root.RorkassaSokeord))for(const g of root.RorkassaSokeord)if(Array.isArray(g)&&g.length>1)GROUPS.push(g);
+const seenPhrase=new Set();
+for(const g of GROUPS){const canon=tidy(g[0]).replace(/\s+/g,'');for(const w of g){const t=tidy(w);if(!t)continue;if(t.includes(' ')){if(seenPhrase.has(t))continue;seenPhrase.add(t);PHRASES.push([new RegExp('(^| )'+t.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')+'(?= |$)','g'),'$1'+canon]);}else if(!WORD.has(t))WORD.set(t,canon);}}
 PHRASES.sort((a,b)=>b[0].source.length-a[0].source.length);
 function phrased(s){let t=' '+tidy(s)+' ';for(const [re,to] of PHRASES)t=t.replace(re,to);return t.trim().split(' ').filter(Boolean);}
 /* Produktnavn: både ordene slik de står og fellesordet for synonymene */
 function canon(s){const out=[];for(const w of phrased(s)){out.push(w);const c=WORD.get(w);if(c&&c!==w)out.push(c);}return out.join(' ');}
 const STOP=new Set(['og','i','til','med','for','av','pa','en','et','som','the','to']);
 /* Søket: hvert ord blir en liste med alternativer (ordet selv + fellesordet) */
-function tokens(q){return phrased(q).filter(w=>!STOP.has(w)).map(w=>{const c=WORD.get(w);return c&&c!==w?[w,c]:[w];});}
+/* 9.9.54: bøyninger – «ventiler», «rørene», «bendene», «koblingen» søker også på grunnordet */
+function stem(w){
+ if(w.length<5||/\d/.test(w))return '';
+ for(const e of ['ene','ane','er','en','et','a','e'])if(w.endsWith(e)&&w.length-e.length>=(e.length>=3?3:4))return w.slice(0,-e.length);
+ if(w.endsWith('ene')&&w.length>=5)return w.slice(0,-3);
+ return '';
+}
+function tokens(q){return phrased(q).filter(w=>!STOP.has(w)).map(w=>{const out=[w];const c=WORD.get(w);if(c&&c!==w)out.push(c);const st=stem(w);if(st&&!out.includes(st)){out.push(st);const c2=WORD.get(st);if(c2&&!out.includes(c2))out.push(c2);}return out;});}
 const alt=(qa,words,joined)=>Math.max(...qa.map((q,i)=>wordScore(q,words,joined)*(i?.95:1)));
 
 /* Antall endringer for å gjøre a til b (stopper tidlig når det blir for mange) */
@@ -171,5 +181,24 @@ function quick(qt,c,cj){
  return true;
 }
 function prepText(item){const c=' '+canon([item.navn,item.brand,item.category,item.kilde,item.nrf,item.artnr].filter(Boolean).join(' '))+' ';return {c,cj:c.replace(/ /g,'')};}
-root.RorkassaSok={quick,prepText,tidy,canon,tokens,score,matchesAll,rank,correct,vocabOf,dist};
+/* 9.9.54: ord grossistene faktisk bruker i produktnavnene. Søket som sendes til dem, oversettes,
+   så «albue 15» blir «bend 15» og «vvb 200» blir «bereder 200». Det du skrev, står urørt i søkefeltet. */
+const SUPPLIER={albue:'bend',kne:'bend','bøy':'bend','bøyning':'bend',tee:'t-stykke','t-rør':'t-stykke','t-kobling':'t-stykke',
+ cu:'kobber',inox:'rustfri',vvb:'bereder',varmtvannstank:'bereder',varmtvannsbereder:'bereder',stoppekran:'stengeventil',
+ kulekran:'kuleventil',ballofiks:'ballofix',balofix:'ballofix',kopperrør:'kobberrør',klosett:'toalett',do:'toalett',
+ skyllekasse:'sisterne',cisterne:'sisterne',innbygningssisterne:'sisterne','håndvask':'servant',hollender:'union',
+ 'omløpsmutter':'union',sortrør:'stålrør','svartrør':'stålrør',teflon:'gjengetape',teflontape:'gjengetape',
+ 'sirkpumpe':'sirkulasjonspumpe',ekspansjonstank:'ekspansjonskar',manifold:'fordeler',stuts:'stuss',
+ 'rørklemme':'rørklammer',klemme:'klammer',clips:'klammer',sifong:'vannlås',luktlås:'vannlås',
+ 'hageventil':'utekran','hagekran':'utekran',termohode:'termostat','følerhode':'termostat',reduseringsventil:'reduksjonsventil',
+ 'trykkreduserer':'reduksjonsventil',kartusj:'patron',kartuch:'patron',sprinkel:'sprinkler',sprinkelhode:'sprinkler',
+ 'rørirør':'rør-i-rør',rir:'rør-i-rør',varerør:'rør-i-rør',kloakkpumpe:'pumpe',kaldvann:'kaldtvann',varmvann:'varmtvann',
+ radkran:'radiatorventil',radventil:'radiatorventil',radiatorkran:'radiatorventil',pushfit:'stikkfitting','push-fit':'stikkfitting'};
+function supplierQuery(q){
+ const s=String(q==null?'':q);if(/^\s*\d+\s*$/.test(s))return s;
+ let changed=false;
+ const out=s.split(/(\s+)/).map(w=>{const k=w.toLocaleLowerCase('nb');const t=SUPPLIER[k];if(t){changed=true;return t;}return w;}).join('');
+ return changed?out:s;
+}
+root.RorkassaSok={supplierQuery,stem,quick,prepText,tidy,canon,tokens,score,matchesAll,rank,correct,vocabOf,dist};
 })(globalThis);

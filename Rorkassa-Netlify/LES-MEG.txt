@@ -1768,3 +1768,11 @@ Katalogene er offentlige nettsideoppslag og kan endres av grossistene.
 - Over treffene: «8 deler · Sortert etter relevans», Filter-knapp (åpner filtrene) og Oppdater.
 - Deltyper med antall (Rør 4, Bend 1, Ventiler 1 …) – trykk for å vise bare dem. Nullstilles ved nytt søk.
 - Ny fil: kort.css.
+
+9.9.54 – Smartere søk, tydelig NRF, lett å forstå
+- Ny ordliste: sokeord.js med rundt 1000 fagord og synonymer i over 230 grupper (rør, deler, ventiler, sanitær, avløp, varme, sprinkler, feste, tetting, verktøy, forkortelser). Legg til flere linjer der.
+- Bøyninger forstås: ventiler, rørene, bendene, koblingen → grunnordet.
+- Søket som sendes til grossistene bruker deres egne ord: albue → bend, vvb → bereder, tee → t-stykke, cisterne → sisterne, teflon → gjengetape osv. Det du skrev, står urørt.
+- NRF-nummeret er en tydelig merkelapp overalt: [NRF | 1080219 | Kopier]. Blir grønn med «Kopiert» når du trykker.
+- Produktkort: ett kort i bredden på mobil, større tekst, «Merke: …», knapper med ord: «+ Legg i jobb», «Bygg», «Lagre».
+- Søkefeltet: «Skriv hva du trenger – f.eks. kobberrør 22».
