@@ -1,0 +1,82 @@
+/* Rørkassa 9.9.46 – slett-knapp i søket og produktsiden */
+
+/* Slett-knapp: egen × i stedet for nettleserens (som iPhone ofte skjuler) */
+#q::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
+.search .q-clear {
+  position: absolute; top: 50%; right: 156px; transform: translateY(-50%); z-index: 2;
+  display: grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: inherit; opacity: .75; cursor: pointer;
+}
+.search .q-clear .ico { width: 20px; height: 20px; }
+.search .q-clear:hover, .search .q-clear:focus-visible { opacity: 1; background: rgba(127,127,127,.16); }
+.search .q-clear[hidden] { display: none !important; }
+
+/* Produktsiden: ark fra bunnen på mobil, midt på skjermen på PC */
+html.pd-lock, html.pd-lock body { overflow: hidden; }
+.pd-sheet {
+  position: fixed; inset: auto 0 0 0; margin: 0 auto; padding: 0; border: 0;
+  width: 100%; max-width: 680px; height: 92vh; height: 92dvh; max-height: none;
+  border-radius: 18px 18px 0 0; overflow: hidden;
+  background: #0d2026; color: #eef3f1; box-shadow: 0 -10px 40px rgba(0,0,0,.45);
+  animation: pd-in .24s cubic-bezier(.2,.8,.2,1);
+}
+html:is([data-tema="lys"], [data-tema="minimal"], [data-tema="apple"], [data-tema="fjord"]) .pd-sheet { background: #fff; color: #16201e; }
+.pd-sheet::backdrop { background: rgba(0,0,0,.5); animation: pd-fade .2s ease; }
+.pd-sheet.pd-out { animation: pd-down .18s ease-in forwards; }
+@media (min-width: 900px) { .pd-sheet { inset: 0; margin: auto; height: min(86vh, 900px); border-radius: 18px; } }
+@keyframes pd-in { from { transform: translateY(40px); opacity: 0; } }
+@keyframes pd-down { to { transform: translateY(40px); opacity: 0; } }
+@keyframes pd-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pd-sheet, .pd-sheet::backdrop, .pd-sheet.pd-out { animation: none; } }
+
+.pd-bar { position: absolute; inset: 0 0 auto 0; z-index: 2; display: flex; justify-content: space-between; padding: 10px; pointer-events: none; }
+.pd-icon {
+  pointer-events: auto; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: rgba(0,0,0,.45); color: #fff; font: 600 26px/1 system-ui, sans-serif; cursor: pointer;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.pd-icon .ico { width: 20px; height: 20px; }
+.pd-scroll { height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+
+.pd-gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; background: #fff; height: 300px; scrollbar-width: none; }
+.pd-gallery::-webkit-scrollbar { display: none; }
+.pd-gallery img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: contain; padding: 22px; box-sizing: border-box; scroll-snap-align: center; }
+.pd-gallery.many img { flex-basis: 86%; }
+.pd-gallery.none { display: grid; place-items: center; color: #8a9a95; }
+.pd-gallery.none .ico { width: 56px; height: 56px; }
+
+.pd-head { padding: 20px 20px 0; }
+.pd-brand { margin: 0 0 6px; font-size: 15px; opacity: .7; }
+.pd-name { margin: 0; font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; }
+.pd-nrf {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 8px; padding: 0 14px;
+  border: 1px solid rgba(236,154,102,.45); border-radius: 10px; background: rgba(236,154,102,.1);
+  color: var(--fg-cu, var(--accent, #c8692f)); font: 700 16px/1 var(--f-mono, ui-monospace, monospace); cursor: pointer;
+}
+.pd-nrf .ico { width: 16px; height: 16px; }
+.pd-actions { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; padding: 16px 20px 4px; }
+.pd-actions .btn { min-height: 48px; justify-content: center; font-size: 16px; }
+
+.pd-loading { display: flex; align-items: center; gap: 10px; margin: 0; padding: 18px 20px; opacity: .75; font-size: 15px; }
+.pd-sec { margin: 0 20px; padding: 20px 0 4px; border-top: 1px solid rgba(127,127,127,.2); }
+.pd-sec:first-of-type { margin-top: 14px; }
+.pd-sec h3 { margin: 0 0 12px; font-size: 17px; font-weight: 700; }
+.pd-sec p { margin: 0 0 10px; font-size: 15px; line-height: 1.55; }
+.pd-dl { margin: 0; }
+.pd-dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(127,127,127,.13); font-size: 15px; }
+.pd-dl > div:last-child { border-bottom: 0; }
+.pd-dl dt { opacity: .7; }
+.pd-dl dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.pd-vars { display: flex; flex-wrap: wrap; gap: 8px; }
+.pd-var { min-height: 44px; padding: 8px 14px; border: 1px solid rgba(127,127,127,.3); border-radius: 10px; background: transparent; color: inherit; font: 600 14px/1.25 inherit; font-family: inherit; text-align: left; cursor: pointer; }
+.pd-var[aria-pressed="true"] { border-color: var(--fg-cu, var(--accent, #c8692f)); color: var(--fg-cu, var(--accent, #c8692f)); background: rgba(236,154,102,.1); }
+.pd-docs { list-style: none; margin: 0; padding: 0; }
+.pd-docs a { display: flex; align-items: center; gap: 12px; min-height: 52px; color: inherit; text-decoration: none; font-size: 15px; font-weight: 600; border-bottom: 1px solid rgba(127,127,127,.13); }
+.pd-docs li:last-child a { border-bottom: 0; }
+.pd-docs a span { flex: 1; }
+.pd-docs .ico { width: 20px; height: 20px; flex: none; opacity: .75; }
+a.pd-out { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; margin: 22px 20px 0; border: 1px solid rgba(127,127,127,.3); border-radius: 12px; color: inherit; text-decoration: none; font-weight: 600; font-size: 15px; }
+a.pd-out .ico { width: 17px; height: 17px; }
+
+/* Ting som kan trykkes på for å lese mer */
+#remote .product-name, .lh-name { cursor: pointer; }

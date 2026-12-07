@@ -13,7 +13,7 @@ SLIK LASTER DU OPP
    auth-config.js, auth.js, auth.css,
    assembly-data.js, assembly.js, assembly-3d.js, assembly.css,
    spor.js, spor.css, fiks.css,
-   ui-additions.css, brand.css, ren.css, glass.css, glass.js, glass-bakgrunn.webp, glass-dashbord.webp, hoyder.js, hoyder.css, mobilmeny.js, lynsok.css, stille.css, sokemotor.js, rydd.css, fag.css, begge bildene av Torbjørn og Magnus
+   ui-additions.css, brand.css, ren.css, glass.css, glass.js, glass-bakgrunn.webp, glass-dashbord.webp, hoyder.js, hoyder.css, mobilmeny.js, lynsok.css, stille.css, sokemotor.js, produkt.css, produkt-data.js, rydd.css, fag.css, begge bildene av Torbjørn og Magnus
    (torbjorn-og-magnus*.webp), apple-touch-icon.png, de fire
    rorkassa-ikon-*.png, manifest.webmanifest, mappene logos
    og vendor, _redirects, _headers og veiledningen.
@@ -23,6 +23,22 @@ Du trenger ingen byggekommando, API-nøkler eller ekstra server.
 Netlify håndterer oppslagene via de medfølgende _redirects-reglene.
 Ikke last opp bare HTML-filen. Behold _redirects-navnet nøyaktig.
 Ved en senere oppdatering laster du opp hele den oppdaterte mappen.
+
+
+NYTT I VERSJON 9.9.46 – SLETT-KNAPP OG PRODUKTSIDE I APPEN
+- Søkefeltet har fått en egen × som tømmer teksten med ett trykk.
+  Den vises bare når det står noe i feltet (også på iPhone).
+- Trykk på en vare (navnet eller bildet, i lynlista eller i resultatlista)
+  for å lese om den inne i Rørkassa, slik som på Heidenreich og
+  Brødrene Dahl: store bilder, NRF (trykk for å kopiere), beskrivelse,
+  andre størrelser, tekniske data, produktinfo (NOBB, produsentens
+  varenr.), pakning og dokumenter (produktdatablad, FDV, godkjenninger).
+  «+ Jobb» og «Lagre» ligger rett under navnet.
+- Fullt innhold for Heidenreich og Brødrene Dahl. For andre kilder vises
+  det søket allerede vet, og en knapp for å åpne hos grossisten.
+- _redirects har fått en ny linje (/_catalog/dahl-product/*). Last opp
+  hele mappen så den kommer med.
+- Nye filer: produkt-data.js, produkt.css. Endret: app.js, index.html, _redirects.
 
 
 NYTT I VERSJON 9.9.45 – STILLE OG MINIMALT

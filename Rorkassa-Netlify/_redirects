@@ -4,6 +4,7 @@
 /_catalog/ahlsell-variants  https://www.ahlsell.no/api/search/variants         200
 /_catalog/dahl              https://www.dahl.no/sok                            200
 /_catalog/dahl-exact        https://www.dahl.no/sok/autocomplete               200
+/_catalog/dahl-product/*    https://www.dahl.no/:splat                         200
 
 # Public supplier catalogues and product variants.
 /_catalog/kruge             https://www.kruge.no/ajax                       200
