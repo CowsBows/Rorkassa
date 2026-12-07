@@ -74,3 +74,84 @@ html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view :is(.card, .remote-
 /* ---------- Bevegelse: rolig ---------- */
 html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view :is(.btn, .kk-kind, .src-chip, .nrf-tag) { transition: background-color .15s ease, color .15s ease, border-color .15s ease !important; }
 @media (prefers-reduced-motion: reduce) { html body * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* =========================================================
+   9.9.58 – Bestilling: velg visning (Handlekurv / Kompakt), størrelse på hver linje
+   ========================================================= */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-view { display: grid; grid-template-columns: auto 1fr 1fr; align-items: center; gap: 0; margin: 4px 0 12px; max-width: 460px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-view > span { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted, inherit); margin-right: 10px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-view button {
+  min-height: 42px; margin-left: -1px; font: 600 14.5px/1 inherit; font-family: inherit; cursor: pointer;
+  color: var(--ink, inherit); background: var(--st-box, rgba(127,127,127,.06)); border: 1px solid var(--st-edge-2, rgba(127,127,127,.25)); border-radius: 0;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-view button[aria-pressed="true"] { background: var(--ink, #111); color: var(--bg, #fff); border-color: var(--ink, #111); position: relative; z-index: 1; }
+
+/* Felles: rette hjørner, navn tydelig, NRF lite */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) :is(.bv-ol-row, .bv-ol-in, .bv-og, .bv-ol-img, .bv-ol-step, .bv-ol-step button, .bv-ol-price input) { border-radius: var(--pf-r, 2px) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-text .bv-ol-name { font-size: 17px !important; font-weight: 700 !important; line-height: 1.3 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-text .pfacts { margin: 4px 0 2px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-text .pfacts .pf { padding: 4px 8px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-text .pfacts dt { font-size: 11px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-text .pfacts dd { font-size: 14.5px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-nrf {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 9px; margin-top: 2px; cursor: pointer;
+  font: inherit; color: var(--ink, inherit); background: transparent; border: 1px solid var(--st-edge-2, rgba(127,127,127,.3)); border-radius: var(--pf-r, 2px);
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-nrf > span { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--muted, inherit); font-family: system-ui, -apple-system, sans-serif !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-nrf > b { font: 700 15px/1 ui-monospace, "SF Mono", Menlo, monospace !important; letter-spacing: .03em; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-nrf > svg { width: 15px; height: 15px; opacity: .7; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-nrf.is-copied { border-color: #2f9e5b; background: rgba(47,158,91,.15); }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-unit { font-size: 14px; font-weight: 600; color: var(--muted, inherit); margin: 0 6px 0 -2px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-trash {
+  width: 44px; height: 44px; flex: none; display: grid; place-items: center; cursor: pointer; padding: 0;
+  color: var(--ink, inherit); background: transparent; border: 1px solid transparent; border-radius: var(--pf-r, 2px);
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-trash svg { width: 22px; height: 22px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-trash:hover { border-color: #dc2626; color: #dc2626; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-step { border-radius: var(--pf-r, 2px) !important; border: 1px solid var(--st-edge-2, rgba(127,127,127,.3)); background: transparent !important; padding: 0 !important; gap: 0 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-step button { width: 46px !important; height: 46px !important; box-shadow: none !important; background: transparent !important; border-radius: 0 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-step button:first-child { border-right: 1px solid var(--st-edge-2, rgba(127,127,127,.3)) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-step button:last-child { border-left: 1px solid var(--st-edge-2, rgba(127,127,127,.3)) !important; }
+
+/* --- Handlekurv: stort bilde til venstre, navn/fakta/NRF til høyre, antall og pris under --- */
+html[data-bestvisning="kurv"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-in {
+  display: grid !important; grid-template-columns: 96px minmax(0, 1fr) !important; grid-template-rows: auto auto !important;
+  align-items: start !important; column-gap: 14px !important; row-gap: 12px !important; padding: 14px !important;
+}
+html[data-bestvisning="kurv"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-img { width: 96px !important; height: 96px !important; grid-row: 1; background: #f3f3f1 !important; }
+html[data-bestvisning="kurv"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-img img { object-fit: contain !important; mix-blend-mode: multiply; }
+html[data-bestvisning="kurv"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-text { grid-column: 2 !important; gap: 6px !important; }
+html[data-bestvisning="kurv"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-text .bv-ol-sum { display: none !important; }
+html[data-bestvisning="kurv"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-right {
+  grid-column: 1 / -1 !important; display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 10px !important; flex-wrap: wrap;
+  padding-top: 12px; border-top: 1px solid var(--st-edge, rgba(127,127,127,.15));
+}
+html[data-bestvisning="kurv"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-right .bv-ol-step { order: 0; }
+html[data-bestvisning="kurv"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-right .bv-ol-price { order: 1; margin-left: auto !important; }
+html[data-bestvisning="kurv"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-right .bv-ol-trash { order: 2; }
+html[data-bestvisning="kurv"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-row + .bv-ol-row { margin-top: 10px; }
+
+/* --- Kompakt: som før, men med fakta i liten utgave --- */
+html[data-bestvisning="kompakt"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-text .pfacts dt { display: none !important; }
+html[data-bestvisning="kompakt"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-text .pfacts .pf { padding: 2px 6px; }
+html[data-bestvisning="kompakt"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-text .pfacts dd { font-size: 13px; }
+html[data-bestvisning="kompakt"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-trash { width: 40px; height: 40px; }
+
+/* Hurtiglista under søket: størrelsen under navnet */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .live-hits .pfacts { margin: 4px 0 2px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .live-hits .pfacts dt { display: none !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .live-hits .pfacts .pf { padding: 2px 6px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .live-hits .pfacts dd { font-size: 13px; }
+
+/* Bestilling: tom sum vises ikke, verktøylinja dekker ikke varene */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-sum:empty { display: none !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-order .bv-ol-body { padding-bottom: calc(150px + env(safe-area-inset-bottom)) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-tools { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 6px !important; padding: 6px !important; border-radius: 6px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-tools button { min-height: 44px !important; padding: 0 8px !important; font-size: 15px !important; white-space: nowrap !important; margin: 0 !important; border-radius: 4px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-tools .bv-ol-done { order: 1; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-tools .bv-ol-copy { order: 4; }
+/* Handlekurv: størrelsen som små merker under navnet, ikke stablet */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-order .ol-facts dt { display: none !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-order .ol-facts { display: flex !important; flex-wrap: wrap !important; gap: 4px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-order .ol-facts .pf { padding: 2px 6px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-order .ol-facts dd { font-size: 14px !important; margin: 0 !important; }

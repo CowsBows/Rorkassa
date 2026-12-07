@@ -96,21 +96,25 @@ const imgBox=(l,j,cls)=>{const src=imgOf(l,j);return `<span class="${cls}${src?'
 
 /* ---------- Siden ---------- */
 function rowHTML(l,j){
- const name=l.navn||'Uten beskrivelse',meta=[l.nrf?'NRF '+l.nrf:'',l.artnr?'Art. '+l.artnr:''].filter(Boolean).join(' · ');
- const sum=lineSum(l);
+ const name=l.navn||'Uten beskrivelse';
+ const sum=lineSum(l),unit=esc(l.enhet||'stk');
+ /* 9.9.58: størrelse, tomme og «Du får» rett under navnet */
+ let facts='';try{const F=root.RorkassaFacts;if(F)facts=F.html({navn:l.navn,enhet:l.enhet},'ol-facts');}catch(e){}
+ const num=l.nrf?`<button type="button" class="bv-ol-nrf" data-ol="copy-nrf" data-v="${esc(l.nrf)}" aria-label="NRF-nummer ${esc(l.nrf)}. Trykk for å kopiere."><span>NRF</span><b>${esc(l.nrf)}</b>${ic('copy')}</button>`:(l.artnr?`<span class="bv-ol-art">Art. ${esc(l.artnr)}</span>`:'');
  return `<li class="bv-ol-row" data-line="${esc(l.id)}">
   <div class="bv-ol-del" aria-hidden="true">${ic('trash')} Fjern</div>
   <div class="bv-ol-in">
    ${imgBox(l,j,'bv-ol-img')}
-   <div class="bv-ol-text"><b>${esc(name)}</b>${meta?`<span>${esc(meta)}</span>`:''}<b class="bv-ol-sum">${sum?kr(sum):'–'}</b>
+   <div class="bv-ol-text"><b class="bv-ol-name">${esc(name)}</b>${facts}${num}<b class="bv-ol-sum">${sum?kr(sum):''}</b>
    </div>
    <div class="bv-ol-right">
-    <label class="bv-ol-price"><span class="sr-only">Innpris for ${esc(name)}</span><input data-lp="innpris" inputmode="decimal" autocomplete="off" placeholder="Pris" value="${esc(l.innpris||'')}"><small>kr/${esc(l.enhet||'stk')}</small></label>
+    <label class="bv-ol-price"><span class="sr-only">Innpris for ${esc(name)}</span><input data-lp="innpris" inputmode="decimal" autocomplete="off" placeholder="Pris" value="${esc(l.innpris||'')}"><small>kr/${unit}</small></label>
     <div class="bv-ol-step" role="group" aria-label="Antall ${esc(name)}">
      <button type="button" data-ol="dec" aria-label="Færre">−</button>
-     <output aria-live="polite">${esc(l.ant||'0')}</output>
+     <output aria-live="polite">${esc(l.ant||'0')}</output><span class="bv-ol-unit">${unit}</span>
      <button type="button" data-ol="inc" aria-label="Flere">+</button>
     </div>
+    <button type="button" class="bv-ol-trash" data-ol="remove" aria-label="Fjern ${esc(name)}">${ic('trash')}</button>
    </div>
   </div>
  </li>`;
@@ -173,12 +177,15 @@ function allTabHTML(){
   </button></li>`;}).join(''):`<li class="bv-ol-hint">${all.length?'Ingen bestillinger passer søket.':'Ingen bestillinger ennå. Legg varer i en jobb, så dukker de opp her.'}</li>`}</ul>
  <div class="bv-stats">${barsHTML('Per grossist',sups)}${barsHTML('Per måned',months)}</div>`;
 }
+const OLV='rorkassa.bestvisning.v1';
+function olView(){try{return localStorage.getItem(OLV)||'kurv';}catch(e){return 'kurv';}}
 function pageHTML(){
  const j=job(),jobs=ok()?A().jobs():[],tab=P.tab||'jobb';
  const pick=jobs.length>1?`<label class="bv-ol-pick"><span class="sr-only">Velg jobb</span><select id="bv-ol-job">${jobs.map(x=>`<option value="${esc(x.id)}"${j&&x.id===j.id?' selected':''}>${esc(x.title||'Jobb uten navn')}</option>`).join('')}</select></label>`:`<p class="bv-ol-sub">${esc(j?(j.title||'Jobb uten navn'):'Ingen jobb ennå')}</p>`;
  const n=lineCount(j);
  return `<header class="bv-ol-head"><div><h2 id="bv-ol-title">Bestilling</h2>${tab==='jobb'?pick:'<p class="bv-ol-sub">Alle jobber</p>'}</div><span class="bv-ol-count">${n} ${n===1?'vare':'varer'}</span></header>
  <div class="bv-tabs" role="tablist"><button type="button" role="tab" data-ol="tab" data-v="jobb" aria-selected="${tab==='jobb'}">Denne jobben</button><button type="button" role="tab" data-ol="tab" data-v="alle" aria-selected="${tab==='alle'}">Alle bestillinger</button></div>
+ ${tab==='jobb'&&n?`<div class="bv-ol-view" role="group" aria-label="Visning"><span>Visning</span><button type="button" data-ol="view" data-v="kurv" aria-pressed="${olView()==='kurv'}">Handlekurv</button><button type="button" data-ol="view" data-v="kompakt" aria-pressed="${olView()==='kompakt'}">Kompakt</button></div>`:''}
  <div class="bv-ol-body">${tab==='alle'?allTabHTML():j?jobTabHTML(j):jobTabHTML({lines:[]})}</div>
  <div class="bv-ol-tools bv-glass"><i class="bv-light" aria-hidden="true"></i>
   <button type="button" class="bv-ol-done" data-ol="close">Ferdig</button>
@@ -240,7 +247,7 @@ function bump(out){if(!calm())out.animate([{transform:'scale(1)'},{transform:'sc
 /* Summene oppdateres uten å tegne siden på nytt, så du ikke mister feltet du skriver i */
 function updateSums(j){
  if(!P)return;
- for(const row of P.el.querySelectorAll('.bv-ol-row')){const l=j.lines.find(x=>x.id===row.dataset.line);if(!l)continue;const s=lineSum(l),b=row.querySelector('.bv-ol-sum');if(b)b.textContent=s?kr(s):'–';}
+ for(const row of P.el.querySelectorAll('.bv-ol-row')){const l=j.lines.find(x=>x.id===row.dataset.line);if(!l)continue;const s=lineSum(l),b=row.querySelector('.bv-ol-sum');if(b)b.textContent=s?kr(s):'';}
  for(const sec of P.el.querySelectorAll('.bv-og')){const g=groupsOf(j).find(x=>x.id===sec.dataset.group);const b=sec.querySelector('[data-gsum]');if(g&&b){const s=g.lines.reduce((a,l)=>a+lineSum(l),0);b.textContent=s?kr(s):'–';}}
  const t=P.el.querySelector('[data-total]');if(t){const s=realLines(j).reduce((a,l)=>a+lineSum(l),0);t.textContent=s?kr(s):'–';}
 }
@@ -257,6 +264,9 @@ function onClick(e){
  const b=e.target.closest('[data-ol]');if(!b)return;
  const j=job(),act=b.dataset.ol;
  if(act==='close'){closePage();return;}
+ if(act==='view'){try{localStorage.setItem(OLV,b.dataset.v);}catch(x){}html.dataset.bestvisning=b.dataset.v;P.el.querySelectorAll('[data-ol="view"]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===b.dataset.v)));return;}
+ if(act==='remove'){const row=b.closest('[data-line]');if(row)removeLine(row);return;}
+ if(act==='copy-nrf'){try{A().copy(b.dataset.v,'NRF '+b.dataset.v+' er kopiert');}catch(x){}b.classList.add('is-copied');setTimeout(()=>b.classList.remove('is-copied'),1800);return;}
  if(act==='tab'){if(P.tab!==b.dataset.v){P.tab=b.dataset.v;paint(true);}return;}
  if(act==='filter'){P.f=b.dataset.v;paint(false);return;}
  if(act==='goto'){const S=st();S.activeJob=b.dataset.job;try{A().saveUI();}catch(x){}P.tab='jobb';lastN=-1;paint(true);refresh();
@@ -339,6 +349,7 @@ function bindSwipe(el){
 
 /* ---------- Start ---------- */
 function start(){
+ html.dataset.bestvisning=olView();
  makeFab();
  addEventListener('hashchange',()=>{if(P){const p=P;P=null;p.el.remove();html.classList.remove('bv-writing');}setTimeout(refresh,50);});
  new MutationObserver(refresh).observe(html,{attributes:true,attributeFilter:['class']});

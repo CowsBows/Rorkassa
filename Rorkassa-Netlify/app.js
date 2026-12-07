@@ -5359,7 +5359,7 @@ if(SporMod){
 
 /* ---------- 9.9.48: sørg for at nye stilark og skript er lastet, selv om telefonen har en gammel index.html ---------- */
 {
- const V='57';
+ const V='58';
  const css=['lynsok.css','produkt.css','stille.css','fullbredde.css','kort.css','proff.css'];
  const has=f=>[...document.querySelectorAll('link[rel=stylesheet],script[src]')].some(e=>(e.getAttribute('href')||e.getAttribute('src')||'').split('?')[0].replace(/^\.?\//,'')===f);
  for(const f of css)if(!has(f)){const l=document.createElement('link');l.rel='stylesheet';l.href=f+'?v='+V;document.head.append(l);}
@@ -5408,7 +5408,8 @@ if(SporMod){
     ?`<button class="btn sm lh-add" data-act="live-go" data-key="${esc(v.key)}">Velg</button>`
     :`<button class="btn sm primary lh-add" data-act="live-add" data-key="${esc(v.key)}" aria-label="Legg ${esc(v.navn)} i jobb">+ Jobb</button>`);
   const name=kind==='mine'?`<span class="lh-name">${esc(v.navn||v.nrf||'')}</span>`:`<button type="button" class="lh-name" data-act="product-open" data-key="${esc(v.key)}">${esc(v.navn||v.nrf||'')}</button>`;
-  return `<li class="lh-row">${pic}<div class="lh-main">${name}<span class="lh-line"><span class="lh-sub">${esc(sub)}</span>${num}</span></div>${add}</li>`;
+  let facts='';try{const F=globalThis.RorkassaFacts;if(F)facts=F.html(v,'mini');}catch(e){}
+  return `<li class="lh-row">${pic}<div class="lh-main">${name}${facts}<span class="lh-line"><span class="lh-sub">${esc(sub)}</span>${num}</span></div>${add}</li>`;
  }
  function paintLive(){
   raf=0;const b=box();if(!b)return;
@@ -5733,6 +5734,7 @@ function partFacts(v){
  try{Object.defineProperty(v,'__facts',{value:out,enumerable:false,configurable:true});}catch(e){}
  return out;
 }
+globalThis.RorkassaFacts={get:v=>partFacts(v),html:(v,cls)=>partFactsHTML(v,cls)};
 function partFactsHTML(v,cls){const f=partFacts(v);return f.length?`<dl class="pfacts ${cls||''}">${f.map(x=>`<div class="pf pf-${x.k}"><dt>${esc(x.l)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl>`:'';}
 const MATS=[['rustfri','Rustfritt stål',/rustfri|inox|syrefast|aisi|\b316l?\b|\b304\b/],['galv','Galvanisert stål',/galv|forsinket/],['pp','PP-plast',/\bpp\b|polypropylen/],['pex','PEX',/\bpex|pe-x/],['komposit','Komposittrør',/kompositt|alupex|multilayer|\bmlc\b/],['pe','PE-plast',/\bpe\b|pe100|pe80|polyetylen/],['pvc','PVC',/\bpvc\b/],['kobber','Kobber',/kobber|\bcu\b/],['messing','Messing',/messing|\bms\b|\bdzr\b|avsinkingsfri/],['rodgods','Rødgods / bronse',/rødgods|bronse|\brg\b/],['stopejern','Støpejern',/støpejern|\bsml\b|\bsmu\b/],['sort','Sort stål',/\bsort\b|svart|sortrør|\bstål\b|stålrør/],['plast','Plast',/plast|\babs\b/]];
 const SYSS=[['press','Press',/press/],['klem','Klemring',/klem/],['lodd','Lodd',/lodd|kapillar/],['stikk','Stikk / push',/stikk|push|instikk|sharkbite/],['sveis','Sveis',/sveis/],['gjenget','Gjenget',/gjeng|\bi\.?g\.?\b|\bu\.?g\.?\b|\bbsp|\d\/\d\s*(?:"|”)|\d\s*(?:"|”)/],['muffe','Muffeskjøt',/muffe(?!.*gjeng)|spissende/]];

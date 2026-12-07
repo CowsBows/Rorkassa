@@ -1800,3 +1800,10 @@ Katalogene er offentlige nettsideoppslag og kan endres av grossistene.
 - Statuslinja «N treff … (5 av 7 kilder svarte ikke)» er borte. Feil vises bare når ingenting kom.
 - Filtrene vises først når du trykker «Filter» (ingen fast «Vis filtre / Nullstill filtre»-linje).
 - Leverandørvalget (Alle / Heidenreich / …) har samme stil som resten.
+
+9.9.58 – Bestilling
+- Velg visning øverst: «Handlekurv» (bilde, navn, − antall +, pris, søppelbøtte) eller «Kompakt».
+- Hver vare viser størrelsen: mm, tomme/DN, lengde, og hva du får (per stk/meter/pakke).
+- Størrelsen vises også i hurtiglista under søket.
+- NRF kan kopieres med ett trykk på hver linje. Søppelbøtte fjerner varen.
+- Bunnlinja (Hent mine priser, Jobben, Ferdig, Kopier alt) er ryddet i to rader.
