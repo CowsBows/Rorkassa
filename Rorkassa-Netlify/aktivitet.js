@@ -19,7 +19,9 @@ function uuid(){try{if(crypto.randomUUID)return crypto.randomUUID();}catch(e){}c
 const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||!!(root.Capacitor&&typeof root.Capacitor.isNativePlatform==='function'&&root.Capacitor.isNativePlatform())||/RorkassaApp/.test(navigator.userAgent);}catch(e){return false;}};
 
 /* ---------- Telleren ---------- */
-const T={queue:Array.isArray(rd(QKEY))?rd(QKEY).slice(-200):[],activeMs:0,visibleAt:doc.visibilityState==='visible'?Date.now():0,lastTouch:Date.now(),sending:false,stopped:!!rd(OFF),timer:null,lastView:'',pending:null,pendingT:null,lastSearch:''};
+/* 9.9.51: testnettlesere (automatisert) og lokale kopier telles ikke – ellers dukker utviklerens testmaskin opp som besøkende. */
+const TEST=(()=>{try{return navigator.webdriver===true||/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);}catch(e){return false;}})();
+const T={queue:Array.isArray(rd(QKEY))?rd(QKEY).slice(-200):[],activeMs:0,visibleAt:doc.visibilityState==='visible'?Date.now():0,lastTouch:Date.now(),sending:false,stopped:!!rd(OFF)||TEST,timer:null,lastView:'',pending:null,pendingT:null,lastSearch:''};
 function session(){
  const a=auth(),uid=a&&a.uid?a.uid():null;
  let s=rd(SKEY);const now=Date.now();
@@ -61,7 +63,7 @@ async function send(leaving){
 }
 // Eieren (super admin) telles ikke – databasen svarer «self», og da slutter telleren på denne enheten.
 function stop(forever){T.stopped=true;T.queue=[];wr(QKEY,null);clearTimeout(T.timer);if(forever)wr(OFF,1);}
-function resume(){wr(OFF,null);T.stopped=false;}
+function resume(){if(TEST)return;wr(OFF,null);T.stopped=false;}
 
 // Søk: bare det endelige søket telles («kob», «kobb», «kobber» blir ett søk).
 function searchDone(q,count,kind){
@@ -117,7 +119,7 @@ addEventListener('pagehide',()=>{addActive();T.visibleAt=0;send(true);});
 addEventListener('online',()=>schedule(3000));
 setInterval(()=>{if(doc.visibilityState==='visible')send(false);},60e3);
 // Eieren telles ikke: gjelder bare så lenge eieren er logget inn på enheten.
-function checkSelf(){const a=auth(),u=a&&a.user?a.user():null;if(u&&u.role==='super_admin')stop(true);else if(rd(OFF)||T.stopped)resume();}
+function checkSelf(){if(TEST)return;const a=auth(),u=a&&a.user?a.user():null;if(u&&u.role==='super_admin')stop(true);else if(rd(OFF)||T.stopped)resume();}
 doc.addEventListener('rorkassa-auth',()=>{wr(SKEY,null);checkSelf();});
 // Første besøk i denne økten
 checkSelf();

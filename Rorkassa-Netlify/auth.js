@@ -170,6 +170,8 @@ doc.addEventListener('visibilitychange',()=>{if(ON&&doc.visibilityState==='visib
 
 /* ---------- Gjest med navn ---------- */
 function guestPing(force){
+ /* 9.9.51: testnettlesere og lokale kopier melder ikke inn gjester */
+ try{if(navigator.webdriver===true||/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname))return;}catch(e){}
  const g=guest();if(!ON||isLoggedIn()||!g.id||cleanName(g.name).length<2)return;
  const day=new Date().toLocaleDateString('sv-SE');
  if(!force&&g.ping===day)return;
