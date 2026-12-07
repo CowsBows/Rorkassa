@@ -1759,3 +1759,12 @@ Katalogene er offentlige nettsideoppslag og kan endres av grossistene.
 - De som allerede har skrevet bare ett navn, blir bedt om etternavn neste gang (navnet står ferdig utfylt).
 - Aktivitet sendes ikke før navnet er skrevet, så det kommer ingen «Gjest» uten navn i oversikten.
 - I Aktivitet står det nå navnet + «Uten konto» / «Konto» i stedet for «Gjest» / «Bruker».
+
+9.9.53 – Katalogkort
+- Treffene i varesøket er store bildekort i rutenett: 2 i bredden på mobil, flere på PC.
+- Bildet øverst på lys flate. Lagre og Bygg ligger oppå bildet.
+- NRF-nummeret er en knapp du trykker på for å kopiere. Under: navn, MERKE og grossist med farget prikk.
+- «+ Jobb» over hele kortets bredde.
+- Over treffene: «8 deler · Sortert etter relevans», Filter-knapp (åpner filtrene) og Oppdater.
+- Deltyper med antall (Rør 4, Bend 1, Ventiler 1 …) – trykk for å vise bare dem. Nullstilles ved nytt søk.
+- Ny fil: kort.css.

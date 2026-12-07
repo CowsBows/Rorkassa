@@ -5359,8 +5359,8 @@ if(SporMod){
 
 /* ---------- 9.9.48: sørg for at nye stilark og skript er lastet, selv om telefonen har en gammel index.html ---------- */
 {
- const V='49';
- const css=['lynsok.css','produkt.css','stille.css','fullbredde.css'];
+ const V='53';
+ const css=['lynsok.css','produkt.css','stille.css','fullbredde.css','kort.css'];
  const has=f=>[...document.querySelectorAll('link[rel=stylesheet],script[src]')].some(e=>(e.getAttribute('href')||e.getAttribute('src')||'').split('?')[0].replace(/^\.?\//,'')===f);
  for(const f of css)if(!has(f)){const l=document.createElement('link');l.rel='stylesheet';l.href=f+'?v='+V;document.head.append(l);}
  for(const f of ['sokemotor.js','produkt-data.js'])if(!has(f)){const sc=document.createElement('script');sc.src=f+'?v='+V;sc.async=false;document.head.append(sc);}
@@ -5603,6 +5603,65 @@ if(SporMod){
  const start=()=>{const v=$('#view');if(v){mo.observe(v,{childList:true,subtree:true});later(true);}};
  start();
  let rt=0;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>later(true),120);});
+}
+
+/* ---------- 9.9.53: Katalogkort – store bildekort, tydelig nummer, deltype-knapper med antall ---------- */
+if(!I.filter)I.filter='<path d="M4 6h16M7 12h10M10 18h4"/>';
+{
+ const KINDS=[
+  ['t-ror','T-rør',/\bt-rør|t-stykke|grenrør|\bt-kobling/],
+  ['bend','Bend',/bend|albue|vinkel|bøy/],
+  ['overgang','Overganger',/overgang|reduks|redusering/],
+  ['ventil','Ventiler',/ventil|stengekran|\bkran\b/],
+  ['batteri','Batterier',/batteri|blander/],
+  ['kobling','Koblinger',/kobling|union|klemring|press-?kobling|kopling/],
+  ['muffe','Muffer',/muffe|hylse/],
+  ['nippel','Nipler',/nippel/],
+  ['plugg','Plugger og lokk',/plugg|propp|lokk|kappe/],
+  ['pakning','Pakninger',/pakning|o-ring|tetning/],
+  ['feste','Feste',/klammer|holder|braket|brakett|skinne|feste|oppheng|konsoll/],
+  ['sluk','Sluk',/sluk/],
+  ['pumpe','Pumper',/pumpe/],
+  ['isolasjon','Isolasjon',/isolasjon|rørskål/],
+  ['ror','Rør',/rør\b|rør,|\brør/],
+ ];
+ const kindOf=v=>{if(v.__kind!==undefined)return v.__kind;const n=String(v.navn||'').toLowerCase();let k='annet';for(const [id,,re] of KINDS)if(re.test(n)){k=id;break;}try{Object.defineProperty(v,'__kind',{value:k,enumerable:false,configurable:true});}catch(e){}return k;};
+ const K={pick:'',q:null};
+ const sync=()=>{if(K.q!==Fed.query){K.q=Fed.query;K.pick='';}};
+ const visBeforeKind=visibleItems;
+ visibleItems=function(){const all=visBeforeKind.apply(this,arguments);sync();return K.pick?all.filter(v=>kindOf(v)===K.pick):all;};
+ const progBeforeKind=progressHTML;
+ progressHTML=function(){
+  sync();
+  let html=progBeforeKind.apply(this,arguments);
+  const all=visBeforeKind(),loading=isLoading(),shown=K.pick?all.filter(v=>kindOf(v)===K.pick).length:all.length;
+  const sorted=FF.sort&&FF.sort!=='relevance'?({name:'navn',supplier:'leverandør',brand:'merke',nrf:'NRF'}[FF.sort]||''):'relevans';
+  const sub=loading?(all.length?'Henter flere …':'Henter treff …'):Fed.paused?'Hentingen er stoppet':(all.length?'Sortert etter '+sorted:'');
+  html=html.replace(/<div class="catalog-progress"><div><h2>[^<]*<\/h2><p>[^<]*<\/p><\/div>/,`<div class="catalog-progress kk-head"><div><h2>${all.length?fmtA(shown)+(shown===1?' del':' deler'):'Søkeresultater'}</h2>${sub?`<p>${esc(sub)}</p>`:''}</div><div class="kk-head-btns"><button class="btn sm kk-filter" type="button" data-kk="filter">${icon('filter')||''}<span>Filter</span>${activeFilterCount()?`<b>${activeFilterCount()}</b>`:''}</button>`);
+  html=html.replace(/(<button class="btn sm" data-act="(?:pause-search|resume-search|refresh-catalog)">[^<]*<\/button>)<\/div>/,'$1</div></div>');
+  const counts=new Map();for(const v of all){const k=kindOf(v);counts.set(k,(counts.get(k)||0)+1);}
+  const kinds=[...KINDS.map(([id,label])=>[id,label]),['annet','Annet']].filter(([id])=>counts.get(id)).sort((a,b)=>counts.get(b[0])-counts.get(a[0]));
+  if(K.pick&&!counts.get(K.pick))K.pick='';
+  const row=kinds.length>1?`<div class="kk-kinds" role="group" aria-label="Deltyper"><button type="button" class="kk-kind" data-kk="kind" data-v="" aria-pressed="${!K.pick}">Alle<span>${fmtA(all.length)}</span></button>${kinds.map(([id,label])=>`<button type="button" class="kk-kind" data-kk="kind" data-v="${id}" aria-pressed="${K.pick===id}">${esc(label)}<span>${fmtA(counts.get(id))}</span></button>`).join('')}</div>`:'';
+  return html+row;
+ };
+ document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-kk]');if(!b)return;
+  if(b.dataset.kk==='kind'){
+   const v=b.dataset.v||'';K.pick=K.pick===v?'':v;
+   if(typeof FastUI==='object'&&FastUI){FastUI.limit=80;FastUI.items=null;}
+   paintRemote(true);
+   const head=document.getElementById('catalog-progress');
+   if(head){const y=head.getBoundingClientRect().top+scrollY-90;if(scrollY>y)scrollTo({top:y,behavior:'smooth'});}
+   requestAnimationFrame(()=>{const n=document.querySelector(`.kk-kind[data-v="${CSS.escape(K.pick)}"]`);if(n)n.scrollIntoView({block:'nearest',inline:'center'});});
+   return;
+  }
+  if(b.dataset.kk==='filter'){
+   const box=document.querySelector('.catalog-filters');if(!box)return;
+   const tg=box.querySelector('[data-filters-toggle]');if(tg&&tg.getAttribute('aria-expanded')!=='true')tg.click();
+   box.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+ });
 }
 
 /* Husk hvor du var sist: hvis ingen side er valgt i URL-en, åpne den du forlot. */
