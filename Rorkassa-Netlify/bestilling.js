@@ -105,7 +105,7 @@ function rowHTML(l,j){
   <div class="bv-ol-del" aria-hidden="true">${ic('trash')} Fjern</div>
   <div class="bv-ol-in">
    ${imgBox(l,j,'bv-ol-img')}
-   <div class="bv-ol-text"><b class="bv-ol-name">${esc(name)}</b>${facts}${num}<b class="bv-ol-sum">${sum?kr(sum):''}</b>
+   <div class="bv-ol-text"><b class="bv-ol-name">${esc(name)}</b>${l.brand?`<span class="brand-tag"><i>Merke</i> <b>${esc(l.brand)}</b></span>`:''}${facts}${num}<b class="bv-ol-sum">${sum?kr(sum):''}</b>
    </div>
    <div class="bv-ol-right">
     <label class="bv-ol-price"><span class="sr-only">Innpris for ${esc(name)}</span><input data-lp="innpris" inputmode="decimal" autocomplete="off" placeholder="Pris" value="${esc(l.innpris||'')}"><small>kr/${unit}</small></label>
@@ -125,12 +125,13 @@ function stepsHTML(o){
 }
 function groupHTML(g,j){
  const o=peekOrder(j,g.id),sum=g.lines.reduce((a,l)=>a+lineSum(l),0);
- return `<section class="bv-og" data-group="${esc(g.id)}">
+ const sk=/^(heidenreich|dahl|ahlsell)$/.test(g.id)?g.id:'';
+ return `<section class="bv-og" data-group="${esc(g.id)}"${sk?` data-gr="${sk}"`:''}>
   <header class="bv-og-head"><div><h3>${esc(g.name)}</h3><span>${g.lines.length} ${g.lines.length===1?'vare':'varer'}</span></div><span class="bv-pill s-${esc(o.status||'utkast')}">${statusName(o.status)}</span></header>
   ${stepsHTML(o)}
   <div class="bv-og-fields">
    <label><span>Ordrenummer</span><input data-of="ordrenr" autocomplete="off" inputmode="text" placeholder="Fra grossisten" value="${esc(o.ordrenr||'')}"></label>
-   <label><span>Fakturanummer</span><input data-of="fakturanr" autocomplete="off" inputmode="text" placeholder="Når fakturaen kommer" value="${esc(o.fakturanr||'')}"></label>
+   <label><span>Fakturanummer</span><input data-of="fakturanr" autocomplete="off" inputmode="text" placeholder="Fra fakturaen" value="${esc(o.fakturanr||'')}"></label>
   </div>
   <ul class="bv-ol-list">${g.lines.map(l=>rowHTML(l,j)).join('')}</ul>
   <footer class="bv-og-foot"><span>Sum eks. mva</span><b data-gsum>${sum?kr(sum):'–'}</b><button type="button" class="bv-og-copy" data-ol="copy-group">${ic('copy')} Kopier</button></footer>

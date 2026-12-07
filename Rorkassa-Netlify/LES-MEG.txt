@@ -1807,3 +1807,10 @@ Katalogene er offentlige nettsideoppslag og kan endres av grossistene.
 - Størrelsen vises også i hurtiglista under søket.
 - NRF kan kopieres med ett trykk på hver linje. Søppelbøtte fjerner varen.
 - Bunnlinja (Hent mine priser, Jobben, Ferdig, Kopier alt) er ryddet i to rader.
+
+9.9.59 – Grossist-farger og merke
+- Hver grossist har sin farge: Heidenreich grønn, Brødrene Dahl blå, Ahlsell gul/oransje.
+- Fargen vises som stripe øverst på kortet, som merkelapp med grossistnavnet, i hurtiglista, på produktsiden og i Bestilling.
+- «Merke: Pipelife» (produsenten) står tydelig ved siden av grossisten, og merket følger med inn i Bestilling.
+- Feil rettet: Ahlsell-kort uten NRF fikk varenummer og «Velg størrelse» oppå merket.
+- Fakturanummer-feltet viser ikke lenger avkuttet tekst.

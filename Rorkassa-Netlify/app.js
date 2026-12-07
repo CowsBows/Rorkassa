@@ -4878,7 +4878,7 @@ function cabin(JW,hero){
   return t.innerHTML;
  };
  document.addEventListener('click',e=>{
-  const b=e.target.closest&&e.target.closest('[data-src]');if(!b)return;e.preventDefault();
+  const b=e.target.closest&&e.target.closest('.src-chip[data-src]');if(!b)return;e.preventDefault();
   const k=b.dataset.src;
   if(k==='all')picked=[];else{picked=picked.includes(k)?picked.filter(x=>x!==k):[...picked,k];if(picked.length===QUICK.length&&!SOURCE_KEYS.some(x=>!QUICK.find(q=>q[0]===x)))picked=[];}
   try{localStorage.setItem(SRC_KEY,JSON.stringify(picked));}catch(err){}
@@ -5359,7 +5359,7 @@ if(SporMod){
 
 /* ---------- 9.9.48: sørg for at nye stilark og skript er lastet, selv om telefonen har en gammel index.html ---------- */
 {
- const V='58';
+ const V='59';
  const css=['lynsok.css','produkt.css','stille.css','fullbredde.css','kort.css','proff.css'];
  const has=f=>[...document.querySelectorAll('link[rel=stylesheet],script[src]')].some(e=>(e.getAttribute('href')||e.getAttribute('src')||'').split('?')[0].replace(/^\.?\//,'')===f);
  for(const f of css)if(!has(f)){const l=document.createElement('link');l.rel='stylesheet';l.href=f+'?v='+V;document.head.append(l);}
@@ -5409,7 +5409,10 @@ if(SporMod){
     :`<button class="btn sm primary lh-add" data-act="live-add" data-key="${esc(v.key)}" aria-label="Legg ${esc(v.navn)} i jobb">+ Jobb</button>`);
   const name=kind==='mine'?`<span class="lh-name">${esc(v.navn||v.nrf||'')}</span>`:`<button type="button" class="lh-name" data-act="product-open" data-key="${esc(v.key)}">${esc(v.navn||v.nrf||'')}</button>`;
   let facts='';try{const F=globalThis.RorkassaFacts;if(F)facts=F.html(v,'mini');}catch(e){}
-  return `<li class="lh-row">${pic}<div class="lh-main">${name}${facts}<span class="lh-line"><span class="lh-sub">${esc(sub)}</span>${num}</span></div>${add}</li>`;
+  const sk=kind==='mine'?'':srcKeyOf(v);
+  const subHTML=sk?`<span class="src-tag" data-gr="${sk}">${esc(srcNameOf(v))}</span>`:`<span class="lh-sub">${esc(sub)}</span>`;
+  const brandHTML=v.brand?`<span class="brand-tag"><i>Merke</i> <b>${esc(v.brand)}</b></span>`:'';
+  return `<li class="lh-row"${sk?` data-gr="${sk}"`:''}>${pic}<div class="lh-main">${name}${facts}<span class="lh-line">${subHTML}${brandHTML}${num}</span></div>${add}</li>`;
  }
  function paintLive(){
   raf=0;const b=box();if(!b)return;
@@ -5525,7 +5528,7 @@ if(SporMod){
   let h=`<div class="pd-bar">${PD.stack.length>1?`<button type="button" class="pd-icon" data-pd="back" aria-label="Tilbake">‹</button>`:'<span></span>'}<button type="button" class="pd-icon" data-pd="close" aria-label="Lukk">${icon('close')}</button></div>`;
   h+=`<div class="pd-scroll">`;
   h+=pics.length?`<div class="pd-gallery${pics.length>1?' many':''}">${pics.map((u,i)=>`<img src="${esc(u)}" alt="${i?'':esc(v.navn)}" loading="${i?'lazy':'eager'}" decoding="async" referrerpolicy="no-referrer">`).join('')}</div>`:`<div class="pd-gallery none">${icon('box')}</div>`;
-  h+=`<div class="pd-head">${brand?`<p class="pd-brand">${esc(brand)}</p>`:''}<h2 class="pd-name">${esc(v.navn)}</h2>`;
+  {const sk=srcKeyOf(item),mk=(d&&d.brand)||item.brand||'';h+=`<div class="pd-head"><p class="pd-who">${sk?`<span class="src-tag" data-gr="${sk}">${esc(srcNameOf(item))}</span>`:''}${mk?`<span class="brand-tag"><i>Merke</i> <b>${esc(mk)}</b></span>`:''}</p>${brand&&brand!==mk?`<p class="pd-brand">${esc(brand)}</p>`:''}<h2 class="pd-name">${esc(v.navn)}</h2>`;}
   h+=v.nrf?`<button type="button" class="pd-nrf nrf-tag" data-act="copy-nrf" data-v="${esc(v.nrf)}" aria-label="NRF-nummer ${esc(v.nrf)}. Trykk for å kopiere.">${nrfTagInner(v.nrf)}</button>`:'';
   h+=`${partFactsHTML(v,'pd-facts')}</div><div class="pd-actions"><button type="button" class="btn primary" data-act="catalog-add" data-key="${esc(v.key)}">+ Legg i jobb</button><button type="button" class="btn" data-act="catalog-save" data-key="${esc(v.key)}">Lagre</button></div>`;
   if(state==='loading')h+=`<div class="pd-loading" role="status"><span class="lh-dot"></span>Henter produktinfo …</div>`;
@@ -5672,6 +5675,9 @@ if(!I.filter)I.filter='<path d="M4 6h16M7 12h10M10 18h4"/>';
 }
 
 /* ---------- 9.9.54: Tydelig NRF-nummer, knapper med tekst og smartere søk mot grossistene ---------- */
+/* 9.9.59: hvilken grossist en vare kommer fra (fast nøkkel → egen farge) */
+function srcKeyOf(x){try{if(!x)return '';const s=String(x.source||'').toLowerCase();if(s==='heidenreich'||s==='dahl'||s==='ahlsell')return s;const k=String(x.kilde||'').toLowerCase();if(k.includes('heidenreich'))return 'heidenreich';if(k.includes('dahl'))return 'dahl';if(k.includes('ahlsell'))return 'ahlsell';return '';}catch(e){return '';}}
+function srcNameOf(x){const k=srcKeyOf(x);return k==='dahl'?'Brødrene Dahl':k==='ahlsell'?'Ahlsell':k==='heidenreich'?'Heidenreich':String((x&&x.kilde)||'');}
 function nrfTagInner(nrf){return `<span class="nt-l">NRF</span><span class="nt-n">${esc(nrf)}</span><span class="nt-c">${icon('copy')}<i>Kopier</i></span>`;}
 {
  const NRF_RE=/<button class="nrf" data-act="copy-nrf" data-v="([^"]+)" aria-label="[^"]*">NRF [^<]*(?:<svg[\s\S]*?<\/svg>)?<\/button>/g;
@@ -5831,6 +5837,27 @@ function similarHTML(v){
  document.addEventListener('input',e=>{if(e.target&&e.target.id==='q')searched=false;},true);
  document.addEventListener('focusin',e=>{const q=e.target;if(!q||q.id!=='q'||!searched||!q.value)return;setTimeout(()=>{try{q.select();}catch(err){}},0);searched=false;});
 }
+
+/* 9.9.59: Hver vare viser tydelig hvilken grossist den kommer fra (egen farge per grossist)
+   og hvilket merke/produsent den er. Merket følger med inn i jobben og Bestilling. */
+(function(){
+ try{
+  const before=productHTML;
+  productHTML=function(v){
+   const html=before.apply(this,arguments);
+   try{const sk=srcKeyOf(v);if(!sk)return html;
+    let out=html.replace('<li class="remote-item catalogue-product"',`<li data-gr="${sk}" class="remote-item catalogue-product"`);
+    out=out.replace(/(<span class="supplier-label supplier-[a-z]+">)([\s\S]*?)(<\/span>)/,(m,a,inner,c)=>a+inner.replace(/>[^<>]*$/,'>'+esc(srcNameOf(v))).replace(/^[^<>]+$/,esc(srcNameOf(v)))+c);
+    return out;}catch(e){return html;}
+  };
+  const addBefore=addToJob;
+  addToJob=function(j,v){
+   const r=addBefore.apply(this,arguments);
+   try{if(v&&v.brand){const line=j.lines.find(l=>(v.nrf&&l.nrf===v.nrf)||(!v.nrf&&l.navn&&String(l.navn).startsWith(String(v.navn||''))&&!l.nrf));if(line&&!line.brand){line.brand=String(v.brand).slice(0,100);save(j.id);}}}catch(e){}
+   return r;
+  };
+ }catch(e){}
+})();
 
 /* Husk hvor du var sist: hvis ingen side er valgt i URL-en, åpne den du forlot. */
 try{

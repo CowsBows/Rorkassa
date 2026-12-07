@@ -155,3 +155,56 @@ html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-order .ol-facts dt { 
 html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-order .ol-facts { display: flex !important; flex-wrap: wrap !important; gap: 4px !important; }
 html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-order .ol-facts .pf { padding: 2px 6px !important; }
 html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-order .ol-facts dd { font-size: 14px !important; margin: 0 !important; }
+
+/* ============ 9.9.59: Grossist-farge og tydelig merke ============ */
+[data-gr="heidenreich"] { --src-c: #2e7d22; --src-ink: #ffffff; }
+[data-gr="dahl"]        { --src-c: #1d5fb8; --src-ink: #ffffff; }
+[data-gr="ahlsell"]     { --src-c: #f0a020; --src-ink: #1a1a1a; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .src-tag {
+  display: inline-flex !important; align-items: center !important; padding: 3px 8px !important; margin: 0 !important;
+  border: 0 !important; border-radius: 2px !important; background: var(--src-c, #556) !important; color: var(--src-ink, #fff) !important;
+  font-size: 13px !important; font-weight: 800 !important; line-height: 1.25 !important; white-space: nowrap !important; letter-spacing: .01em; opacity: 1 !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .brand-tag {
+  display: inline-flex !important; align-items: baseline !important; gap: 4px !important; font-size: 14px !important; line-height: 1.25 !important;
+  color: var(--ink, inherit) !important; white-space: nowrap !important; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .brand-tag i { font-style: normal !important; font-weight: 400 !important; color: var(--muted, inherit) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .brand-tag b { font-weight: 800 !important; overflow: hidden; text-overflow: ellipsis; }
+
+/* Søkekort: farget stripe øverst + grossisten som farget merke */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #catalog-products > li[data-gr] { border-top: 4px solid var(--src-c) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li[data-gr] .product-brand { display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px 10px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li[data-gr] .supplier-label {
+  background: var(--src-c) !important; color: var(--src-ink) !important; padding: 3px 8px !important; border-radius: 2px !important;
+  font-size: 13px !important; font-weight: 800 !important; opacity: 1 !important; line-height: 1.25 !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li[data-gr] .supplier-label::before,
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li[data-gr] .supplier-label .catalog-logo { display: none !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li[data-gr] .product-brand-name {
+  font-size: 14px !important; font-weight: 800 !important; color: var(--ink, inherit) !important; opacity: 1 !important;
+}
+
+/* Hurtiglista: farget kant til venstre */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .live-hits .lh-row[data-gr] { box-shadow: inset 4px 0 0 var(--src-c) !important; padding-left: 12px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .live-hits .lh-line { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px 8px !important; }
+
+/* Produktsiden */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pd-who { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px 10px !important; margin: 0 0 6px !important; }
+
+/* Bestilling: hver grossist får sin farge */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-og[data-gr] { border-top: 4px solid var(--src-c) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-og[data-gr] .bv-og-head h3 { display: flex !important; align-items: center !important; gap: 8px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-og[data-gr] .bv-og-head h3::before { content: ""; width: 12px; height: 12px; border-radius: 2px; background: var(--src-c); flex: none; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-order .bv-ol-text .brand-tag { margin: 2px 0 4px !important; }
+
+/* Merket i samme skrift som resten, aldri kodeskrift */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) :is(.brand-tag, .brand-tag *, .src-tag) {
+  font-family: inherit !important; letter-spacing: normal !important;
+}
+/* Kort uten NRF (f.eks. Ahlsell med varenr. og «Velg størrelse»): grossist/merke og numre på hver sin linje, aldri oppå hverandre */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main:has(.remote-meta > :nth-child(2), .remote-meta .supplier-number) > :is(.product-brand, .remote-meta) {
+  grid-column: 1 / -1 !important; justify-content: flex-start !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main:has(.remote-meta > :nth-child(2), .remote-meta .supplier-number) > .remote-meta { order: 3 !important; flex-wrap: wrap !important; gap: 8px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-brand-name { white-space: nowrap !important; }
