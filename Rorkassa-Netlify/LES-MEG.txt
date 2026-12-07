@@ -13,7 +13,7 @@ SLIK LASTER DU OPP
    auth-config.js, auth.js, auth.css,
    assembly-data.js, assembly.js, assembly-3d.js, assembly.css,
    spor.js, spor.css, fiks.css,
-   ui-additions.css, brand.css, ren.css, glass.css, glass.js, glass-bakgrunn.webp, glass-dashbord.webp, hoyder.js, hoyder.css, mobilmeny.js, rydd.css, fag.css, begge bildene av Torbjørn og Magnus
+   ui-additions.css, brand.css, ren.css, glass.css, glass.js, glass-bakgrunn.webp, glass-dashbord.webp, hoyder.js, hoyder.css, mobilmeny.js, lynsok.css, rydd.css, fag.css, begge bildene av Torbjørn og Magnus
    (torbjorn-og-magnus*.webp), apple-touch-icon.png, de fire
    rorkassa-ikon-*.png, manifest.webmanifest, mappene logos
    og vendor, _redirects, _headers og veiledningen.
@@ -23,6 +23,19 @@ Du trenger ingen byggekommando, API-nøkler eller ekstra server.
 Netlify håndterer oppslagene via de medfølgende _redirects-reglene.
 Ikke last opp bare HTML-filen. Behold _redirects-navnet nøyaktig.
 Ved en senere oppdatering laster du opp hele den oppdaterte mappen.
+
+
+NYTT I VERSJON 9.9.43 – LYNSØK: DELENE RETT UNDER SØKEFELTET
+- Når du skriver i Varesøk, kommer delene opp rett under søkefeltet med en
+  gang, før du har trykket «Søk». Du trenger ikke bla ned for å se dem.
+- De første treffene kommer fra Mine varer og delebanken på telefonen
+  (vises på et par hundredels sekund), så fylles lista med svar fra
+  grossistene etter hvert som de kommer.
+- Hver rad har navn, grossist, NRF (trykk for å kopiere) og «+ Jobb».
+  Trykk på navnet for å hoppe til delen i hele lista. «Se alle treff»
+  går til hele resultatlista. Escape skjuler lista.
+- Søket mot grossistene starter raskere etter at du slutter å skrive.
+- Ny fil: lynsok.css. Endret: app.js, index.html.
 
 
 NYTT I VERSJON 9.9.39 – ETT RØRKASSA-MERKE OVERALT

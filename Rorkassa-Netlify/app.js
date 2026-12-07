@@ -5348,6 +5348,105 @@ if(SporMod){
  }
 }
 
+/* ---------- Versjon 9.9.43: lynsøk – deler rett under søkefeltet mens du skriver ----------
+   Hvert tastetrykk viser treff med en gang: først fra Mine varer og delebanken på telefonen,
+   så fylles lista med svar fra grossistene etter hvert som de kommer. */
+{
+ const MAXN=6;let raf=0,dismissed=false;
+ const safeImg=u=>/^https:\/\//i.test(String(u||''))?String(u):'';
+ const same=(a,b)=>String(a||'').trim().toLocaleLowerCase('nb')===String(b||'').trim().toLocaleLowerCase('nb');
+ const bankItems=new Map();
+ function liveOn(){return S.view==='sok'&&NL.mode!=='needs'&&!NL.active;}
+ function box(){
+  const q=$('#q');if(!q||q.tagName!=='INPUT')return null;
+  const s=q.closest('.search');if(!s)return null;
+  let b=$('#live-hits');
+  if(!b||b.previousElementSibling!==s){b?.remove();b=document.createElement('div');b.id='live-hits';b.className='live-hits';b.hidden=true;s.after(b);}
+  return b;
+ }
+ function gather(q){
+  const src=activeSources(),seen=new Set(),out=[];
+  const take=(v,kind)=>{
+   if(!v||out.length>=MAXN)return;
+   const k=v.nrf?'nrf:'+v.nrf:(v.key||v.id);if(seen.has(k))return;
+   if(kind==='cat'&&v.source&&!src.includes(v.source))return;
+   if(kind==='cat'&&FF.onlyNRF&&!v.nrf)return;
+   seen.add(k);out.push({kind,v});
+  };
+  try{for(const v of searchVarer(q).slice(0,2))take(v,'mine');}catch(e){}
+  if(same(Fed.query,q)&&Fed.items.size){try{for(const v of visibleItems()){take(v,'cat');if(out.length>=MAXN)break;}}catch(e){}}
+  const D=Catalogue.delebank;
+  if(D&&out.length<MAXN){for(const v of D.find(null,q,24)){bankItems.set(v.key,v);take(v,'cat');}}
+  return out;
+ }
+ function rowHTML({kind,v}){
+  const img=safeImg(v.image||(Array.isArray(v.images)&&v.images[0]));
+  const pic=`<span class="lh-img">${img?`<img src="${esc(img)}" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:icon('box')}</span>`;
+  const sub=kind==='mine'?'Mine varer':(v.kilde||'');
+  const num=v.nrf?`<button class="lh-nrf" data-act="copy-nrf" data-v="${esc(v.nrf)}" aria-label="Kopier NRF ${esc(v.nrf)}">NRF ${esc(v.nrf)} ${icon('copy')}</button>`:(v.artnr?`<span class="lh-sub">Varenr. ${esc(v.artnr)}</span>`:'');
+  const add=kind==='mine'
+   ?`<button class="btn sm primary lh-add" data-act="item-add" data-id="${esc(v.id)}" aria-label="Legg ${esc(v.navn)} i jobb">+ Jobb</button>`
+   :(needsVariant(v)
+    ?`<button class="btn sm lh-add" data-act="live-go" data-key="${esc(v.key)}">Velg</button>`
+    :`<button class="btn sm primary lh-add" data-act="live-add" data-key="${esc(v.key)}" aria-label="Legg ${esc(v.navn)} i jobb">+ Jobb</button>`);
+  const name=kind==='mine'?`<span class="lh-name">${esc(v.navn||v.nrf||'')}</span>`:`<button type="button" class="lh-name" data-act="live-go" data-key="${esc(v.key)}">${esc(v.navn||v.nrf||'')}</button>`;
+  return `<li class="lh-row">${pic}<div class="lh-main">${name}<span class="lh-line"><span class="lh-sub">${esc(sub)}</span>${num}</span></div>${add}</li>`;
+ }
+ function paintLive(){
+  raf=0;const b=box();if(!b)return;
+  const q=S.q.trim();
+  if(!liveOn()||q.length<2||dismissed){b.hidden=true;b.innerHTML='';return;}
+  const rows=gather(q),loading=isLoading()||!same(Fed.query,q);
+  if(!rows.length){
+   b.hidden=false;
+   b.innerHTML=`<p class="lh-wait" role="status">${loading?`<span class="lh-dot"></span>Henter deler for «${esc(q)}» …`:`Ingen treff for «${esc(q)}».`}</p>`;
+   return;
+  }
+  const total=same(Fed.query,q)?Fed.items.size:0;
+  b.hidden=false;
+  b.innerHTML=`<ul class="lh-list" aria-label="Raske treff">${rows.map(rowHTML).join('')}</ul><button type="button" class="lh-all" data-act="live-all">${loading?'<span class="lh-dot"></span>Henter flere …':`Se alle${total>rows.length?' '+total:''} treff`} ↓</button>`;
+ }
+ function schedule(){if(!raf)raf=requestAnimationFrame(paintLive);}
+ /* Tegn med en gang på hvert tastetrykk – før søket mot grossistene starter */
+ view.addEventListener('input',e=>{if(e.target.id==='q'){dismissed=false;const D=Catalogue.delebank;if(D)D.load();schedule();}});
+ view.addEventListener('focusin',e=>{if(e.target.id==='q'){if(Catalogue.delebank)Catalogue.delebank.load();if(dismissed){dismissed=false;schedule();}}});
+ view.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.id==='q'){dismissed=true;const b=$('#live-hits');if(b)b.hidden=true;}});
+ const paintBeforeLive=paintRemote;
+ paintRemote=function(){const r=paintBeforeLive.apply(this,arguments);schedule();return r;};
+ const renderBeforeLive=render;
+ render=function(){const r=renderBeforeLive.apply(this,arguments);schedule();return r;};
+ /* Kortere ventetid før grossistene spørres */
+ const queryBeforeLive=queryChanged;
+ queryChanged=function(value,immediate=false){
+  const r=queryBeforeLive(value,immediate);
+  if(!immediate&&NL.mode!=='needs'&&!Needs.isRequest(value)&&String(value).trim().length>=2){
+   clearTimeout(searchTimer);searchTimer=setTimeout(()=>runSearch(S.q.trim()),Catalogue.delebank&&Catalogue.delebank.size()>0?90:160);
+  }
+  schedule();return r;
+ };
+ function jumpTo(key){
+  const q=S.q.trim();clearTimeout(searchTimer);
+  if(!same(Fed.query,q)||!Fed.items.size)runSearch(q);
+  dismissed=true;const b=$('#live-hits');if(b)b.hidden=true;$('#q')?.blur();
+  let n=0;const go=()=>{
+   const el=key&&$(`#remote [data-product-key="${CSS.escape(key)}"]`);
+   if(el||n>12){const t=el||$('#remote');t?.scrollIntoView({behavior:'smooth',block:el?'center':'start'});if(el){el.classList.remove('lh-flash');void el.offsetWidth;el.classList.add('lh-flash');}return;}
+   n++;setTimeout(go,120);
+  };go();
+ }
+ const actionsBeforeLive=enhancedAction;
+ enhancedAction=function(act,b){
+  if(act==='live-go'){jumpTo(b.dataset.key);return true;}
+  if(act==='live-all'){jumpTo('');return true;}
+  if(act==='live-add'){
+   const key=b.dataset.key;
+   if(!record(key)){const v=bankItems.get(key);if(!v){toast('Delen er ikke klar ennå. Prøv igjen.');return true;}Fed.items.set(key,{...v,resolved:!(v.source==='ahlsell'||v.hasVariants)});}
+   return actionsBeforeLive('catalog-add',b);
+  }
+  return actionsBeforeLive(act,b);
+ };
+}
+
 /* Husk hvor du var sist: hvis ingen side er valgt i URL-en, åpne den du forlot. */
 try{
  const u=lsRead(LSUI)||{};
