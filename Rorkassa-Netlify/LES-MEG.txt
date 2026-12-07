@@ -13,7 +13,7 @@ SLIK LASTER DU OPP
    auth-config.js, auth.js, auth.css,
    assembly-data.js, assembly.js, assembly-3d.js, assembly.css,
    spor.js, spor.css, fiks.css,
-   ui-additions.css, brand.css, ren.css, glass.css, glass.js, glass-bakgrunn.webp, glass-dashbord.webp, hoyder.js, hoyder.css, mobilmeny.js, lynsok.css, stille.css, sokemotor.js, produkt.css, produkt-data.js, rydd.css, fag.css, begge bildene av Torbjørn og Magnus
+   ui-additions.css, brand.css, ren.css, glass.css, glass.js, glass-bakgrunn.webp, glass-dashbord.webp, hoyder.js, hoyder.css, mobilmeny.js, lynsok.css, stille.css, fullbredde.css, sokemotor.js, produkt.css, produkt-data.js, rydd.css, fag.css, begge bildene av Torbjørn og Magnus
    (torbjorn-og-magnus*.webp), apple-touch-icon.png, de fire
    rorkassa-ikon-*.png, manifest.webmanifest, mappene logos
    og vendor, _redirects, _headers og veiledningen.
@@ -23,6 +23,18 @@ Du trenger ingen byggekommando, API-nøkler eller ekstra server.
 Netlify håndterer oppslagene via de medfølgende _redirects-reglene.
 Ikke last opp bare HTML-filen. Behold _redirects-navnet nøyaktig.
 Ved en senere oppdatering laster du opp hele den oppdaterte mappen.
+
+
+NYTT I VERSJON 9.9.47 – FULL BREDDE, INGEN RUNDE BOKSER
+- Boksene er ikke lenger runde. Flater som fyller bredden, går helt ut
+  til skjermkanten med tynne linjer mellom – som hos grossistene.
+- Søkefeltet, kategoriene, lynlista, resultatene, Mine varer, Timer og
+  Innstillinger bruker hele bredden på mobil.
+- PC: innholdet bruker hele skjermen ved siden av menyen, og toppstripa
+  går fra kant til kant.
+- Litt større tekst og større felt.
+- Knapper og felt har bare små hjørner (4 px).
+- Ny fil: fullbredde.css. Endret: app.js, index.html.
 
 
 NYTT I VERSJON 9.9.46 – SLETT-KNAPP OG PRODUKTSIDE I APPEN

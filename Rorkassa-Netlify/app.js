@@ -5574,6 +5574,27 @@ if(SporMod){
  globalThis.RorkassaProduktside={open:show,close:closeSheet};
 }
 
+/* ---------- Versjon 9.9.47: full bredde – bokser som fyller bredden går helt ut til skjermkanten ---------- */
+{
+ const SEL='.card,.library-card,.catalog-filters,.hy-card,.asm-stage-card,.spor-row,.storage-row,.bank-line,.example-list,.result,.formula,.time-day,.backup-preview,.jobcard,.remote-item,details.card,.ct-card,.live-hits,.settings-col>section,.search,.fag,.catalog-intro,.search-empty,.seg,.item,.needs-product-check,.hy-views,.hy-fig';
+ let raf=0;
+ function mark(reset){
+  raf=0;const v=$('#view');if(!v)return;
+  const cs=getComputedStyle(v),inner=v.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  if(reset)for(const el of v.querySelectorAll('.bleed'))el.classList.remove('bleed');
+  for(const el of v.querySelectorAll(SEL)){
+   if(el.classList.contains('bleed')||el.closest('.bleed')||!el.offsetParent)continue;
+   const w=el.getBoundingClientRect().width;
+   if(w>=inner-2)el.classList.add('bleed');
+  }
+ }
+ const later=(reset)=>{if(reset){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>mark(true));}else if(!raf)raf=requestAnimationFrame(()=>mark(false));};
+ const mo=new MutationObserver(()=>later(false));
+ const start=()=>{const v=$('#view');if(v){mo.observe(v,{childList:true,subtree:true});later(true);}};
+ start();
+ let rt=0;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>later(true),120);});
+}
+
 /* Husk hvor du var sist: hvis ingen side er valgt i URL-en, åpne den du forlot. */
 try{
  const u=lsRead(LSUI)||{};

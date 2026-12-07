@@ -1,0 +1,77 @@
+/* =========================================================
+   Rørkassa 9.9.47 – «Full bredde»
+   Ingen runde bokser. Flatene går fra kant til kant på skjermen,
+   med tynne linjer mellom. Litt større tekst og mer plass.
+   Bokser som fyller hele innholdsbredden får klassen .bleed (settes av app.js)
+   og strekkes ut til skjermkanten. Bokser som står side om side, beholder bredden.
+   Lastes etter stille.css. Gjelder alle temaer.
+   ========================================================= */
+:root { --edge: 16px; --st-r: 0px; }
+@media (min-width: 900px) { :root { --edge: 32px; } }
+
+/* ---------- Større ---------- */
+html body:not(#_x):not(#_y):not(#_z):not(#_w) #view { font-size: 16.5px; }
+html body:not(#_x):not(#_y):not(#_z):not(#_w) #view :is(p, li, dd, dt, label, .item-name, .product-name, .lh-name) { font-size: max(1em, 15px); }
+html body:not(#_x):not(#_y):not(#_z):not(#_w) #view .page-head h1, html body:not(#_x):not(#_y):not(#_z):not(#_w) #view .gl-hero h1, html body:not(#_x):not(#_y):not(#_z):not(#_w) #view h1 { font-size: clamp(30px, 4.2vw, 46px) !important; }
+html body:not(#_x):not(#_y):not(#_z):not(#_w) #view h2 { font-size: clamp(20px, 2.2vw, 26px); }
+html body:not(#_x):not(#_y):not(#_z):not(#_w) #view :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea) { font-size: 17px !important; min-height: 50px; }
+
+/* ---------- Ingen runde bokser ---------- */
+html body:not(#_x):not(#_y):not(#_z):not(#_w) #view :is(
+  .card, .library-card, .catalog-filters, .hy-card, .hy-fig, .hy-views, .asm-stage-card, .spor-row,
+  .storage-row, .bank-line, .example-list, .result, .formula, .time-day, .backup-preview, .jobcard,
+  .remote-item, details.card, .ct-card, .live-hits, .settings-col > section, .needs-product-check,
+  .fag a, .fag button, .tool-link, .search, .seg, .catalog-intro, .search-empty, .empty, .item
+) { border-radius: 0 !important; }
+/* Alle andre flater og fliser: firkantet (prikker, ikoner og runde bilder får være) */
+html body:not(#_x):not(#_y):not(#_z):not(#_w) #view :is([class*="card"], [class*="-opt"], [class*="tile"], [class*="row"], [class*="box"], [class*="panel"], [class*="sheet"], [class*="grid"] > *, .search-modes button, .rk-who, details, summary):not([class*="dot"]):not([class*="avatar"]):not(.ico):not(img) { border-radius: 0 !important; }
+html body:not(#_x):not(#_y):not(#_z):not(#_w) #view :is(.btn, .chip, .src-chip, .seg button, select, input, textarea, .pd-var, .size-chip, .nrf) { border-radius: 4px !important; }
+html body:not(#_x):not(#_y):not(#_z):not(#_w) #view .product-img, html body:not(#_x):not(#_y):not(#_z):not(#_w) #view .lh-img { border-radius: 2px !important; }
+
+/* ---------- Fra kant til kant ---------- */
+html body:not(#_x):not(#_y):not(#_z):not(#_w) #view .bleed {
+  margin-left: calc(-1 * var(--edge)) !important;
+  margin-right: calc(-1 * var(--edge)) !important;
+  max-width: none !important;
+  width: calc(100% + 2 * var(--edge)) !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-radius: 0 !important;
+  padding-left: var(--edge) !important;
+  padding-right: var(--edge) !important;
+  box-sizing: border-box;
+}
+/* Søkefeltet: hele bredden, teksten starter på samme linje som resten */
+html body:not(#_x):not(#_y):not(#_z):not(#_w) #view .search.bleed { padding: 0 !important; }
+html body:not(#_x):not(#_y):not(#_z):not(#_w) #view .search.bleed #q { padding-left: var(--edge) !important; border-radius: 0 !important; }
+html body:not(#_x):not(#_y):not(#_z):not(#_w) #view .search.bleed .search-submit { border-radius: 4px !important; right: calc(var(--edge) - 10px) !important; }
+/* Lynlista og lister: rader med linje mellom, ikke bokser med luft */
+html body:not(#_x):not(#_y):not(#_z):not(#_w) #view .live-hits.bleed { padding: 0 !important; }
+html body:not(#_x):not(#_y):not(#_z):not(#_w) #view .live-hits.bleed .lh-row { padding-left: var(--edge); padding-right: var(--edge); }
+html body:not(#_x):not(#_y):not(#_z):not(#_w) #view :is(.remote-item, .time-day, .spor-row, .ct-card, .jobcard, .item).bleed {
+  margin-top: 0 !important; margin-bottom: 0 !important; border-top: 0 !important;
+}
+html body:not(#_x):not(#_y):not(#_z):not(#_w) #view :is(.remote-list, #catalog-products, .list, .time-days) { gap: 0 !important; }
+html body:not(#_x):not(#_y):not(#_z):not(#_w) #view :is(.remote-list, #catalog-products, .list) > :first-child.bleed { border-top: 1px solid var(--st-edge) !important; }
+
+/* Kategoriene: ett rutenett fra kant til kant med linjer mellom */
+html body:not(#_x):not(#_y):not(#_z):not(#_w) #view .fag.bleed { padding: 0 !important; background: none !important; border: 0 !important; }
+html body:not(#_x):not(#_y):not(#_z):not(#_w) #view .fag.bleed > div, html body:not(#_x):not(#_y):not(#_z):not(#_w) #view .fag.bleed > ul { gap: 0 !important; }
+html body:not(#_x):not(#_y):not(#_z):not(#_w) #view .fag.bleed :is(a, button) { border-radius: 0 !important; margin: 0 !important; border-color: var(--st-edge) !important; }
+
+/* ---------- PC: bruk hele skjermen ---------- */
+@media (min-width: 900px) {
+  html body:not(#_x):not(#_y):not(#_z):not(#_w) .workspace { padding-left: 0 !important; padding-right: 0 !important; max-width: none !important; }
+  html body:not(#_x):not(#_y):not(#_z):not(#_w) #view { padding-left: var(--edge) !important; padding-right: var(--edge) !important; max-width: none !important; }
+  html body:not(#_x):not(#_y):not(#_z):not(#_w) #app { max-width: none !important; }
+  html body:not(#_x):not(#_y):not(#_z):not(#_w) header.top { margin: 0 !important; border-radius: 0 !important; left: 0 !important; right: 0 !important; width: auto !important; border-left: 0 !important; border-right: 0 !important; border-top: 0 !important; }
+  html body:not(#_x):not(#_y):not(#_z):not(#_w) :is(.side, .sidebar, nav.side, aside.side) { border-radius: 0 !important; }
+}
+
+/* Produktsiden: firkantet, hele bredden på mobil */
+.pd-sheet { border-radius: 0 !important; max-width: none !important; }
+@media (min-width: 900px) { .pd-sheet { max-width: 760px !important; } }
+.pd-nrf, .pd-var, a.pd-out, .pd-actions .btn { border-radius: 4px !important; }
+
+/* Sidemenyen på PC: firkantet */
+html body:not(#_x):not(#_y):not(#_z):not(#_w) nav.tabs :is(input, a, button, form, [class*="user"], [class*="card"]) { border-radius: 4px !important; }
