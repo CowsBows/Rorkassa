@@ -1,0 +1,76 @@
+/* =========================================================
+   Rørkassa 9.9.57 – «Proff»
+   Ett rolig, stramt uttrykk over hele appen:
+   - Ren bakgrunn uten bilde og lysflekker.
+   - Samme hjørner overalt: rette, med 2 px avrunding på knapper og felt.
+   - Én skriftskala: tydelige overskrifter, jevn brødtekst.
+   - Bunnmenyen står alltid fast (krymper ikke til en boble).
+   - Ingen tekniske statuslinjer («5 av 7 kilder svarte ikke»).
+   - Filtrene vises først når du trykker «Filter».
+   Lastes sist. Gjelder alle temaer.
+   ========================================================= */
+:root { --pf-r: 2px; }
+
+/* ---------- Bakgrunn: ren flate ---------- */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) :is(.dp-layer, .lq-layer) { background-image: none !important; }
+html[data-tema="dypt"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) :is(.dp-layer, .lq-layer) {
+  background: linear-gradient(180deg, #0b1d22 0%, #07161a 100%) !important;
+}
+
+/* ---------- Bunnmenyen: alltid hel ---------- */
+html.bv-mini body .tabs { transform: none !important; }
+
+/* ---------- Samme hjørner overalt ---------- */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) :is(#view, .pd-sheet, .mm-sheet, #rk-auth, dialog) :is(
+  .btn, button.chip, .chip, .src-chip, .seg, .seg button, .kk-kind, .q-clear,
+  input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea,
+  .search, .card, .library-card, .catalog-filters, .remote-item, .jobcard, .result, .formula, .time-day,
+  .live-hits, .settings-col > section, details.card, .hy-card, .asm-stage-card, .spor-row, .storage-row, .ct-card, .empty-icon, .idag-ico
+):not(.switch):not([role="switch"]) {
+  border-radius: var(--pf-r) !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) :is(.mm-sheet, .pd-sheet) { border-radius: 0 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .search :is(.search-submit, button[type="submit"]) { border-radius: var(--pf-r) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #toast { border-radius: var(--pf-r) !important; }
+
+/* ---------- Skriftskala ---------- */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view :is(h1, .page-head h1, .search-hero h2) {
+  font-size: clamp(26px, 6.4vw, 34px) !important; line-height: 1.12 !important; letter-spacing: -.025em !important; font-weight: 750 !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view :is(.section-head h2, .library-heading h2, .card > h2, .card > h3, .settings-col > section > h2) {
+  font-size: 19px !important; line-height: 1.25 !important; letter-spacing: -.012em !important; font-weight: 700 !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view { font-feature-settings: "tnum" 1, "cv11" 1; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) :is(.btn, button) { letter-spacing: 0 !important; }
+
+/* ---------- Knapper: jevn høyde og vekt ---------- */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view .btn { min-height: 44px; font-weight: 650 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view .btn.sm { min-height: 40px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view .btn.primary { box-shadow: none !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view .btn:not(.primary) { background: var(--st-box-2, rgba(255,255,255,.07)) !important; border: 1px solid var(--st-edge-2, rgba(255,255,255,.14)) !important; }
+
+/* ---------- Varesøk: bort med teknisk støy ---------- */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) :is(.ss-done, .ss-row.ss-done) { display: none !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .ss-bar { height: 3px !important; border-radius: 0 !important; }
+/* Filtrene først når du trykker «Filter» */
+html:not(.rk-filt-open) body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view .catalog-filters { display: none !important; }
+html.rk-filt-open body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-progress .kk-filter { background: var(--ink, #fff) !important; color: var(--bg, #111) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view .catalog-filters { position: static !important; top: auto !important; }
+
+/* Leverandørvalget: firkantede knapper med farget prikk */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view .src-chip {
+  min-height: 40px !important; padding: 0 13px !important; font-weight: 600 !important; font-size: 14.5px !important;
+  background: transparent !important; border: 1px solid var(--st-edge-2, rgba(255,255,255,.16)) !important; box-shadow: none !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view .src-chip.on,
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view .src-chip[aria-pressed="true"] { background: var(--ink, #fff) !important; color: var(--bg, #111) !important; border-color: var(--ink, #fff) !important; }
+
+/* ---------- Toppstripen: rolig ---------- */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .top { box-shadow: none !important; border-bottom: 1px solid var(--st-edge, rgba(255,255,255,.08)) !important; }
+
+/* ---------- Kort og bokser: tynn, jevn kant, ingen skygger ---------- */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view :is(.card, .remote-item, .jobcard, .library-card, .catalog-filters, .settings-col > section) { box-shadow: none !important; }
+
+/* ---------- Bevegelse: rolig ---------- */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view :is(.btn, .kk-kind, .src-chip, .nrf-tag) { transition: background-color .15s ease, color .15s ease, border-color .15s ease !important; }
+@media (prefers-reduced-motion: reduce) { html body * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

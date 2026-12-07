@@ -1791,3 +1791,12 @@ Katalogene er offentlige nettsideoppslag og kan endres av grossistene.
 - Søkeboksen: «Søk etter deler her», oransje ramme, større skrift og en stor «Tøm»-knapp som tømmer og gjør klar for neste ord.
 - Etter et søk markeres søkeordet når du trykker i feltet, så du bare skriver det neste.
 - Materiale gjettes bare ut fra ord i navnet, aldri ut fra merke. Tomme-omregning fra mm bare for kobber, press, klem og lodd.
+
+9.9.57 – Proffere
+- Ny fil proff.css (lastes sist).
+- Ren, rolig bakgrunn uten bilde og lysflekker.
+- Bunnmenyen står alltid fast – krymper ikke lenger til en «Varesøk»-boble når du blar (bevegelse.js).
+- Samme hjørner overalt (rette, 2 px på knapper og felt). Jevn knappehøyde og skriftskala.
+- Statuslinja «N treff … (5 av 7 kilder svarte ikke)» er borte. Feil vises bare når ingenting kom.
+- Filtrene vises først når du trykker «Filter» (ingen fast «Vis filtre / Nullstill filtre»-linje).
+- Leverandørvalget (Alle / Heidenreich / …) har samme stil som resten.

@@ -5359,8 +5359,8 @@ if(SporMod){
 
 /* ---------- 9.9.48: sørg for at nye stilark og skript er lastet, selv om telefonen har en gammel index.html ---------- */
 {
- const V='56';
- const css=['lynsok.css','produkt.css','stille.css','fullbredde.css','kort.css'];
+ const V='57';
+ const css=['lynsok.css','produkt.css','stille.css','fullbredde.css','kort.css','proff.css'];
  const has=f=>[...document.querySelectorAll('link[rel=stylesheet],script[src]')].some(e=>(e.getAttribute('href')||e.getAttribute('src')||'').split('?')[0].replace(/^\.?\//,'')===f);
  for(const f of css)if(!has(f)){const l=document.createElement('link');l.rel='stylesheet';l.href=f+'?v='+V;document.head.append(l);}
  for(const f of ['sokeord.js','sokemotor.js','produkt-data.js'])if(!has(f)){const sc=document.createElement('script');sc.src=f+'?v='+V;sc.async=false;document.head.append(sc);}
@@ -5661,6 +5661,9 @@ if(!I.filter)I.filter='<path d="M4 6h16M7 12h10M10 18h4"/>';
   }
   if(b.dataset.kk==='filter'){
    const box=document.querySelector('.catalog-filters');if(!box)return;
+   const open=!document.documentElement.classList.contains('rk-filt-open');
+   document.documentElement.classList.toggle('rk-filt-open',open);b.setAttribute('aria-expanded',String(open));
+   if(!open)return;
    const tg=box.querySelector('[data-filters-toggle]');if(tg&&tg.getAttribute('aria-expanded')!=='true')tg.click();
    box.scrollIntoView({behavior:'smooth',block:'start'});
   }

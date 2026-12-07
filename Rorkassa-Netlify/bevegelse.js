@@ -75,7 +75,7 @@ function startBar(){
  bar=doc.querySelector('.tabs');if(!bar)return;
  html.classList.add('bv-mini-ok');
  bar.classList.add('bv-glass');addLight(bar);
- addEventListener('scroll',onScroll,{passive:true});
+ /* 9.9.57: bunnmenyen krymper ikke lenger til en boble når du blar */
  addEventListener('hashchange',()=>setMini(false));
  addEventListener('resize',()=>{if(mini&&!measure())setMini(false);},{passive:true});
  mobile.addEventListener?mobile.addEventListener('change',()=>setMini(false)):mobile.addListener(()=>setMini(false));
