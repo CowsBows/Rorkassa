@@ -69,7 +69,9 @@ function newUUID(){
 function guest(){const g=readJSON(GUEST);return g&&typeof g==='object'&&typeof g.name==='string'?g:{};}
 const cleanName=v=>String(v||'').replace(/\s+/g,' ').trim().slice(0,60);
 const isLoggedIn=()=>!!(ON&&(A.session||storedSession())&&!(A.access&&A.access.blocked));
-const needName=()=>!!(ON&&!isLoggedIn()&&cleanName(guest().name).length<2);
+/* 9.9.52: fullt navn kreves – fornavn og etternavn – så du vet hvem som bruker Rørkassa */
+const fullName=v=>{const w=cleanName(v).split(' ').filter(x=>/\p{L}/u.test(x));return w.length>=2&&w.join('').length>=4;};
+const needName=()=>!!(ON&&!isLoggedIn()&&!fullName(guest().name));
 const isAdmin=()=>!!(A.access&&!A.access.blocked&&(A.access.role==='admin'||A.access.role==='super_admin'));
 const isSuper=()=>!!(A.access&&!A.access.blocked&&A.access.role==='super_admin');
 
@@ -84,6 +86,7 @@ if(ON){
   // Den som ikke har bruker, må skrive navnet sitt før appen vises.
   htmlEl.classList.add('rk-locked');
   A.mode='guest';
+  {const old=cleanName(guest().name);if(old)A.f={'rk-guestname':old};}
  }
 }
 
@@ -549,12 +552,12 @@ doc.addEventListener('submit',async e=>{
  e.preventDefault();if(A.busy)return;
  if(f.id==='rk-guest'){
   const name=cleanName(f.name.value);
-  if(name.length<2)return setStatus('Skriv navnet ditt (minst 2 tegn).');
+  if(!fullName(name))return setStatus('Skriv fornavn og etternavn.');
   saveGuestName(name);unlock();return;
  }
  if(f.id==='rk-guestname-form'){
   const name=cleanName(f.name.value);
-  if(name.length<2){toast('Skriv navnet ditt (minst 2 tegn).');return;}
+  if(!fullName(name)){toast('Skriv fornavn og etternavn.');return;}
   saveGuestName(name);A.nameOpen=false;paintSettings();toast('Navnet er endret');return;
  }
  if(f.id==='rk-request')return doRequest(f);
@@ -672,7 +675,7 @@ root.RorkassaAuth={
  guestName:()=>cleanName(guest().name),
  sendFeedback,
  user:()=>A.access?{email:A.access.email,name:A.access.name,role:A.access.role,uid:A.access.uid}:null,
- rpc,guestId,isSuper,
+ rpc,guestId,isSuper,needName,
  uid:()=>isLoggedIn()?((A.access&&A.access.uid)||(A.session&&A.session.user&&A.session.user.id)||null):null
 };
 })(globalThis);

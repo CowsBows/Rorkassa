@@ -1753,3 +1753,9 @@ Katalogene er offentlige nettsideoppslag og kan endres av grossistene.
 
 9.9.51
 - Aktivitet og gjester: automatiserte testnettlesere og lokale kopier (localhost) telles ikke lenger. Besøkene fra «San Francisco · Anthropic, PBC» var Claude sine tester av appen.
+
+9.9.52
+- Fornavn og etternavn kreves før Rørkassa åpnes (minst to ord). Ingen vei forbi navneskjermen.
+- De som allerede har skrevet bare ett navn, blir bedt om etternavn neste gang (navnet står ferdig utfylt).
+- Aktivitet sendes ikke før navnet er skrevet, så det kommer ingen «Gjest» uten navn i oversikten.
+- I Aktivitet står det nå navnet + «Uten konto» / «Konto» i stedet for «Gjest» / «Bruker».
