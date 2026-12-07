@@ -1,0 +1,103 @@
+/* =========================================================
+   Rørkassa 9.9.45 – «Stille»: minimalistisk over hele siden
+   - Én rolig boks-stil overalt: myk flate, tynn kant, like hjørner, luft inni.
+   - Liten forklaringstekst er borte. Det som står igjen, forklarer seg selv.
+   - Ingenting som avbryter: nyheter, tips, «I dag»-snarveier og mas om
+     tilbakemelding er tatt bort fra arbeidssidene.
+   - Bunnteksten (Torbjørn & Magnus, vits, nyheter, tilbakemelding) står
+     bare på Innstillinger og Mer.
+   Lastes sist. Gjelder alle temaer.
+   ========================================================= */
+
+:root {
+  --st-r: 14px;
+  --st-gap: 14px;
+  --st-pad: 16px;
+  --st-box: rgba(255, 255, 255, .045);
+  --st-box-2: rgba(255, 255, 255, .07);
+  --st-edge: rgba(255, 255, 255, .08);
+  --st-edge-2: rgba(255, 255, 255, .14);
+}
+html:is([data-tema="lys"], [data-tema="minimal"], [data-tema="apple"], [data-tema="fjord"], [data-theme="light"]):not([data-tema="dypt"]) {
+  --st-box: rgba(10, 30, 30, .035);
+  --st-box-2: rgba(10, 30, 30, .06);
+  --st-edge: rgba(10, 30, 30, .09);
+  --st-edge-2: rgba(10, 30, 30, .16);
+}
+
+/* ---------- 1. Bort med småtekst ---------- */
+html body:not(#_x) #view :is(
+  .hint, .eyebrow, small, .source-note, .category-text, .page-head p, .section-head p,
+  .filters-heading p, .hero-copy, .library-heading .count, h2 > .count, .lh-sub,
+  .idag-sub, .tool-link small, .catalog-intro p, .time-norm, .sub, .help, .field-help,
+  .model-label, .storage-row small
+):not(.inline-error):not([role="alert"]) {
+  display: none !important;
+}
+/* Tomme tilstander: bare overskrift og knapp, ingen forklaring */
+html body:not(#_x) #view :is(.empty, .search-empty) > div > p,
+html body:not(#_x) #view .empty > p { display: none !important; }
+
+/* ---------- 2. Ingenting som forstyrrer ---------- */
+html body:not(#_x) :is(#rk-news-banner, .nw-banner, #idag, .idag, .fb-nudge, .home-tip, .idag-home) { display: none !important; }
+/* Bunnteksten bare på Innstillinger og Mer */
+html:not([data-view="oppsett"]):not([data-view="mer"]) body:not(#_x) .workspace > footer.crew-footer { display: none !important; }
+/* Varesøk: logo-veggen med 100+ leverandører tas bort (finnes under «Bla i sortimentet») */
+html body:not(#_x) #view :is(.brand-wall, .brand-more) { display: none !important; }
+
+/* ---------- 3. Én boks-stil ---------- */
+html body:not(#_x) #view :is(
+  .card, .library-card, .catalog-filters, .hy-card, .hy-fig, .hy-views, .asm-stage-card, .spor-row,
+  .storage-row, .bank-line, .example-list, .result, .formula, .time-day, .backup-preview,
+  .jobcard, .remote-item, details.card, .ct-card, .live-hits, .settings-col > section, .needs-product-check
+) {
+  background: var(--st-box) !important;
+  border: 1px solid var(--st-edge) !important;
+  border-radius: var(--st-r) !important;
+  box-shadow: none !important;
+  outline: none;
+}
+/* Ingen stiplede kanter */
+html body:not(#_x) #view :is(.time-day, .time-day.is-empty, .time-day.is-today) { border-style: solid !important; }
+html body:not(#_x) #view .time-day { margin-bottom: 8px !important; padding: 12px 14px !important; }
+html body:not(#_x) #view .time-day.is-today { border-color: var(--st-edge-2) !important; }
+
+/* Luft inni boksene */
+html body:not(#_x) #view :is(.card, .library-card, .hy-card, .asm-stage-card, .settings-col > section, details.card) {
+  padding: var(--st-pad) !important;
+}
+/* Ingen bokser inni bokser: indre flater blir rene */
+html body:not(#_x) #view :is(.card, .hy-card, .library-card, .settings-col > section) :is(.card, .stack.card) {
+  background: transparent !important; border: 0 !important; padding: 0 !important;
+}
+
+/* Seksjoner med jevn avstand */
+html body:not(#_x) #view > * + *,
+html body:not(#_x) #view .content-grid > * > * + * { margin-top: calc(var(--st-gap) * 1.6); }
+
+/* Knapper og felt: samme hjørner som boksene */
+html body:not(#_x) #view :is(.btn, button.chip, .chip, .src-chip, .seg, .seg button, select, input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea):not(#q) {
+  border-radius: calc(var(--st-r) - 4px) !important;
+}
+html body:not(#_x) #view .search { border-radius: var(--st-r) !important; }
+
+/* Overskrifter: tydelige, uten pynt */
+html body:not(#_x) #view :is(h2, h3) { letter-spacing: -.01em; }
+html body:not(#_x) #view .page-head { margin-bottom: 18px !important; }
+
+/* ---------- 4. Varesøk ---------- */
+html body:not(#_x) #view .search-hero.top-search { padding-bottom: 6px !important; }
+html body:not(#_x) #view .search-examples { display: none !important; }
+html body:not(#_x) #view .remote-item { margin-bottom: 8px; padding: 12px !important; }
+html body:not(#_x) #view .remote-list,
+html body:not(#_x) #view #catalog-products { gap: 8px !important; }
+/* Kildelinja (Heidenreich 6 deler · Delvis …) er støy når alt går bra */
+html body:not(#_x) #view :is(#catalog-source-status, .source-status) { display: none !important; }
+
+/* ---------- 5. Toppstripe og meny: rolig ---------- */
+html body:not(#_x) .tabs .nav-item span { font-size: 11px; }
+
+/* ---------- 6. Siste småtekst ---------- */
+html body:not(#_x) #view :is(.pill.ex, .store-line.is-warn, .catalog-intro > h2, .catalog-intro .live-three) { display: none !important; }
+html body:not(#_x) #view .catalog-filters { padding: var(--st-pad) !important; }
+html body:not(#_x) .top #sync, html body:not(#_x) .top .sync { display: none !important; }

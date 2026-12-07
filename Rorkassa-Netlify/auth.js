@@ -548,7 +548,7 @@ doc.addEventListener('submit',async e=>{
  if(f.id==='rk-guest'){
   const name=cleanName(f.name.value);
   if(name.length<2)return setStatus('Skriv navnet ditt (minst 2 tegn).');
-  saveGuestName(name);unlock();toast(`Velkommen, ${name.split(' ')[0]}!`);return;
+  saveGuestName(name);unlock();return;
  }
  if(f.id==='rk-guestname-form'){
   const name=cleanName(f.name.value);

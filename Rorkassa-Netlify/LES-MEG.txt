@@ -13,7 +13,7 @@ SLIK LASTER DU OPP
    auth-config.js, auth.js, auth.css,
    assembly-data.js, assembly.js, assembly-3d.js, assembly.css,
    spor.js, spor.css, fiks.css,
-   ui-additions.css, brand.css, ren.css, glass.css, glass.js, glass-bakgrunn.webp, glass-dashbord.webp, hoyder.js, hoyder.css, mobilmeny.js, lynsok.css, rydd.css, fag.css, begge bildene av Torbjørn og Magnus
+   ui-additions.css, brand.css, ren.css, glass.css, glass.js, glass-bakgrunn.webp, glass-dashbord.webp, hoyder.js, hoyder.css, mobilmeny.js, lynsok.css, stille.css, sokemotor.js, rydd.css, fag.css, begge bildene av Torbjørn og Magnus
    (torbjorn-og-magnus*.webp), apple-touch-icon.png, de fire
    rorkassa-ikon-*.png, manifest.webmanifest, mappene logos
    og vendor, _redirects, _headers og veiledningen.
@@ -23,6 +23,29 @@ Du trenger ingen byggekommando, API-nøkler eller ekstra server.
 Netlify håndterer oppslagene via de medfølgende _redirects-reglene.
 Ikke last opp bare HTML-filen. Behold _redirects-navnet nøyaktig.
 Ved en senere oppdatering laster du opp hele den oppdaterte mappen.
+
+
+NYTT I VERSJON 9.9.45 – STILLE OG MINIMALT
+- Hele siden er ryddet: én rolig boks-stil overalt (myk flate, tynn kant,
+  like hjørner, luft inni). Ingen stiplede kanter.
+- All liten forklaringstekst er fjernet.
+- Ingenting som forstyrrer: nyhetskortet, «I dag»-snarveiene, tips om
+  hjemskjermen, mas om tilbakemelding, velkomst-meldingen og logo-veggen
+  med 100+ leverandører er tatt bort fra arbeidssidene.
+- Torbjørn & Magnus, vitsen, «Hva er nytt» og tilbakemelding står bare
+  på Innstillinger og Mer (og i sidemenyen på PC).
+- Ny fil: stille.css. Endret: auth.js, index.html.
+
+
+NYTT I VERSJON 9.9.44 – BEDRE SØKEMOTOR
+- Treffene rangeres etter hvor godt de passer søket, ikke etter hvilken
+  grossist som svarte først.
+- Kjenner fagord: «albue» finner bend, «tee» finner T-stykke,
+  «cu» finner kobber, «tbs» finner tilbakeslagsventil, osv.
+- Tåler skrivefeil: «kobebr» finner kobber, «kuleventill» finner kuleventil.
+- Forstår dimensjoner skrevet ulikt: 15mm / 15 mm, 22x15, DN 15.
+- Forstår sammensatte ord: «kobber rør» finner «Kobberrør».
+- Ny fil: sokemotor.js. Endret: delebank.js, app.js, index.html.
 
 
 NYTT I VERSJON 9.9.43 – LYNSØK: DELENE RETT UNDER SØKEFELTET

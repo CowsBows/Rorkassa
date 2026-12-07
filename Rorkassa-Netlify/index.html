@@ -304,6 +304,7 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{font-size:14px;line-hei
 <link rel="stylesheet" href="fag.css?v=13">
 <link rel="stylesheet" href="bevegelse.css?v=10">
 <link rel="stylesheet" href="lynsok.css?v=1">
+<link rel="stylesheet" href="stille.css?v=4">
 <script>/* Grossist-logoene glir inn første gang raden kommer til syne, og bare én gang */
 (function(){var H=document.documentElement,done=false,io=null;
 function start(){if(done)return;done=true;H.classList.add("gr-play");setTimeout(function(){H.classList.add("gr-seen")},1400);if(io)io.disconnect();mo.disconnect();}
@@ -313,7 +314,7 @@ function watch(){var w=document.querySelector(".supplier-tile[data-v=heidenreich
 var mo=new MutationObserver(watch);
 document.addEventListener("DOMContentLoaded",function(){mo.observe(document.body,{childList:true,subtree:true});watch();});})();</script>
 <script src="auth-config.js?v=1"></script>
-<script src="auth.js?v=12"></script>
+<script src="auth.js?v=13"></script>
 </head>
 <body>
 <a class="skip-link" href="#view">Hopp til innhold</a>
