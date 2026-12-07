@@ -5359,7 +5359,7 @@ if(SporMod){
 
 /* ---------- 9.9.48: sørg for at nye stilark og skript er lastet, selv om telefonen har en gammel index.html ---------- */
 {
- const V='48';
+ const V='49';
  const css=['lynsok.css','produkt.css','stille.css','fullbredde.css'];
  const has=f=>[...document.querySelectorAll('link[rel=stylesheet],script[src]')].some(e=>(e.getAttribute('href')||e.getAttribute('src')||'').split('?')[0].replace(/^\.?\//,'')===f);
  for(const f of css)if(!has(f)){const l=document.createElement('link');l.rel='stylesheet';l.href=f+'?v='+V;document.head.append(l);}

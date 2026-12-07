@@ -101,3 +101,7 @@ html body:not(#_x) .tabs .nav-item span { font-size: 11px; }
 html body:not(#_x) #view :is(.pill.ex, .store-line.is-warn, .catalog-intro > h2, .catalog-intro .live-three) { display: none !important; }
 html body:not(#_x) #view .catalog-filters { padding: var(--st-pad) !important; }
 html body:not(#_x) .top #sync, html body:not(#_x) .top .sync { display: none !important; }
+
+/* 9.9.49: Beskjeder fra grossistene («kunne ikke levere hele søket», «HTTP 500», «Lagrede produktopplysninger …»)
+   vises ikke når det finnes treff. Bare når lista er tom, så du ser hvorfor. */
+html body:not(#_x):not(#_y):not(#_z) #remote:has(#catalog-products > li) :is(.catalog-alert, .catalog-info) { display: none !important; }

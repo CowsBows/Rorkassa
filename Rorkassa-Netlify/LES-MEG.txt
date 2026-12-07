@@ -1744,3 +1744,6 @@ Hvis du får meldingen om manglende søkeruter, last opp hele mappen igjen
 og kontroller at Netlify har behandlet alle fjorten _redirects-reglene.
 Netlify-domenets nettverksoppslag må kontrolleres etter publisering.
 Katalogene er offentlige nettsideoppslag og kan endres av grossistene.
+
+9.9.49
+- Fjernet beskjedene fra grossistene i søkeresultatet («kunne ikke levere hele søket», «HTTP 500», «Lagrede produktopplysninger fra kl. …», «Tyco: offentlige modeller …»). De vises bare når søket gir null treff, så du ser hvorfor.
