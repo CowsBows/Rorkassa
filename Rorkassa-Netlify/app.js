@@ -1234,7 +1234,7 @@ function enqueuePhoto(item){
  state.queued=true;state.status='loading';PhotoUI.queue.push({item,state,generation:PhotoUI.generation});drainPhotos();
 }
 function drainPhotos(){
- while(PhotoUI.active<2&&PhotoUI.queue.length){
+ while(PhotoUI.active<4&&PhotoUI.queue.length){
   const job=PhotoUI.queue.shift();if(job.generation!==PhotoUI.generation)continue;
   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),9000);PhotoUI.controllers.add(ctl);PhotoUI.active++;
   Catalogue.productImages(job.item,ctl.signal).then(images=>{
@@ -1251,7 +1251,7 @@ function observeProductPhotos(outer){
  if(!('IntersectionObserver' in window)){for(const el of [...outer.querySelectorAll('[data-photo-pending]')].slice(0,8)){const item=record(el.dataset.photoPending);if(item)enqueuePhoto(item);}return;}
  if(!PhotoUI.observer)PhotoUI.observer=new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting){PhotoUI.observer.unobserve(entry.target);const item=record(entry.target.dataset.photoPending);if(item)enqueuePhoto(item);}
- },{rootMargin:'240px 0px'});
+ },{rootMargin:'900px 0px'});
  for(const el of outer.querySelectorAll('[data-photo-pending]'))if(!PhotoUI.observed.has(el)){PhotoUI.observed.add(el);PhotoUI.observer.observe(el);}
 }
 document.addEventListener('error',event=>{
@@ -1269,7 +1269,7 @@ enhancedAction=function(act,button){
  }
  if(act==='catalog-image'){
   const item=record(button.dataset.key);if(!item)return true;const state=photoState(item);if(!state.src)return true;
-  const dialog=$('#product-image-dialog');$('#product-image-title').textContent=item.navn;$('#product-image-large').src=state.src;$('#product-image-large').alt=item.navn;$('#product-image-source').textContent='Produktbilde fra '+item.kilde+'. Bildet kan vise produktserien.';$('#product-image-link').href=item.url;$('#product-image-error').hidden=true;dialog.showModal();return true;
+  const dialog=$('#product-image-dialog');$('#product-image-title').textContent=item.navn;$('#product-image-large').src=imgAt(state.src,1200);$('#product-image-large').alt=item.navn;$('#product-image-source').textContent='Produktbilde fra '+item.kilde+'. Bildet kan vise produktserien.';$('#product-image-link').href=item.url;$('#product-image-error').hidden=true;dialog.showModal();return true;
  }
  if(act==='close-product-image'){$('#product-image-dialog').close();return true;}
  return actionsBeforePhotos(act,button);
@@ -5359,7 +5359,7 @@ if(SporMod){
 
 /* ---------- 9.9.48: sørg for at nye stilark og skript er lastet, selv om telefonen har en gammel index.html ---------- */
 {
- const V='60';
+ const V='62';
  const css=['lynsok.css','produkt.css','stille.css','fullbredde.css','kort.css','proff.css'];
  const has=f=>[...document.querySelectorAll('link[rel=stylesheet],script[src]')].some(e=>(e.getAttribute('href')||e.getAttribute('src')||'').split('?')[0].replace(/^\.?\//,'')===f);
  for(const f of css)if(!has(f)){const l=document.createElement('link');l.rel='stylesheet';l.href=f+'?v='+V;document.head.append(l);}
@@ -5398,7 +5398,7 @@ if(SporMod){
   return out;
  }
  function rowHTML({kind,v}){
-  const img=safeImg(v.image||(Array.isArray(v.images)&&v.images[0]));
+  const img=imgAt(safeImg(v.image||(Array.isArray(v.images)&&v.images[0])),200);
   const pic=`<span class="lh-img">${img?`<img src="${esc(img)}" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:icon('box')}</span>`;
   const sub=kind==='mine'?'Mine varer':(v.kilde||'');
   const num=v.nrf?`<button class="lh-nrf nrf-tag" data-act="copy-nrf" data-v="${esc(v.nrf)}" aria-label="NRF-nummer ${esc(v.nrf)}. Trykk for å kopiere.">${nrfTagInner(v.nrf)}</button>`:(v.artnr?`<span class="lh-sub">Varenr. ${esc(v.artnr)}</span>`:'');
@@ -5485,7 +5485,9 @@ if(SporMod){
   /* 9.9.60: teksten skal aldri gå under «Tøm» – avstanden settes med !important så ingen annen stil overstyrer den */
   if(b.hidden){q.style.removeProperty('padding-right');}
   else{q.style.removeProperty('padding-right');const base=parseFloat(getComputedStyle(q).paddingRight)||0;const qr=q.getBoundingClientRect(),br=b.getBoundingClientRect();
-   const need=br.width&&qr.width?Math.round(qr.right-br.left+8):right+(b.offsetWidth||90)+8;
+   /* 9.9.62: står knappen på egen rad under teksten, trengs ingen ekstra plass */
+   const below=br.height&&br.top>=qr.bottom-6;
+   const need=below?0:(br.width&&qr.width?Math.round(qr.right-br.left+8):right+(b.offsetWidth||90)+8);
    q.style.setProperty('padding-right',Math.max(base,need)+'px','important');}
  }
  window.addEventListener('resize',()=>ensureClear());
@@ -5525,7 +5527,7 @@ if(SporMod){
  function bodyHTML(item,d,state){
   const v=concrete(item,d);
   const imgs=((d&&d.images&&d.images.length?d.images:[v.image||'',...(Array.isArray(item.images)?item.images.map(x=>typeof x==='string'?x:x&&x.url):[])]).map(httpsImg).filter(Boolean));
-  const pics=[...new Set(imgs)].slice(0,8);
+  const pics=[...new Set(imgs.map(u=>imgAt(u,1000)))].slice(0,8);
   const shop=SRC_NAME[item.source]||item.kilde||'grossisten';
   const brand=[(d&&d.brand)||item.brand,(d&&d.category)||''].filter(Boolean).join(' · ');
   let h=`<div class="pd-bar">${PD.stack.length>1?`<button type="button" class="pd-icon" data-pd="back" aria-label="Tilbake">‹</button>`:'<span></span>'}<button type="button" class="pd-icon" data-pd="close" aria-label="Lukk">${icon('close')}</button></div>`;
@@ -5678,6 +5680,8 @@ if(!I.filter)I.filter='<path d="M4 6h16M7 12h10M10 18h4"/>';
 }
 
 /* ---------- 9.9.54: Tydelig NRF-nummer, knapper med tekst og smartere søk mot grossistene ---------- */
+/* 9.9.61: bilde i riktig størrelse (mindre fil = raskere) */
+function imgAt(u,w){try{const f=globalThis.RorkassaCatalogue&&globalThis.RorkassaCatalogue.imageSized;return u&&f?f(u,w):u;}catch(e){return u;}}
 /* 9.9.59: hvilken grossist en vare kommer fra (fast nøkkel → egen farge) */
 function srcKeyOf(x){try{if(!x)return '';const s=String(x.source||'').toLowerCase();if(s==='heidenreich'||s==='dahl'||s==='ahlsell')return s;const k=String(x.kilde||'').toLowerCase();if(k.includes('heidenreich'))return 'heidenreich';if(k.includes('dahl'))return 'dahl';if(k.includes('ahlsell'))return 'ahlsell';return '';}catch(e){return '';}}
 function srcNameOf(x){const k=srcKeyOf(x);return k==='dahl'?'Brødrene Dahl':k==='ahlsell'?'Ahlsell':k==='heidenreich'?'Heidenreich':String((x&&x.kilde)||'');}
@@ -5705,7 +5709,7 @@ function nrfTagInner(nrf){return `<span class="nt-l">NRF</span><span class="nt-n
   Catalogue.__rkSupplierWords=true;
  }
  /* Søkefeltet forklarer seg selv */
- const fixPlaceholder=()=>{const q=document.getElementById('q');if(q&&q.placeholder!=='Skriv hva du trenger – f.eks. kobberrør 22'){q.placeholder='Skriv hva du trenger – f.eks. kobberrør 22';}};
+ const fixPlaceholder=()=>{const q=document.getElementById('q');if(q&&q.placeholder!=='F.eks. kobberrør 22 mm'){q.placeholder='F.eks. kobberrør 22 mm';}};
  fixPlaceholder();new MutationObserver(fixPlaceholder).observe(document.getElementById('view')||document.body,{childList:true,subtree:true});
 }
 
@@ -5859,6 +5863,23 @@ function similarHTML(v){
    try{if(v&&v.brand){const line=j.lines.find(l=>(v.nrf&&l.nrf===v.nrf)||(!v.nrf&&l.navn&&String(l.navn).startsWith(String(v.navn||''))&&!l.nrf));if(line&&!line.brand){line.brand=String(v.brand).slice(0,100);save(j.id);}}}catch(e){}
    return r;
   };
+ }catch(e){}
+})();
+
+/* 9.9.61: Bildene du ser først, hentes først. De øverste kortene lastes med en gang (høy prioritet),
+   resten mens du blar. Små bilder i hurtiglista og Bestilling. */
+(function(){
+ try{
+  const boost=()=>{try{
+   const imgs=document.querySelectorAll('#catalog-products > li img[data-photo-key]');
+   for(let i=0;i<imgs.length;i++){const im=imgs[i];
+    if(i<4){if(im.loading!=='eager')im.loading='eager';if(im.getAttribute('fetchpriority')!=='high')im.setAttribute('fetchpriority','high');}
+    else if(i<10){if(im.loading!=='eager')im.loading='eager';}
+   }
+  }catch(e){}};
+  const before=paintRemote;
+  paintRemote=function(){const r=before.apply(this,arguments);boost();return r;};
+  globalThis.__rkImgBoost=boost;
  }catch(e){}
 })();
 

@@ -91,7 +91,7 @@ function orderOf(j,gid){
  return j.orders[gid];
 }
 const peekOrder=(j,gid)=>(j.orders&&j.orders[gid])||{status:'utkast'};
-const imgOf=(l,j)=>{try{return A().image(l,j.id)||'';}catch(e){return '';}};
+const imgOf=(l,j)=>{try{const u=A().image(l,j.id)||'';const f=root.RorkassaCatalogue&&root.RorkassaCatalogue.imageSized;return u&&f?f(u,240):u;}catch(e){return '';}};
 const imgBox=(l,j,cls)=>{const src=imgOf(l,j);return `<span class="${cls}${src?'':' rl-noimg'}" data-ol-img="${esc(l.id)}" aria-hidden="true">${src?`<img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:ic('box')}</span>`;};
 
 /* ---------- Siden ---------- */

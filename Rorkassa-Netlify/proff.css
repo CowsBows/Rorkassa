@@ -217,3 +217,22 @@ html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .src-dot.d-ahlsell { back
 #catalog-products .supplier-heidenreich { --kk-dot: #2e7d22; }
 #catalog-products .supplier-dahl { --kk-dot: #1d5fb8; }
 #catalog-products .supplier-ahlsell { --kk-dot: #f0a020; }
+
+/* ============ 9.9.62: Søkefeltet får hele bredden ============
+   Teksten du skriver står alene på øverste linje. «Tøm», mikrofon, kamera og «Søk» ligger på en egen rad under,
+   så du ser hele søket uten å bla sidelengs. */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:has(> input#q) {
+  position: relative !important; padding-bottom: 58px !important; height: auto !important; min-height: 0 !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:has(> input#q) > input#q {
+  padding-right: 14px !important; width: 100% !important; text-overflow: clip !important; font-size: 20px !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:has(> input#q) > :is(.q-clear, .voice-trigger, .delfoto-trigger, .search-submit) {
+  top: auto !important; bottom: 7px !important; transform: none !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:has(> input#q) > .q-clear { left: 8px !important; right: auto !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:has(> input#q) > .q-clear:active { transform: scale(.96) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:has(> input#q) > .search-submit { min-width: 96px !important; height: 44px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:has(> input#q) > .search-submit { right: 8px !important; left: auto !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:has(> input#q) > .delfoto-trigger { right: 112px !important; left: auto !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:has(> input#q) > .voice-trigger { right: 162px !important; left: auto !important; }

@@ -1818,3 +1818,13 @@ Katalogene er offentlige nettsideoppslag og kan endres av grossistene.
 9.9.60 – Feilretting
 - Søketeksten gikk under «Tøm»-knappen. Nå stopper teksten før knappen.
 - «Søk hos»-knappene har samme farger som resten: Heidenreich grønn, Ahlsell gul/oransje, Dahl blå.
+
+9.9.61 – Raskere bilder
+- Bildene hentes i riktig størrelse i stedet for originalen. Heidenreich: ~157 kB → ~28 kB per bilde.
+- De øverste kortene hentes først (høy prioritet), resten mens du blar. Bilder lenger ned starter tidligere.
+- Opptil 4 bilder letes fram samtidig (før 2). Små bilder i hurtiglista og Bestilling.
+- Rask forbindelse til bildeserverne åpnes med en gang siden lastes.
+
+9.9.62 – Større søkefelt
+- Teksten du skriver har hele bredden. «Tøm», mikrofon, kamera og «Søk» står på en egen rad under.
+- Kortere eksempeltekst i tomt felt: «F.eks. kobberrør 22 mm».
