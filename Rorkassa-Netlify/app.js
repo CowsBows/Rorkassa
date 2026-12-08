@@ -5359,7 +5359,7 @@ if(SporMod){
 
 /* ---------- 9.9.48: sørg for at nye stilark og skript er lastet, selv om telefonen har en gammel index.html ---------- */
 {
- const V='62';
+ const V='63';
  const css=['lynsok.css','produkt.css','stille.css','fullbredde.css','kort.css','proff.css'];
  const has=f=>[...document.querySelectorAll('link[rel=stylesheet],script[src]')].some(e=>(e.getAttribute('href')||e.getAttribute('src')||'').split('?')[0].replace(/^\.?\//,'')===f);
  for(const f of css)if(!has(f)){const l=document.createElement('link');l.rel='stylesheet';l.href=f+'?v='+V;document.head.append(l);}
@@ -5412,7 +5412,8 @@ if(SporMod){
   const sk=kind==='mine'?'':srcKeyOf(v);
   const subHTML=sk?`<span class="src-tag" data-gr="${sk}">${esc(srcNameOf(v))}</span>`:`<span class="lh-sub">${esc(sub)}</span>`;
   const brandHTML=v.brand?`<span class="brand-tag"><i>Merke</i> <b>${esc(v.brand)}</b></span>`:'';
-  return `<li class="lh-row"${sk?` data-gr="${sk}"`:''}>${pic}<div class="lh-main">${name}${facts}<span class="lh-line">${subHTML}${brandHTML}${num}</span></div>${add}</li>`;
+  const stk=kind==='mine'?'':stockLineHTML(v,'mini');
+  return `<li class="lh-row"${sk?` data-gr="${sk}"`:''}>${pic}<div class="lh-main">${name}${facts}${stk}<span class="lh-line">${subHTML}${brandHTML}${num}</span></div>${add}</li>`;
  }
  function paintLive(){
   raf=0;const b=box();if(!b)return;
@@ -5535,7 +5536,7 @@ if(SporMod){
   h+=pics.length?`<div class="pd-gallery${pics.length>1?' many':''}">${pics.map((u,i)=>`<img src="${esc(u)}" alt="${i?'':esc(v.navn)}" loading="${i?'lazy':'eager'}" decoding="async" referrerpolicy="no-referrer">`).join('')}</div>`:`<div class="pd-gallery none">${icon('box')}</div>`;
   {const sk=srcKeyOf(item),mk=(d&&d.brand)||item.brand||'';h+=`<div class="pd-head"><p class="pd-who">${sk?`<span class="src-tag" data-gr="${sk}">${esc(srcNameOf(item))}</span>`:''}${mk?`<span class="brand-tag"><i>Merke</i> <b>${esc(mk)}</b></span>`:''}</p>${brand&&brand!==mk?`<p class="pd-brand">${esc(brand)}</p>`:''}<h2 class="pd-name">${esc(v.navn)}</h2>`;}
   h+=v.nrf?`<button type="button" class="pd-nrf nrf-tag" data-act="copy-nrf" data-v="${esc(v.nrf)}" aria-label="NRF-nummer ${esc(v.nrf)}. Trykk for å kopiere.">${nrfTagInner(v.nrf)}</button>`:'';
-  h+=`${partFactsHTML(v,'pd-facts')}</div><div class="pd-actions"><button type="button" class="btn primary" data-act="catalog-add" data-key="${esc(v.key)}">+ Legg i jobb</button><button type="button" class="btn" data-act="catalog-save" data-key="${esc(v.key)}">Lagre</button></div>`;
+  h+=`${partFactsHTML(v,'pd-facts')}${stockLineHTML(item,'pd-stock')||(srcKeyOf(item)==='ahlsell'?'<p class="stock-line s-none pd-stock"><i aria-hidden="true"></i><span>Lager hos Ahlsell vises bare når du er logget inn der</span></p>':'')}</div><div class="pd-actions"><button type="button" class="btn primary" data-act="catalog-add" data-key="${esc(v.key)}">+ Legg i jobb</button><button type="button" class="btn" data-act="catalog-save" data-key="${esc(v.key)}">Lagre</button></div>`;
   if(state==='loading')h+=`<div class="pd-loading" role="status"><span class="lh-dot"></span>Henter produktinfo …</div>`;
   if(d){
    const text=[d.intro,...(d.text||[])].filter(Boolean);
@@ -5680,6 +5681,18 @@ if(!I.filter)I.filter='<path d="M4 6h16M7 12h10M10 18h4"/>';
 }
 
 /* ---------- 9.9.54: Tydelig NRF-nummer, knapper med tekst og smartere søk mot grossistene ---------- */
+/* 9.9.63: lagerstatus på en linje. Vises bare når grossisten faktisk har gitt oss svar. */
+function stockLineHTML(v,cls){
+ try{
+  const st=v&&v.stock;if(!st||!st.state)return '';
+  let t='',k=st.state;
+  if(k==='in')t=st.count?`<b>${esc(st.count)}</b> på lager`:'På lager';
+  else if(k==='ext')t='På lager hos leverandør';
+  else if(k==='out'){t='Ikke på lager';if(st.back){const d=new Date(st.back);if(!isNaN(d))t+=` – ventes ${d.getDate()}.${d.getMonth()+1}.`;}}
+  else return '';
+  return `<p class="stock-line s-${k}${cls?' '+cls:''}"><i aria-hidden="true"></i><span>${t}</span></p>`;
+ }catch(e){return '';}
+}
 /* 9.9.61: bilde i riktig størrelse (mindre fil = raskere) */
 function imgAt(u,w){try{const f=globalThis.RorkassaCatalogue&&globalThis.RorkassaCatalogue.imageSized;return u&&f?f(u,w):u;}catch(e){return u;}}
 /* 9.9.59: hvilken grossist en vare kommer fra (fast nøkkel → egen farge) */
@@ -5854,6 +5867,7 @@ function similarHTML(v){
    const html=before.apply(this,arguments);
    try{const sk=srcKeyOf(v);if(!sk)return html;
     let out=html.replace('<li class="remote-item catalogue-product"',`<li data-gr="${sk}" class="remote-item catalogue-product"`);
+    const sl=stockLineHTML(v);if(sl&&out.includes('<div class="remote-meta">'))out=out.replace('<div class="remote-meta">',sl+'<div class="remote-meta">');
     out=out.replace(/(<span class="supplier-label supplier-[a-z]+">)([\s\S]*?)(<\/span>)/,(m,a,inner,c)=>a+inner.replace(/>[^<>]*$/,'>'+esc(srcNameOf(v))).replace(/^[^<>]+$/,esc(srcNameOf(v)))+c);
     return out;}catch(e){return html;}
   };
@@ -5880,6 +5894,38 @@ function similarHTML(v){
   const before=paintRemote;
   paintRemote=function(){const r=before.apply(this,arguments);boost();return r;};
   globalThis.__rkImgBoost=boost;
+ }catch(e){}
+})();
+
+/* 9.9.63: Lager hos Brødrene Dahl hentes samlet for varene du ser, og legges på kortene når svaret kommer.
+   Feiler det, vises bare ingenting – aldri en feilmelding. */
+(function(){
+ try{
+  const asked=new Map(),facts=new Map();let busy=false,again=false,timer=0;
+  async function pull(){
+   if(busy){again=true;return;}
+   const C=globalThis.RorkassaCatalogue;if(!C||!C.dahlStock)return;
+   const now=Date.now(),want=[];let reused=0;
+   for(const li of document.querySelectorAll('#catalog-products > li[data-gr="dahl"][data-product-key]')){
+    const v=record(li.dataset.productKey);if(!v||!v.stockCtx||v.stock)continue;
+    const mem=facts.get(v.key);if(mem&&now-mem.at<300000){v.stock=mem.f;try{rowMemo.delete(v);}catch(e){}reused++;continue;}
+    const at=asked.get(v.key);if(at&&now-at<300000)continue;
+    want.push(v);if(want.length>=30)break;
+   }
+   if(reused&&!want.length){paintRemote();return;}
+   if(!want.length)return;
+   busy=true;if(asked.size>3000)asked.clear();if(facts.size>3000)facts.clear();want.forEach(v=>asked.set(v.key,now));
+   try{
+    const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),9000);
+    const got=await C.dahlStock(want,ctl.signal);clearTimeout(t);
+    let n=0;for(const v of want){const f=got.get(v.key);if(f){v.stock=f;try{rowMemo.delete(v);}catch(e){}facts.set(v.key,{f,at:Date.now()});n++;}}
+    if(n)paintRemote();
+   }catch(e){}
+   finally{busy=false;if(again){again=false;schedule();}}
+  }
+  function schedule(){clearTimeout(timer);timer=setTimeout(pull,250);}
+  const before=paintRemote;
+  paintRemote=function(){const r=before.apply(this,arguments);try{schedule();}catch(e){}return r;};
  }catch(e){}
 })();
 

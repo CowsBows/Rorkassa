@@ -1828,3 +1828,10 @@ Katalogene er offentlige nettsideoppslag og kan endres av grossistene.
 9.9.62 – Større søkefelt
 - Teksten du skriver har hele bredden. «Tøm», mikrofon, kamera og «Søk» står på en egen rad under.
 - Kortere eksempeltekst i tomt felt: «F.eks. kobberrør 22 mm».
+
+9.9.63 – Lagerstatus
+- Brødrene Dahl: antall på lager vises på hvert kort, f.eks. «500+ på lager», «1-10 på lager», eller «Ikke på lager – ventes 19.12.».
+- Heidenreich: «På lager», «På lager hos leverandør» eller «Ikke på lager» (Heidenreich viser bare antall til innloggede kunder).
+- Ahlsell: viser lager bare til innloggede kunder, derfor står det ingenting på kortet. Produktsiden sier fra om dette.
+- Grønn prikk = på lager. Gul = hos leverandør. Grå = ikke på lager.
+- Ny mellomvei i _redirects: /_catalog/dahl-stock (henter lagertall fra Dahl).

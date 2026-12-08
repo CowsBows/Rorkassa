@@ -236,3 +236,18 @@ html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:ha
 html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:has(> input#q) > .search-submit { right: 8px !important; left: auto !important; }
 html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:has(> input#q) > .delfoto-trigger { right: 112px !important; left: auto !important; }
 html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:has(> input#q) > .voice-trigger { right: 162px !important; left: auto !important; }
+
+/* ============ 9.9.63: Lagerstatus ============ */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .stock-line {
+  display: flex !important; align-items: center !important; gap: 8px !important; margin: 0 !important; padding: 0 !important;
+  font-size: 15px !important; line-height: 1.3 !important; font-weight: 600 !important; color: var(--ink, inherit) !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .stock-line i { width: 10px; height: 10px; border-radius: 50%; flex: none; background: #8a9499; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .stock-line b { font-weight: 800 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .stock-line.s-in i { background: #34b233; box-shadow: 0 0 0 3px rgba(52,178,51,.22); }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .stock-line.s-ext i { background: #f0a020; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .stock-line.s-out { color: var(--muted, inherit) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .stock-line.s-none { color: var(--muted, inherit) !important; font-weight: 400 !important; font-size: 14px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .stock-line.mini { font-size: 13px !important; margin-top: 2px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .stock-line.pd-stock { margin-top: 10px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main > .stock-line { order: 1 !important; grid-column: 1 / -1 !important; }
