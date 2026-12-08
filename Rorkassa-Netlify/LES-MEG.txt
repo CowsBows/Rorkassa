@@ -1835,3 +1835,12 @@ Katalogene er offentlige nettsideoppslag og kan endres av grossistene.
 - Ahlsell: viser lager bare til innloggede kunder, derfor står det ingenting på kortet. Produktsiden sier fra om dette.
 - Grønn prikk = på lager. Gul = hos leverandør. Grå = ikke på lager.
 - Ny mellomvei i _redirects: /_catalog/dahl-stock (henter lagertall fra Dahl).
+
+9.9.64 – Hele siden finpusset (ny fil: fin.css, lastes sist)
+- Mykere, like hjørner overalt. Boksene skiller seg tydeligere fra bakgrunnen med en rolig skygge.
+- Valgknapper (grossist, deltype, materiale) er runde «piller». Vanlige knapper gir respons når du trykker.
+- Menyen nederst: siden du står på får en farget bakgrunn bak ikonet.
+- Ny meldingsboks nederst med hake («Lagt i «Jobb 8.12» · 1 stk»), lett å lese.
+- Mindre tomrom på søkesiden. Snarveiene (Sanitær, Avløp …) er egne små kort.
+- Lyst tema: tegningen av Torbjørn & Magnus la seg oppå «Rørkassa» i toppen på mobil. Den er tatt bort fra toppen på smal skjerm.
+- Jobbkort: «1 materiallinje» (ikke «1 materiallinjer»), og den løse streken uten pris er borte.

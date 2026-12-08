@@ -1,0 +1,126 @@
+/* =========================================================
+   Rørkassa 9.9.64 – «Fin»: en samlet forbedring av hele siden
+   - Mykere, like hjørner (8 px på knapper og felt, 12 px på bokser).
+   - Boksene skiller seg tydeligere fra bakgrunnen.
+   - Rolige skygger, tydelig trykk-respons og fokusring.
+   - Aktiv side i menyen nederst får en farget bakgrunn.
+   - Ny meldingsboks («Lagt i jobb …») nederst, lett å lese.
+   Lastes sist. Bruker temaets egne farger, så det virker i alle temaer.
+   ========================================================= */
+
+:root {
+  --pf-r: 8px;
+  --fin-r: 12px;
+  --fin-r-sm: 8px;
+  --st-r: 12px;
+  --st-box: rgba(255, 255, 255, .055);
+  --st-box-2: rgba(255, 255, 255, .085);
+  --st-edge: rgba(255, 255, 255, .1);
+  --st-edge-2: rgba(255, 255, 255, .17);
+  --fin-lift: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 10px 28px -14px rgba(0, 0, 0, .55);
+  --fin-ease: cubic-bezier(.2, .8, .2, 1);
+}
+html:is([data-tema="lys"], [data-tema="minimal"], [data-tema="apple"], [data-tema="fjord"], [data-theme="light"]):not([data-tema="dypt"]) {
+  --fin-lift: 0 1px 2px rgba(10, 30, 30, .06), 0 10px 24px -16px rgba(10, 30, 30, .25);
+}
+
+/* ---------- 1. Bokser: samme form overalt, løftet litt fra bakgrunnen ---------- */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) #view :is(
+  .card, .library-card, .hy-card, .jobcard, .time-day, .settings-col > section, details.card,
+  .kk-ask, .live-hits, .ct-card, .needs-product-check, .catalog-filters
+) {
+  border-radius: var(--fin-r) !important;
+  box-shadow: var(--fin-lift) !important;
+}
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) #catalog-products > li {
+  border-radius: var(--fin-r) !important; overflow: hidden !important;
+  box-shadow: var(--fin-lift) !important;
+}
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) .bv-og { border-radius: var(--fin-r) !important; overflow: hidden; }
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) :is(.bv-ol-row, .bv-ol-in) { border-radius: var(--fin-r-sm) !important; }
+
+/* Jobbkort: hele kortet er en knapp – gi det følelsen av det */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) #view .jobcard {
+  transition: transform .18s var(--fin-ease), border-color .18s var(--fin-ease) !important;
+}
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) #view .jobcard.active { border-color: color-mix(in srgb, var(--accent) 55%, transparent) !important; }
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) #view .jobcard:active { transform: scale(.985); }
+
+/* ---------- 2. Knapper: tydelig trykk og fokus ---------- */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) :is(.btn, .search-submit, .kk-kind, .src-chip, .fag-btn, .q-clear, .bv-ol-tools button) {
+  transition: transform .12s var(--fin-ease), background-color .18s var(--fin-ease), border-color .18s var(--fin-ease), filter .18s var(--fin-ease) !important;
+}
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) :is(.btn, .search-submit, .kk-kind, .src-chip, .fag-btn):active { transform: scale(.97); }
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) :is(.btn.primary, .search-submit) { box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--accent) 70%, transparent) !important; }
+@media (hover: hover) {
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) :is(.btn.primary, .search-submit):hover { filter: brightness(1.06); }
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) #view .jobcard:hover { border-color: var(--st-edge-2) !important; }
+}
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 80%, transparent) !important; outline-offset: 2px !important;
+}
+
+/* Valgknapper (grossist, deltype, materiale): runde «piller» så de skiller seg fra vanlige knapper */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) :is(.src-chip, .kk-kind) { border-radius: 999px !important; padding-left: 16px !important; padding-right: 16px !important; }
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) .kk-kind > span { border-radius: 999px !important; }
+
+/* ---------- 3. Søkefeltet ---------- */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) #view .search { border-radius: var(--fin-r) !important; overflow: hidden; }
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) #view .search :is(.search-submit, .q-clear) { border-radius: var(--fin-r-sm) !important; }
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) #view .search-hero.top-search { padding-bottom: 0 !important; }
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) #view .search-hero.top-search + .fag { margin-top: 14px !important; }
+
+/* Snarveiene (Sanitær, Avløp …): egne små kort med luft mellom */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) #view .fag-strip { gap: 8px !important; }
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) #view .fag-btn {
+  border-radius: var(--fin-r) !important; border: 1px solid var(--st-edge) !important; background: var(--st-box) !important;
+}
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) #view .fag-ico { border-radius: var(--fin-r-sm) !important; }
+
+/* ---------- 4. Overskrifter ---------- */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) #view :is(.page-head h1, .page-head h2, .search-hero h1, .search-hero > h2) {
+  letter-spacing: -.025em !important; font-weight: 800 !important;
+}
+
+/* ---------- 5. Menyen nederst: aktiv side får farget bakgrunn ---------- */
+@media (max-width: 800px) {
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) .tabs a.nav-item { position: relative; transition: color .18s var(--fin-ease) !important; }
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) .tabs a.nav-item > svg {
+    box-sizing: content-box !important; padding: 4px 16px !important; margin: -4px -16px !important; border-radius: 999px !important;
+    background: transparent; transition: background-color .2s var(--fin-ease) !important;
+  }
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) .tabs a.nav-item:is([aria-current="page"], .is-current) > svg { background: color-mix(in srgb, var(--accent) 20%, transparent) !important; }
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) .tabs a.nav-item:is([aria-current="page"], .is-current) { color: var(--accent) !important; font-weight: 700 !important; }
+}
+
+/* ---------- 6. Meldingsboksen («Lagt i jobb …») ---------- */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) #toast {
+  left: 50% !important; right: auto !important; top: auto !important;
+  bottom: calc(var(--nav-h, 64px) + env(safe-area-inset-bottom) + 14px) !important;
+  transform: translateX(-50%) !important; width: max-content !important; max-width: min(92vw, 460px) !important;
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 18px 13px 14px !important; border-radius: var(--fin-r) !important;
+  background: #16242a !important; color: #f2f6f7 !important; border: 1px solid rgba(255, 255, 255, .12) !important;
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .6) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  font-size: 15px !important; font-weight: 600 !important; line-height: 1.35 !important; text-align: left !important;
+}
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) #toast[hidden] { display: none !important; }
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) #toast::before {
+  content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1208' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+@media (min-width: 801px) {
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) #toast { bottom: 24px !important; }
+}
+
+/* ---------- 7. Rolige overganger, ikke for dem som har slått av bevegelse ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) * { transition: none !important; }
+}
+
+/* ---------- 8. Toppstripen på mobil: tegningen av Torbjørn & Magnus la seg oppå navnet i lyse temaer.
+   På smal skjerm tas den bort fra toppen (som i det mørke temaet). De står fortsatt nederst på Innstillinger. ---------- */
+@media (max-width: 800px) {
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) .top :is(.crew-mascot, .top-mascot) { display: none !important; }
+}
