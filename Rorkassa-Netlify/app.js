@@ -1327,8 +1327,17 @@ function observeMore(target,hasMore){
  FastUI.observer.observe(target);
 }
 function moreHTML(shown,total){return shown<total?`<p>${fmtA(total)} treff er tilgjengelige. Flere vises automatisk mens du ruller.</p><button class="btn sm" data-act="catalog-show-more">Vis flere i listen</button><span class="hint">Viser ${fmtA(shown)} av ${fmtA(total)} hentede treff</span>`:'';}
+/* 9.9.65: Mens fingeren ligger på et kort, venter listen med å bytte ut kort (nye treff fra neste grossist).
+   Da går trykket aldri tapt. Etterpå tegnes listen straks. Maks 1,5 s venting. */
+const PressHold={on:false,since:0,held:false};
+try{
+ document.addEventListener('pointerdown',e=>{try{if(e.target&&e.target.closest&&e.target.closest('#catalog-products')){PressHold.on=true;PressHold.since=Date.now();}}catch(x){}},true);
+ const release=()=>{if(!PressHold.on)return;PressHold.on=false;if(PressHold.held){PressHold.held=false;setTimeout(()=>{try{paintRemote();}catch(x){}},120);}};
+ document.addEventListener('pointerup',release,true);document.addEventListener('pointercancel',release,true);
+}catch(e){}
 function flushRemotePaint(){
  FastUI.scheduled=false;const outer=$('#remote');if(!outer)return;
+ if(PressHold.on&&Date.now()-PressHold.since<1500){PressHold.held=true;setTimeout(()=>{if(PressHold.held&&Date.now()-PressHold.since>=1500){PressHold.on=false;PressHold.held=false;try{paintRemote();}catch(x){}}},1600);return;}
  withVisibleSnapshot(()=>{
   updateListSignature();
   if(S.remote.status==='idle'||standalone){replaceIfChanged(outer,remoteHTML());Fed.rendered.clear();observeMore(null,false);return;}
@@ -2285,6 +2294,8 @@ function searchStatusHTML(){
 }
 function updateSearchStatus(){
  const el=document.getElementById('search-status');if(!el)return;
+ /* 9.9.65: ikke flytt innholdet mens fingeren ligger på et kort – det kommer straks fingeren slippes */
+ if(PressHold.on&&Date.now()-PressHold.since<1500){PressHold.held=true;return;}
  const html=searchStatusHTML();el.hidden=!html;
  const key=(S.remote&&S.remote.status)+'|'+(S.remote&&S.remote.query);
  if(el.innerHTML!==html)el.innerHTML=html;
@@ -2304,6 +2315,10 @@ document.addEventListener('click',e=>{
  if(e.target.closest&&e.target.closest('[data-act="search-now"],.example-chip,[data-act="query-example"]'))statusScrollWanted=true;
 },true);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='q'&&e.target.tagName==='INPUT')statusScrollWanted=true;},true);
+/* 9.9.65: har du allerede begynt å bla eller trykke i treffene, hopper ikke siden av seg selv når søket blir ferdig */
+document.addEventListener('pointerdown',e=>{try{if(e.target&&e.target.closest&&e.target.closest('#remote'))statusScrollWanted=false;}catch(x){}},true);
+window.addEventListener('wheel',()=>{statusScrollWanted=false;},{passive:true});
+document.addEventListener('touchmove',()=>{statusScrollWanted=false;},{passive:true});
 document.addEventListener('input',e=>{
  if(!e.target||e.target.id!=='q')return;const el=document.getElementById('search-status');if(!el)return;
  const v=e.target.value.trim();
@@ -2985,7 +3000,7 @@ function applyTema(t,persist=true){
 {
  const SRV=window.SpeechRecognition||window.webkitSpeechRecognition||null;
  Object.assign(I,{mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>'});
- const WORDNUM={tolv:'12',femten:'15',atten:'18',tjueto:'22','tjue to':'22','tjueåtte':'28','tjue åtte':'28',trettito:'32','tretti to':'32',trettifem:'35','tretti fem':'35','førtito':'42','førti to':'42','førti':'40',femti:'50',femtifire:'54','femti fire':'54','syttifem':'75','sytti fem':'75','hundreogti':'110','hundre og ti':'110','hundre og ti':'110'};
+ const WORDNUM={tolv:'12',femten:'15',atten:'18',tjueto:'22','tjue to':'22','tjueåtte':'28','tjue åtte':'28',trettito:'32','tretti to':'32',trettifem:'35','tretti fem':'35','førtito':'42','førti to':'42','førti':'40',femti:'50',femtifire:'54','femti fire':'54','syttifem':'75','sytti fem':'75','hundreogti':'110','hundre og ti':'110'};
  const T_=String.raw`(?:tommes?|tommer|tomme|toms?|tom)`;
  /* ----- 9.9.5: retter ord talegjenkjenningen hører feil («kopper» → kobber) ----- */
  const VOCAB=new Set(('akkumulatortank aktuator alarmventil albue anboringsklammer armatur avherding avlufter avløp avløpspumpe avløpsrør avstengning badekar ballofix batteri bend bereder betjeningsplate blandebatteri blandeventil brannslange bunnventil dusj dusjbatteri dusjsett dusjslange ekspansjonskar endelokk fettutskiller filter fittings fleksislange flens fordeler fordelerskap forkrommet forminskning galvanisert gatekran gjengedeler gjenger gjengetape gjengetetting grenrør gulvsluk gulvvarme gulvvarmefordeler gulvvarmerør hovedstoppekran hylse innbyggingssisterne isolasjon kapillar kappe kjøkkenbatteri kjøkkenkum klammer klemring klemringskobling kobber kobberrør kobling kompositt komposittrør kran kulekran kuleventil kumlokk kvernpumpe lekkasjestopper lodde loddebend loddefittings luftemaskin lufteventil manometer mansjett messing muffe mutter nippel overgang overgangsnippel overgangsmuffe pakning pakningssett partikkelfilter pex plugg press pressdeler presskobling pressverktøy profipress pumpe radiator radiatorventil reduksjon reduksjonsmuffe reduksjonsnippel reduksjonsventil rett returventil rillekobling romtermostat rustfri rør rørbend rørisolasjon rørklammer rørkappe røroppheng sandfang servant servantbatteri sikkerhetsventil sirkulasjonspumpe sisterne slange sluk smussutskiller sprinkler sprinklerhode stakeluke stengeventil stoppekran støpejern støttehylse sveisebend t-stykke t-rør teflon termostat termostatbatteri termostathode tilbakeslagsventil tilbakestrømningssikring toalett rør-i-rør trykkmåler trykkreduksjonsventil urinal utslagsvask vannfilter vannfordeler vannlås vannmåler varmekabel varmepumpe varmtvannsbereder vaskemaskinkran veggboks ventil vinkel vinkelventil').split(' '));
@@ -5224,7 +5239,7 @@ function cabin(JW,hero){
  }
  /* Bjelleklang – små sølvbjeller på sleden */
  function bell(f,t,vol){
-  const c=ac;[1,2.76,5.4,8.93].forEach((m,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*m;env(g,t,.002,(vol||.12)/(1+i*1.6),.5-i*.08);o.connect(g);g.connect(master);o.start(t);o.stop(t+.6);});
+  const c=ac;[1,2.76,5.4,8.93].forEach((m,i)=>{if(!(f*m<16000))return;const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*m;env(g,t,.002,(vol||.12)/(1+i*1.6),.5-i*.08);o.connect(g);g.connect(master);o.start(t);o.stop(t+.6);});
  }
  function jingle(n,root){const c=ctx();if(!c)return;const t=c.currentTime+.01;for(let i=0;i<(n||3);i++)bell((root||1760)*(1+((i*7)%5)*.06),t+i*.055+Math.random()*.02,.1);}
  /* «Klonk» – rørtanga mot et kobberrør */
@@ -5359,7 +5374,7 @@ if(SporMod){
 
 /* ---------- 9.9.48: sørg for at nye stilark og skript er lastet, selv om telefonen har en gammel index.html ---------- */
 {
- const V='64';
+ const V='65';
  const css=['lynsok.css','produkt.css','stille.css','fullbredde.css','kort.css','proff.css','fin.css'];
  const has=f=>[...document.querySelectorAll('link[rel=stylesheet],script[src]')].some(e=>(e.getAttribute('href')||e.getAttribute('src')||'').split('?')[0].replace(/^\.?\//,'')===f);
  for(const f of css)if(!has(f)){const l=document.createElement('link');l.rel='stylesheet';l.href=f+'?v='+V;document.head.append(l);}
@@ -5902,24 +5917,31 @@ function similarHTML(v){
 (function(){
  try{
   const asked=new Map(),facts=new Map();let busy=false,again=false,timer=0;
+  /* 9.9.65: lagerlinjen settes rett inn i kortet som allerede står der – listen tegnes ikke på nytt,
+     så et trykk på et kort i samme øyeblikk aldri går tapt. */
+  function place(v){
+   try{
+    const sel='#catalog-products > li[data-product-key="'+(window.CSS&&CSS.escape?CSS.escape(v.key):String(v.key).replace(/"/g,'\\"'))+'"]';
+    const li=document.querySelector(sel);if(!li||li.querySelector('.stock-line'))return;
+    const m=li.querySelector('.remote-meta');const h=stockLineHTML(v);if(m&&h)m.insertAdjacentHTML('beforebegin',h);
+   }catch(e){}
+  }
   async function pull(){
    if(busy){again=true;return;}
    const C=globalThis.RorkassaCatalogue;if(!C||!C.dahlStock)return;
    const now=Date.now(),want=[];let reused=0;
    for(const li of document.querySelectorAll('#catalog-products > li[data-gr="dahl"][data-product-key]')){
     const v=record(li.dataset.productKey);if(!v||!v.stockCtx||v.stock)continue;
-    const mem=facts.get(v.key);if(mem&&now-mem.at<300000){v.stock=mem.f;try{rowMemo.delete(v);}catch(e){}reused++;continue;}
+    const mem=facts.get(v.key);if(mem&&now-mem.at<300000){v.stock=mem.f;try{rowMemo.delete(v);}catch(e){}place(v);reused++;continue;}
     const at=asked.get(v.key);if(at&&now-at<300000)continue;
     want.push(v);if(want.length>=30)break;
    }
-   if(reused&&!want.length){paintRemote();return;}
    if(!want.length)return;
    busy=true;if(asked.size>3000)asked.clear();if(facts.size>3000)facts.clear();want.forEach(v=>asked.set(v.key,now));
    try{
     const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),9000);
     const got=await C.dahlStock(want,ctl.signal);clearTimeout(t);
-    let n=0;for(const v of want){const f=got.get(v.key);if(f){v.stock=f;try{rowMemo.delete(v);}catch(e){}facts.set(v.key,{f,at:Date.now()});n++;}}
-    if(n)paintRemote();
+    let n=0;for(const v of want){const f=got.get(v.key);if(f){v.stock=f;try{rowMemo.delete(v);}catch(e){}facts.set(v.key,{f,at:Date.now()});place(v);n++;}}
    }catch(e){}
    finally{busy=false;if(again){again=false;schedule();}}
   }

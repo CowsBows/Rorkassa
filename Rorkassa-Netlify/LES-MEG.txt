@@ -1844,3 +1844,11 @@ Katalogene er offentlige nettsideoppslag og kan endres av grossistene.
 - Mindre tomrom på søkesiden. Snarveiene (Sanitær, Avløp …) er egne små kort.
 - Lyst tema: tegningen av Torbjørn & Magnus la seg oppå «Rørkassa» i toppen på mobil. Den er tatt bort fra toppen på smal skjerm.
 - Jobbkort: «1 materiallinje» (ikke «1 materiallinjer»), og den løse streken uten pris er borte.
+
+9.9.65 – Feilretting (hele koden gjennomgått)
+- Kodesjekk av alle .js-filer: 16 dobbeltoppføringer ryddet bort (hoyder.js og ordlisten i app.js). Ingen syntaksfeil.
+- Alle sider og knapper trykket gjennom automatisk på iPhone og PC, lyst og mørkt tema: ingen feil i konsollen, ingen manglende filer, ingen doble ID-er.
+- Lagerstatus fra Dahl settes nå rett inn i kortet. Før ble hele listen tegnet på nytt da, og et trykk i akkurat det øyeblikket kunne gå tapt.
+- Mens fingeren ligger på et kort, venter listen med å bytte kort (når treff fra neste grossist kommer inn). Trykket går aldri tapt.
+- Når søket ble ferdig, kunne statusboksen over treffene endre høyde og siden hoppe ned til treffene – midt i et trykk. Trykket traff da noe annet. Nå venter dette til fingeren slippes, og har du begynt å bla selv, hopper ikke siden.
+- Bjellelyden laget toner over det høyttaleren kan spille. De øverste tonene hoppes nå over.
