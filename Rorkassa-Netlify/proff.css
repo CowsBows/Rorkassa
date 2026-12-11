@@ -1,0 +1,253 @@
+/* =========================================================
+   Rørkassa 9.9.57 – «Proff»
+   Ett rolig, stramt uttrykk over hele appen:
+   - Ren bakgrunn uten bilde og lysflekker.
+   - Samme hjørner overalt: rette, med 2 px avrunding på knapper og felt.
+   - Én skriftskala: tydelige overskrifter, jevn brødtekst.
+   - Bunnmenyen står alltid fast (krymper ikke til en boble).
+   - Ingen tekniske statuslinjer («5 av 7 kilder svarte ikke»).
+   - Filtrene vises først når du trykker «Filter».
+   Lastes sist. Gjelder alle temaer.
+   ========================================================= */
+:root { --pf-r: 2px; }
+
+/* ---------- Bakgrunn: ren flate ---------- */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) :is(.dp-layer, .lq-layer) { background-image: none !important; }
+html[data-tema="dypt"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) :is(.dp-layer, .lq-layer) {
+  background: linear-gradient(180deg, #0b1d22 0%, #07161a 100%) !important;
+}
+
+/* ---------- Bunnmenyen: alltid hel ---------- */
+html.bv-mini body .tabs { transform: none !important; }
+
+/* ---------- Samme hjørner overalt ---------- */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) :is(#view, .pd-sheet, .mm-sheet, #rk-auth, dialog) :is(
+  .btn, button.chip, .chip, .src-chip, .seg, .seg button, .kk-kind, .q-clear,
+  input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea,
+  .search, .card, .library-card, .catalog-filters, .remote-item, .jobcard, .result, .formula, .time-day,
+  .live-hits, .settings-col > section, details.card, .hy-card, .asm-stage-card, .spor-row, .storage-row, .ct-card, .empty-icon, .idag-ico
+):not(.switch):not([role="switch"]) {
+  border-radius: var(--pf-r) !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) :is(.mm-sheet, .pd-sheet) { border-radius: 0 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .search :is(.search-submit, button[type="submit"]) { border-radius: var(--pf-r) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #toast { border-radius: var(--pf-r) !important; }
+
+/* ---------- Skriftskala ---------- */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view :is(h1, .page-head h1, .search-hero h2) {
+  font-size: clamp(26px, 6.4vw, 34px) !important; line-height: 1.12 !important; letter-spacing: -.025em !important; font-weight: 750 !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view :is(.section-head h2, .library-heading h2, .card > h2, .card > h3, .settings-col > section > h2) {
+  font-size: 19px !important; line-height: 1.25 !important; letter-spacing: -.012em !important; font-weight: 700 !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view { font-feature-settings: "tnum" 1, "cv11" 1; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) :is(.btn, button) { letter-spacing: 0 !important; }
+
+/* ---------- Knapper: jevn høyde og vekt ---------- */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view .btn { min-height: 44px; font-weight: 650 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view .btn.sm { min-height: 40px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view .btn.primary { box-shadow: none !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view .btn:not(.primary) { background: var(--st-box-2, rgba(255,255,255,.07)) !important; border: 1px solid var(--st-edge-2, rgba(255,255,255,.14)) !important; }
+
+/* ---------- Varesøk: bort med teknisk støy ---------- */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) :is(.ss-done, .ss-row.ss-done) { display: none !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .ss-bar { height: 3px !important; border-radius: 0 !important; }
+/* Filtrene først når du trykker «Filter» */
+html:not(.rk-filt-open) body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view .catalog-filters { display: none !important; }
+html.rk-filt-open body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-progress .kk-filter { background: var(--ink, #fff) !important; color: var(--bg, #111) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view .catalog-filters { position: static !important; top: auto !important; }
+
+/* Leverandørvalget: firkantede knapper med farget prikk */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view .src-chip {
+  min-height: 40px !important; padding: 0 13px !important; font-weight: 600 !important; font-size: 14.5px !important;
+  background: transparent !important; border: 1px solid var(--st-edge-2, rgba(255,255,255,.16)) !important; box-shadow: none !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view .src-chip.on,
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view .src-chip[aria-pressed="true"] { background: var(--ink, #fff) !important; color: var(--bg, #111) !important; border-color: var(--ink, #fff) !important; }
+
+/* ---------- Toppstripen: rolig ---------- */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .top { box-shadow: none !important; border-bottom: 1px solid var(--st-edge, rgba(255,255,255,.08)) !important; }
+
+/* ---------- Kort og bokser: tynn, jevn kant, ingen skygger ---------- */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view :is(.card, .remote-item, .jobcard, .library-card, .catalog-filters, .settings-col > section) { box-shadow: none !important; }
+
+/* ---------- Bevegelse: rolig ---------- */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #view :is(.btn, .kk-kind, .src-chip, .nrf-tag) { transition: background-color .15s ease, color .15s ease, border-color .15s ease !important; }
+@media (prefers-reduced-motion: reduce) { html body * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* =========================================================
+   9.9.58 – Bestilling: velg visning (Handlekurv / Kompakt), størrelse på hver linje
+   ========================================================= */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-view { display: grid; grid-template-columns: auto 1fr 1fr; align-items: center; gap: 0; margin: 4px 0 12px; max-width: 460px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-view > span { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted, inherit); margin-right: 10px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-view button {
+  min-height: 42px; margin-left: -1px; font: 600 14.5px/1 inherit; font-family: inherit; cursor: pointer;
+  color: var(--ink, inherit); background: var(--st-box, rgba(127,127,127,.06)); border: 1px solid var(--st-edge-2, rgba(127,127,127,.25)); border-radius: 0;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-view button[aria-pressed="true"] { background: var(--ink, #111); color: var(--bg, #fff); border-color: var(--ink, #111); position: relative; z-index: 1; }
+
+/* Felles: rette hjørner, navn tydelig, NRF lite */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) :is(.bv-ol-row, .bv-ol-in, .bv-og, .bv-ol-img, .bv-ol-step, .bv-ol-step button, .bv-ol-price input) { border-radius: var(--pf-r, 2px) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-text .bv-ol-name { font-size: 17px !important; font-weight: 700 !important; line-height: 1.3 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-text .pfacts { margin: 4px 0 2px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-text .pfacts .pf { padding: 4px 8px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-text .pfacts dt { font-size: 11px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-text .pfacts dd { font-size: 14.5px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-nrf {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 9px; margin-top: 2px; cursor: pointer;
+  font: inherit; color: var(--ink, inherit); background: transparent; border: 1px solid var(--st-edge-2, rgba(127,127,127,.3)); border-radius: var(--pf-r, 2px);
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-nrf > span { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--muted, inherit); font-family: system-ui, -apple-system, sans-serif !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-nrf > b { font: 700 15px/1 ui-monospace, "SF Mono", Menlo, monospace !important; letter-spacing: .03em; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-nrf > svg { width: 15px; height: 15px; opacity: .7; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-nrf.is-copied { border-color: #2f9e5b; background: rgba(47,158,91,.15); }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-unit { font-size: 14px; font-weight: 600; color: var(--muted, inherit); margin: 0 6px 0 -2px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-trash {
+  width: 44px; height: 44px; flex: none; display: grid; place-items: center; cursor: pointer; padding: 0;
+  color: var(--ink, inherit); background: transparent; border: 1px solid transparent; border-radius: var(--pf-r, 2px);
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-trash svg { width: 22px; height: 22px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-trash:hover { border-color: #dc2626; color: #dc2626; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-step { border-radius: var(--pf-r, 2px) !important; border: 1px solid var(--st-edge-2, rgba(127,127,127,.3)); background: transparent !important; padding: 0 !important; gap: 0 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-step button { width: 46px !important; height: 46px !important; box-shadow: none !important; background: transparent !important; border-radius: 0 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-step button:first-child { border-right: 1px solid var(--st-edge-2, rgba(127,127,127,.3)) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-step button:last-child { border-left: 1px solid var(--st-edge-2, rgba(127,127,127,.3)) !important; }
+
+/* --- Handlekurv: stort bilde til venstre, navn/fakta/NRF til høyre, antall og pris under --- */
+html[data-bestvisning="kurv"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-in {
+  display: grid !important; grid-template-columns: 96px minmax(0, 1fr) !important; grid-template-rows: auto auto !important;
+  align-items: start !important; column-gap: 14px !important; row-gap: 12px !important; padding: 14px !important;
+}
+html[data-bestvisning="kurv"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-img { width: 96px !important; height: 96px !important; grid-row: 1; background: #f3f3f1 !important; }
+html[data-bestvisning="kurv"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-img img { object-fit: contain !important; mix-blend-mode: multiply; }
+html[data-bestvisning="kurv"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-text { grid-column: 2 !important; gap: 6px !important; }
+html[data-bestvisning="kurv"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-text .bv-ol-sum { display: none !important; }
+html[data-bestvisning="kurv"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-right {
+  grid-column: 1 / -1 !important; display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 10px !important; flex-wrap: wrap;
+  padding-top: 12px; border-top: 1px solid var(--st-edge, rgba(127,127,127,.15));
+}
+html[data-bestvisning="kurv"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-right .bv-ol-step { order: 0; }
+html[data-bestvisning="kurv"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-right .bv-ol-price { order: 1; margin-left: auto !important; }
+html[data-bestvisning="kurv"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-right .bv-ol-trash { order: 2; }
+html[data-bestvisning="kurv"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-row + .bv-ol-row { margin-top: 10px; }
+
+/* --- Kompakt: som før, men med fakta i liten utgave --- */
+html[data-bestvisning="kompakt"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-text .pfacts dt { display: none !important; }
+html[data-bestvisning="kompakt"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-text .pfacts .pf { padding: 2px 6px; }
+html[data-bestvisning="kompakt"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-text .pfacts dd { font-size: 13px; }
+html[data-bestvisning="kompakt"] body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-trash { width: 40px; height: 40px; }
+
+/* Hurtiglista under søket: størrelsen under navnet */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .live-hits .pfacts { margin: 4px 0 2px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .live-hits .pfacts dt { display: none !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .live-hits .pfacts .pf { padding: 2px 6px; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .live-hits .pfacts dd { font-size: 13px; }
+
+/* Bestilling: tom sum vises ikke, verktøylinja dekker ikke varene */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-sum:empty { display: none !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-order .bv-ol-body { padding-bottom: calc(150px + env(safe-area-inset-bottom)) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-tools { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 6px !important; padding: 6px !important; border-radius: 6px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-tools button { min-height: 44px !important; padding: 0 8px !important; font-size: 15px !important; white-space: nowrap !important; margin: 0 !important; border-radius: 4px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-tools .bv-ol-done { order: 1; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-ol-tools .bv-ol-copy { order: 4; }
+/* Handlekurv: størrelsen som små merker under navnet, ikke stablet */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-order .ol-facts dt { display: none !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-order .ol-facts { display: flex !important; flex-wrap: wrap !important; gap: 4px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-order .ol-facts .pf { padding: 2px 6px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-order .ol-facts dd { font-size: 14px !important; margin: 0 !important; }
+
+/* ============ 9.9.59: Grossist-farge og tydelig merke ============ */
+[data-gr="heidenreich"] { --src-c: #2e7d22; --src-ink: #ffffff; }
+[data-gr="dahl"]        { --src-c: #1d5fb8; --src-ink: #ffffff; }
+[data-gr="ahlsell"]     { --src-c: #f0a020; --src-ink: #1a1a1a; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .src-tag {
+  display: inline-flex !important; align-items: center !important; padding: 3px 8px !important; margin: 0 !important;
+  border: 0 !important; border-radius: 2px !important; background: var(--src-c, #556) !important; color: var(--src-ink, #fff) !important;
+  font-size: 13px !important; font-weight: 800 !important; line-height: 1.25 !important; white-space: nowrap !important; letter-spacing: .01em; opacity: 1 !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .brand-tag {
+  display: inline-flex !important; align-items: baseline !important; gap: 4px !important; font-size: 14px !important; line-height: 1.25 !important;
+  color: var(--ink, inherit) !important; white-space: nowrap !important; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .brand-tag i { font-style: normal !important; font-weight: 400 !important; color: var(--muted, inherit) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .brand-tag b { font-weight: 800 !important; overflow: hidden; text-overflow: ellipsis; }
+
+/* Søkekort: farget stripe øverst + grossisten som farget merke */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #catalog-products > li[data-gr] { border-top: 4px solid var(--src-c) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li[data-gr] .product-brand { display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px 10px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li[data-gr] .supplier-label {
+  background: var(--src-c) !important; color: var(--src-ink) !important; padding: 3px 8px !important; border-radius: 2px !important;
+  font-size: 13px !important; font-weight: 800 !important; opacity: 1 !important; line-height: 1.25 !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li[data-gr] .supplier-label::before,
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li[data-gr] .supplier-label .catalog-logo { display: none !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li[data-gr] .product-brand-name {
+  font-size: 14px !important; font-weight: 800 !important; color: var(--ink, inherit) !important; opacity: 1 !important;
+}
+
+/* Hurtiglista: farget kant til venstre */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .live-hits .lh-row[data-gr] { box-shadow: inset 4px 0 0 var(--src-c) !important; padding-left: 12px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .live-hits .lh-line { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px 8px !important; }
+
+/* Produktsiden */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .pd-who { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px 10px !important; margin: 0 0 6px !important; }
+
+/* Bestilling: hver grossist får sin farge */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-og[data-gr] { border-top: 4px solid var(--src-c) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-og[data-gr] .bv-og-head h3 { display: flex !important; align-items: center !important; gap: 8px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-og[data-gr] .bv-og-head h3::before { content: ""; width: 12px; height: 12px; border-radius: 2px; background: var(--src-c); flex: none; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .bv-order .bv-ol-text .brand-tag { margin: 2px 0 4px !important; }
+
+/* Merket i samme skrift som resten, aldri kodeskrift */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) :is(.brand-tag, .brand-tag *, .src-tag) {
+  font-family: inherit !important; letter-spacing: normal !important;
+}
+/* Kort uten NRF (f.eks. Ahlsell med varenr. og «Velg størrelse»): grossist/merke og numre på hver sin linje, aldri oppå hverandre */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main:has(.remote-meta > :nth-child(2), .remote-meta .supplier-number) > :is(.product-brand, .remote-meta) {
+  grid-column: 1 / -1 !important; justify-content: flex-start !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main:has(.remote-meta > :nth-child(2), .remote-meta .supplier-number) > .remote-meta { order: 3 !important; flex-wrap: wrap !important; gap: 8px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .product-brand-name { white-space: nowrap !important; }
+
+/* 9.9.60: samme grossist-farge overalt – også prikkene i «Søk hos» */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .src-dot { width: 10px !important; height: 10px !important; border-radius: 2px !important; box-shadow: none !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .src-dot.d-heidenreich { background: #2e7d22 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .src-dot.d-dahl { background: #1d5fb8 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .src-dot.d-ahlsell { background: #f0a020 !important; }
+#catalog-products .supplier-heidenreich { --kk-dot: #2e7d22; }
+#catalog-products .supplier-dahl { --kk-dot: #1d5fb8; }
+#catalog-products .supplier-ahlsell { --kk-dot: #f0a020; }
+
+/* ============ 9.9.62: Søkefeltet får hele bredden ============
+   Teksten du skriver står alene på øverste linje. «Tøm», mikrofon, kamera og «Søk» ligger på en egen rad under,
+   så du ser hele søket uten å bla sidelengs. */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:has(> input#q) {
+  position: relative !important; padding-bottom: 58px !important; height: auto !important; min-height: 0 !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:has(> input#q) > input#q {
+  padding-right: 14px !important; width: 100% !important; text-overflow: clip !important; font-size: 20px !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:has(> input#q) > :is(.q-clear, .voice-trigger, .delfoto-trigger, .search-submit) {
+  top: auto !important; bottom: 7px !important; transform: none !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:has(> input#q) > .q-clear { left: 8px !important; right: auto !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:has(> input#q) > .q-clear:active { transform: scale(.96) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:has(> input#q) > .search-submit { min-width: 96px !important; height: 44px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:has(> input#q) > .search-submit { right: 8px !important; left: auto !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:has(> input#q) > .delfoto-trigger { right: 112px !important; left: auto !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6) #view .search:has(> input#q) > .voice-trigger { right: 162px !important; left: auto !important; }
+
+/* ============ 9.9.63: Lagerstatus ============ */
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .stock-line {
+  display: flex !important; align-items: center !important; gap: 8px !important; margin: 0 !important; padding: 0 !important;
+  font-size: 15px !important; line-height: 1.3 !important; font-weight: 600 !important; color: var(--ink, inherit) !important;
+}
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .stock-line i { width: 10px; height: 10px; border-radius: 50%; flex: none; background: #8a9499; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .stock-line b { font-weight: 800 !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .stock-line.s-in i { background: #34b233; box-shadow: 0 0 0 3px rgba(52,178,51,.22); }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .stock-line.s-ext i { background: #f0a020; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .stock-line.s-out { color: var(--muted, inherit) !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .stock-line.s-none { color: var(--muted, inherit) !important; font-weight: 400 !important; font-size: 14px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .stock-line.mini { font-size: 13px !important; margin-top: 2px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .stock-line.pd-stock { margin-top: 10px !important; }
+html body:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) #catalog-products > li .remote-main > .stock-line { order: 1 !important; grid-column: 1 / -1 !important; }

@@ -19,7 +19,9 @@ function uuid(){try{if(crypto.randomUUID)return crypto.randomUUID();}catch(e){}c
 const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||!!(root.Capacitor&&typeof root.Capacitor.isNativePlatform==='function'&&root.Capacitor.isNativePlatform())||/RorkassaApp/.test(navigator.userAgent);}catch(e){return false;}};
 
 /* ---------- Telleren ---------- */
-const T={queue:Array.isArray(rd(QKEY))?rd(QKEY).slice(-200):[],activeMs:0,visibleAt:doc.visibilityState==='visible'?Date.now():0,lastTouch:Date.now(),sending:false,stopped:!!rd(OFF),timer:null,lastView:'',pending:null,pendingT:null,lastSearch:''};
+/* 9.9.51: testnettlesere (automatisert) og lokale kopier telles ikke – ellers dukker utviklerens testmaskin opp som besøkende. */
+const TEST=(()=>{try{return navigator.webdriver===true||/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);}catch(e){return false;}})();
+const T={queue:Array.isArray(rd(QKEY))?rd(QKEY).slice(-200):[],activeMs:0,visibleAt:doc.visibilityState==='visible'?Date.now():0,lastTouch:Date.now(),sending:false,stopped:!!rd(OFF)||TEST,timer:null,lastView:'',pending:null,pendingT:null,lastSearch:''};
 function session(){
  const a=auth(),uid=a&&a.uid?a.uid():null;
  let s=rd(SKEY);const now=Date.now();
@@ -41,6 +43,8 @@ function push(kind,name,count){
 function schedule(ms){if(T.stopped)return;if(T.timer&&ms>=20000)return;clearTimeout(T.timer);T.timer=setTimeout(()=>{T.timer=null;send(false);},ms);}
 async function send(leaving){
  if(T.stopped||!on()||T.sending)return;
+ /* 9.9.52: ingenting sendes før personen har skrevet navnet sitt – da står det aldri «Gjest» uten navn */
+ {const a=auth();if(a&&typeof a.needName==='function'&&a.needName()){schedule(5000);return;}}
  if(T.pending&&leaving)flushSearch();
  addActive();
  const a=auth(),secs=Math.round(T.activeMs/1000);
@@ -61,7 +65,7 @@ async function send(leaving){
 }
 // Eieren (super admin) telles ikke – databasen svarer «self», og da slutter telleren på denne enheten.
 function stop(forever){T.stopped=true;T.queue=[];wr(QKEY,null);clearTimeout(T.timer);if(forever)wr(OFF,1);}
-function resume(){wr(OFF,null);T.stopped=false;}
+function resume(){if(TEST)return;wr(OFF,null);T.stopped=false;}
 
 // Søk: bare det endelige søket telles («kob», «kobb», «kobber» blir ett søk).
 function searchDone(q,count,kind){
@@ -117,7 +121,7 @@ addEventListener('pagehide',()=>{addActive();T.visibleAt=0;send(true);});
 addEventListener('online',()=>schedule(3000));
 setInterval(()=>{if(doc.visibilityState==='visible')send(false);},60e3);
 // Eieren telles ikke: gjelder bare så lenge eieren er logget inn på enheten.
-function checkSelf(){const a=auth(),u=a&&a.user?a.user():null;if(u&&u.role==='super_admin')stop(true);else if(rd(OFF)||T.stopped)resume();}
+function checkSelf(){if(TEST)return;const a=auth(),u=a&&a.user?a.user():null;if(u&&u.role==='super_admin')stop(true);else if(rd(OFF)||T.stopped)resume();}
 doc.addEventListener('rorkassa-auth',()=>{wr(SKEY,null);checkSelf();});
 // Første besøk i denne økten
 checkSelf();
@@ -212,7 +216,7 @@ function ipList(ips){
 function guestCard(g){
  const key='g:'+g.id,open=!!P.open[key],ips=g.ips||[],shared=ips.some(i=>i.others>0);
  return `<li class="ak-user${shared?' ak-warn':''}"><button class="ak-user-head" type="button" data-ak="user" data-id="${esc(key)}" aria-expanded="${open}">
-  <span><b>${esc(g.name||'Gjest')}</b> <span class="pill">Gjest</span>${shared?' <span class="pill ak-pill-warn">Delt IP</span>':''}<small>${ips.length?esc(ips[0].ip)+(ips[0].sted?' · '+esc(placeShort(ips[0].sted)):'')+(ips.length>1?' + '+(ips.length-1)+' til':''):'Ingen IP ennå'}</small></span>
+  <span><b>${esc(g.name||'Uten navn')}</b> <span class="pill">Uten konto</span>${shared?' <span class="pill ak-pill-warn">Delt IP</span>':''}<small>${ips.length?esc(ips[0].ip)+(ips[0].sted?' · '+esc(placeShort(ips[0].sted)):'')+(ips.length>1?' + '+(ips.length-1)+' til':''):'Ingen IP ennå'}</small></span>
   <span class="ak-user-num"><b>${nf(g.visits)}</b> besøk · ${timeTxt(g.minutes)}<small>sist ${esc(ago(g.last_seen))}</small></span></button>
   ${open?`<div class="ak-user-body">${g.created_at?`<p class="hint">Gjest siden ${esc(new Date(g.created_at).toLocaleDateString('nb-NO'))}</p>`:''}
    <h4>IP-adresser og sted (${ips.length})</h4>${ipList(ips)}
@@ -257,7 +261,7 @@ function monthHTML(){
   ${kpi('Nye folk',nf((m.new_users||[]).length),((m.new_users||[]).length===1?'ny bruker':'nye brukere')+' · '+nf(m.new_guests)+' nye gjester','fresh',null)}
  </div>
  ${m.best_day?`<p class="hint">Travleste dag: ${esc(new Date(m.best_day.day+'T12:00').toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'}))} med ${nf(m.best_day.visits)} besøk. Brukt ${nf(t.days)} av dagene i måneden.</p>`:''}
- <section><h3>Hvem som åpnet Rørkassa</h3>${ppl.length?`<div class="ak-scroll"><table class="ak-table ak-people"><thead><tr><th>Navn</th><th>Åpnet</th><th>Dager</th><th>Tid</th><th>Sted</th></tr></thead><tbody>${ppl.map(p=>`<tr><td><b>${esc(p.name)}</b> <span class="pill">${p.kind==='guest'?'Gjest':'Bruker'}</span>${p.email?`<small>${esc(p.email)}</small>`:''}</td><td>${nf(p.visits)} ${p.visits===1?'gang':'ganger'}</td><td>${nf(p.days)}</td><td>${timeTxt(p.minutes)}</td><td>${esc(placeShort(p.sted)||'–')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="hint">Ingen besøk denne måneden.</p>'}</section>
+ <section><h3>Hvem som åpnet Rørkassa</h3>${ppl.length?`<div class="ak-scroll"><table class="ak-table ak-people"><thead><tr><th>Navn</th><th>Åpnet</th><th>Dager</th><th>Tid</th><th>Sted</th></tr></thead><tbody>${ppl.map(p=>`<tr><td><b>${esc(p.name)}</b> <span class="pill">${p.kind==='guest'?'Uten konto':'Konto'}</span>${p.email?`<small>${esc(p.email)}</small>`:''}</td><td>${nf(p.visits)} ${p.visits===1?'gang':'ganger'}</td><td>${nf(p.days)}</td><td>${timeTxt(p.minutes)}</td><td>${esc(placeShort(p.sted)||'–')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="hint">Ingen besøk denne måneden.</p>'}</section>
  ${(m.new_users||[]).length?`<section><h3>Nye brukere</h3><ul class="ak-list">${m.new_users.map(u=>`<li><b>${esc(u.name)}</b><small>${esc(u.email||'')} · ${esc(dtt(u.at))}</small></li>`).join('')}</ul></section>`:''}
  <div class="ak-cols"><section><h3>Mest søkt</h3>${(m.searches||[]).length?bars(m.searches,r=>esc(r.name)):'<p class="hint">Ingen søk.</p>'}</section>
  <section><h3>Hva siden ble brukt til</h3>${uses.length?bars(uses,r=>esc(r.label)):'<p class="hint">Ingenting registrert.</p>'}</section></div>
@@ -294,7 +298,7 @@ function inner(){
  }else if(P.tab==='sok'){
   body=`<div class="ak-cols"><section><h3>Hva folk søker etter</h3>${(d.searches||[]).length?`<table class="ak-table"><thead><tr><th>Søk</th><th>Ganger</th><th>Personer</th><th>Uten treff</th></tr></thead><tbody>${d.searches.map(s=>`<tr><td>${esc(s.name)}${s.kind==='need'?' <small>(behov)</small>':''}</td><td>${nf(s.c)}</td><td>${nf(s.people)}</td><td>${s.zero?nf(s.zero):''}</td></tr>`).join('')}</tbody></table>`:'<p class="hint">Ingen søk ennå.</p>'}</section>
   <section><h3>Søk uten treff</h3><p class="hint">Deler folk ikke fant. Kanskje noe som bør legges til.</p>${(d.zero||[]).length?`<ul class="ak-list">${d.zero.map(z=>`<li><b>${esc(z.name)}</b><small>${nf(z.c)} ${z.c===1?'gang':'ganger'} · sist ${esc(ago(z.last))}</small></li>`).join('')}</ul>`:'<p class="hint">Ingen søk uten treff. Bra!</p>'}
-  <h3>Siste søk</h3>${(d.recent||[]).length?`<ul class="ak-list">${d.recent.map(r=>`<li><b>${esc(r.name)}</b><small>${esc(r.who)}${r.logged_in?'':' (gjest)'} · ${esc(ago(r.at))}${r.n!=null?' · '+nf(r.n)+' treff':''}</small></li>`).join('')}</ul>`:'<p class="hint">Ingen søk ennå.</p>'}</section></div>`;
+  <h3>Siste søk</h3>${(d.recent||[]).length?`<ul class="ak-list">${d.recent.map(r=>`<li><b>${esc(r.name)}</b><small>${esc(r.who)}${r.logged_in?'':' (uten konto)'} · ${esc(ago(r.at))}${r.n!=null?' · '+nf(r.n)+' treff':''}</small></li>`).join('')}</ul>`:'<p class="hint">Ingen søk ennå.</p>'}</section></div>`;
  }else if(P.tab==='brukere'){
   const same=d.same_ip||[];
   body=`<section><h3>Samme IP-adresse – brukere og gjester</h3>

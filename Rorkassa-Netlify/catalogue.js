@@ -33,7 +33,7 @@ function heidenreichResult(data){
  const items=r.hits.flatMap(h=>{
   const id=nrf(h.partNo),link=url('/produkt/'+text(h.slug||h.uniqueUrl,350).replace(/^\/+/,''),'heidenreich');
   if(!id||!link||!text(h.name)||h.isHidden||h.isExpired)return [];
-  return [{key:'heidenreich:'+id,source:'heidenreich',kilde:'Heidenreich',nrf:id,artnr:id,navn:text(h.name),brand:text(h.brand,100),brandLogo:url(h.brandLogoUrl||h.brandLogo,'heidenreich',true),category:text((h.category?.lvl0||[]).join(' · ')),url:link,image:url(h.image,'heidenreich',true),images:[h.image,h.images],enhet:unit(h.unit),variantCount:1,attributes:[],rawId:text(h.objectID||h.partNo,100)}];
+  return [{key:'heidenreich:'+id,source:'heidenreich',kilde:'Heidenreich',nrf:id,artnr:id,navn:text(h.name),brand:text(h.brand,100),brandLogo:url(h.brandLogoUrl||h.brandLogo,'heidenreich',true),category:text((h.category?.lvl0||[]).join(' · ')),url:link,image:url(h.image,'heidenreich',true),images:[h.image,h.images],enhet:unit(h.unit),variantCount:1,attributes:[],rawId:text(h.objectID||h.partNo,100),stock:h.inStock===true?{state:'in'}:h.inExternalStock===true?{state:'ext'}:h.inStock===false?{state:'out'}:null}];
  });
  return {items,total:Math.max(0,Number(r.nbHits)||0),pages:Math.max(0,Number(r.nbPages)||0),page:Number(r.page)||0,pageSize:Number(r.hitsPerPage)||60,facets:r.facets||{},raw:r.hits.map(h=>({id:text(h.objectID||h.partNo,100),...Object.fromEntries(['brand','manufacturerName','series'].map(k=>[k,h[k]])),category:h.category})),secondary:false};
 }
@@ -46,11 +46,33 @@ function ahlsellResult(data){
  });
  return {items,total:Math.max(0,Number(data.productCount)||0),page:Number(data.currentPage)||1,rawCount:data.productCards.length,secondary:!!data.hasSecondarySearchResults};
 }
+/* 9.9.63: lagerstatus hos Brødrene Dahl. Søket gir en «nøkkel» per vare; selve tallet hentes samlet etterpå. */
+function dahlStockCtx(p){try{const c=p&&p.centralStock&&p.centralStock.context;return c&&typeof c==='object'&&c.variationCode?c:null;}catch(e){return null;}}
+const DAHL_STOCK_TYPE='Avensia.Common.Stock.CentralStockDetailsViewModel,Avensia.Common';
+const sortKeys=o=>{if(Array.isArray(o))return o.map(sortKeys);if(o&&typeof o==='object'){const r={};for(const k of Object.keys(o).sort())r[k]=sortKeys(o[k]);return r;}return o;};
+function dahlStockFact(x){
+ if(!x||typeof x!=='object'||x.isFailed)return null;
+ const q=Number(x.quantity)||0,seg=text(x.segmentedQuantity,20),lvl=text(x.stockLevel,20).toLowerCase(),exp=text(x.expectedInStockDate,40);
+ if(seg&&seg!=='0')return {state:'in',count:seg};
+ if(q>0)return {state:'in',count:String(Math.round(q))};
+ if(lvl==='high'||lvl==='medium'||lvl==='low')return {state:'in'};
+ if(exp){const d=new Date(exp);if(!isNaN(d))return {state:'out',back:d.toISOString().slice(0,10)};}
+ return {state:'out'};
+}
+async function dahlStock(items,signal,fetcher){
+ const list=(items||[]).filter(v=>v&&v.source==='dahl'&&v.stockCtx).slice(0,30);
+ if(!list.length)return new Map();
+ const parts=list.map((v,i)=>'{'+(i===0?'t:"'+DAHL_STOCK_TYPE+'",':'')+'c:'+JSON.stringify(sortKeys(v.stockCtx))+'}');
+ const data=await fetchData({path:'/_catalog/dahl-stock',init:{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify('['+parts.join(',')+']')}},signal,fetcher);
+ const out=new Map();if(!Array.isArray(data))return out;
+ list.forEach((v,i)=>{const f=dahlStockFact(data[i]);if(f)out.set(v.key,f);});
+ return out;
+}
 function dahlItem(p){
  const id=nrf(p?.nrfNumberM3C),link=url(p?.url||p?.canonicalUrl,'dahl');if(!id||!link||!text(p.displayName))return null;
  const attributes=Object.entries(p.variantSelectorSpecification||{}).map(([name,value])=>({name:text(name),value:text(value),unit:''}));
  let image=url(p.images?.[0]?.url,'dahl',true);if(image&&new URL(image).hostname==='media.bluestonepim.com'){const u=new URL(image);u.searchParams.set('w','400');image=u.href;}
- return {key:'dahl:'+id,source:'dahl',kilde:'Brødrene Dahl',nrf:id,artnr:text(p.itemNumber||p.sgdnId,80),navn:text(p.displayName),brand:text(p.brandName,100),brandLogo:url(p.brandLogoUrl,'dahl',true),category:'',url:link,image,images:(p.images||[]).filter(v=>!v.isVideoContent),enhet:unit(p.units?.sales?.name||p.units?.base?.name||p.unit),variantCount:1,attributes};
+ return {key:'dahl:'+id,source:'dahl',kilde:'Brødrene Dahl',nrf:id,artnr:text(p.itemNumber||p.sgdnId,80),navn:text(p.displayName),brand:text(p.brandName,100),brandLogo:url(p.brandLogoUrl,'dahl',true),category:'',url:link,image,images:(p.images||[]).filter(v=>!v.isVideoContent),enhet:unit(p.units?.sales?.name||p.units?.base?.name||p.unit),variantCount:1,attributes,stockCtx:dahlStockCtx(p)};
 }
 function dahlResult(data,previousTotal=0){
  const rows=Array.isArray(data)?data:Array.isArray(data?.products)?data.products:data?.nrfNumberM3C?[data]:null;
@@ -216,5 +238,5 @@ async function searchAll(source,query,filters,signal,onBatch,fetcher){
  }
  return {total,processed,count:seen.size,secondary,incomplete,variantErrors,batches};
 }
-root.RorkassaCatalogue={SOURCES,text,nrf,unit,url,norm,dimensionMatch,heidenreichResult,ahlsellResult,dahlResult,ahlsellVariants,compiledQuery,requestSpec,fetchData,searchAll,variants,clearResponseCache};
+root.RorkassaCatalogue={dahlStock,dahlStockFact,SOURCES,text,nrf,unit,url,norm,dimensionMatch,heidenreichResult,ahlsellResult,dahlResult,ahlsellVariants,compiledQuery,requestSpec,fetchData,searchAll,variants,clearResponseCache};
 })(globalThis);

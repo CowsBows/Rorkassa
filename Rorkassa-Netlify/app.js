@@ -217,7 +217,7 @@ function itemHTML(v){
   return `<li class="item">
     <div class="item-main">
       <div class="item-name">${esc(v.navn||'Uten beskrivelse')}</div>
-      <div class="item-meta">${v.nrf?`<button class="nrf" data-act="copy-nrf" data-v="${esc(v.nrf)}" aria-label="Kopier NRF ${esc(v.nrf)}">NRF ${esc(v.nrf)}</button>`:''}${v.kilde?`<span class="tag">${esc(v.kilde)}</span>`:''}<span>${esc(v.enhet||'stk')}</span>${num(v.pris)?`<span>${kr(num(v.pris))}</span>`:''}</div>
+      <div class="item-meta">${v.nrf?`<button class="nrf nrf-tag" data-act="copy-nrf" data-v="${esc(v.nrf)}" aria-label="NRF-nummer ${esc(v.nrf)}. Trykk for å kopiere.">${nrfTagInner(v.nrf)}</button>`:''}${v.kilde?`<span class="tag">${esc(v.kilde)}</span>`:''}<span>${esc(v.enhet||'stk')}</span>${num(v.pris)?`<span>${kr(num(v.pris))}</span>`:''}</div>
     </div>
     <div class="item-act"><button class="btn sm" data-act="item-edit" data-id="${v.id}">Endre</button><button class="btn sm primary" data-act="item-add" data-id="${v.id}" aria-label="Legg ${esc(v.navn)} i jobb">+ Jobb</button></div>
   </li>`;
@@ -347,8 +347,10 @@ function doImport(){
     if(ex){if(it.navn)ex.navn=it.navn;if(it.enhet)ex.enhet=it.enhet;if(it.pris)ex.pris=it.pris;if(kilde||it.kilde)ex.kilde=kilde||it.kilde;upd++;}
     else{const v={id:newId(),nrf:it.nrf,navn:it.navn,enhet:it.enhet||'stk',kilde:kilde||it.kilde||'',pris:it.pris||''};S.varer.push(v);if(v.nrf)by.set(v.nrf,v);add++;}
   }
-  S.imp=null;save('varer');render();
-  toast(`${add} nye varer${upd?`, ${upd} oppdatert`:''}`);
+  S.imp=null;save('varer');
+  const aj=S.jobs[S.activeJob];const filled=aj?fillPrices(aj):0;
+  render();
+  toast(`${add} nye varer${upd?`, ${upd} oppdatert`:''}${filled?` · ${filled} innpris fylt i jobben`:''}`);
 }
 
 /* ---------- Jobber ---------- */
@@ -376,9 +378,29 @@ function addToJob(j,v){
   const ex=j.lines.find(l=>(v.nrf&&l.nrf===v.nrf)||(!v.nrf&&l.navn===v.navn&&!l.nrf));
   let n=1;
   if(ex){n=(num(ex.ant)||0)+1;ex.ant=toField(n);}
-  else j.lines.push({id:newId(),nrf:v.nrf||'',navn:v.navn||'',ant:'1',enhet:v.enhet||'stk',innpris:v.pris||'',paslag:S.settings.paslag||''});
+  else j.lines.push({id:newId(),nrf:v.nrf||'',navn:v.navn||'',ant:'1',enhet:v.enhet||'stk',innpris:v.pris||priceFor(v.nrf)||'',paslag:S.settings.paslag||''});
   touch(j);save(j.id);
   return{n,unit:(ex||v).enhet||'stk'};
+}
+/* ---------- Prisminne: din egen innpris huskes per NRF i Mine varer ----------
+   Dine egne tall. Ingenting hentes fra andres systemer. Grossistens offisielle
+   pris-API kan kobles på senere som en egen serverfunksjon. */
+const cleanNrf=v=>String(v||'').replace(/\s/g,'');
+function priceFor(nrf){nrf=cleanNrf(nrf);if(!nrf)return'';const v=S.varer.find(x=>x.nrf===nrf);return v&&v.pris?v.pris:'';}
+function rememberPrice(nrf,pris,extra){
+  nrf=cleanNrf(nrf);pris=String(pris==null?'':pris).trim();
+  if(!nrf||!pris)return;
+  let v=S.varer.find(x=>x.nrf===nrf);
+  if(v){if(v.pris===pris)return;v.pris=pris;if(extra&&extra.enhet&&!v.enhet)v.enhet=extra.enhet;if(extra&&extra.kilde&&!v.kilde)v.kilde=extra.kilde;}
+  else{v={id:newId(),nrf,navn:(extra&&extra.navn)||'',enhet:(extra&&extra.enhet)||'stk',kilde:(extra&&extra.kilde)||'',pris};S.varer.push(v);}
+  save('varer');
+}
+/* Fyll tomme innpriser i en jobb fra prisminnet. Returnerer antall fylt. */
+function fillPrices(j){
+  if(!j||!Array.isArray(j.lines))return 0;let n=0;
+  for(const l of j.lines){if(l.nrf&&!String(l.innpris||'').trim()){const p=priceFor(l.nrf);if(p){l.innpris=p;n++;}}}
+  if(n){touch(j);save(j.id);}
+  return n;
 }
 function viewJobber(){
   if(S.editId&&S.jobs[S.editId])return viewJob(S.jobs[S.editId]);
@@ -630,7 +652,7 @@ function render(){
   if(S.view==='kalk')(COMPUTE[S.calc.tab]||COMPUTE.fall)();
   $$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===S.view?'page':'false'));
 }
-function go(view){S.view=view;S.confirm=null;render();window.scrollTo(0,0);}
+function go(view){S.view=view;S.confirm=null;render();window.scrollTo(0,0);saveUI();}
 function fromHash(){const h=location.hash.slice(1);go(VIEWS.includes(h)?h:'sok');}
 window.addEventListener('hashchange',fromHash);
 document.addEventListener('focusout',()=>{if(S.renderPending)setTimeout(()=>{if(S.renderPending&&!isTyping())render();},200);});
@@ -651,7 +673,10 @@ view.addEventListener('input',e=>{
   if(t.dataset.s){S.settings[t.dataset.s]=t.value;save('settings');return;}
   const j=S.jobs[S.editId];if(!j)return;
   if(t.dataset.j){j[t.dataset.j]=t.value;touch(j);save(j.id);updateTotals();return;}
-  if(t.dataset.l){const li=t.closest('[data-line]');const l=li&&j.lines.find(x=>x.id===li.dataset.line);if(!l)return;l[t.dataset.l]=t.value;touch(j);save(j.id);updateTotals();}
+  if(t.dataset.l){const li=t.closest('[data-line]');const l=li&&j.lines.find(x=>x.id===li.dataset.line);if(!l)return;l[t.dataset.l]=t.value;
+    if(t.dataset.l==='innpris'&&l.nrf)rememberPrice(l.nrf,t.value,{navn:l.navn,enhet:l.enhet});
+    if(t.dataset.l==='nrf'&&!String(l.innpris||'').trim()){const p=priceFor(t.value);if(p){l.innpris=p;const pe=li.querySelector('[data-l="innpris"]');if(pe)pe.value=p;}}
+    touch(j);save(j.id);updateTotals();}
 });
 view.addEventListener('change',e=>{if(e.target.id==='imp-file'&&e.target.files&&e.target.files[0])readImportFile(e.target.files[0]);});
 view.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='q'&&(e.target.tagName!=='TEXTAREA'||e.ctrlKey||e.metaKey)){e.preventDefault();if(S.q.trim().length>=2){clearTimeout(searchTimer);runSearch(S.q.trim());e.target.blur();if(S.renderPending)render();$('#remote')?.scrollIntoView({behavior:'smooth',block:'start'});}else e.target.blur();}});
@@ -773,8 +798,8 @@ lsWrite=function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;
 setSync=function(s){const el=$('#sync');if(!el)return;const t={local:'Lagres på enheten','local-saved':'Lagret på enheten',saving:'Lagrer …',error:'Lagring utilgjengelig'};el.dataset.s=s;el.textContent=t[s]||t.local;};
 saveLocalNow=function(){const ok=lsWrite(LS,{settings:S.settings,varer:S.varer,jobs:S.jobs});setSync(ok?'local-saved':'error');if(!ok&&!storageWarned){storageWarned=true;toast('Kunne ikke lagre på enheten. Ta en sikkerhetskopi under Innstillinger.');}return ok;};
 save=function(){setSync('saving');saveLocalSoon();};
-saveUI=function(){clearTimeout(uiT);uiT=setTimeout(()=>lsWrite(LSUI,{activeJob:S.activeJob,calc:S.calc,onlyFav:S.onlyFav,sort:S.sort}),250);};
-function flushDevice(){clearTimeout(lsT);clearTimeout(uiT);saveLocalNow();lsWrite(LSUI,{activeJob:S.activeJob,calc:S.calc,onlyFav:S.onlyFav,sort:S.sort});}
+saveUI=function(){clearTimeout(uiT);uiT=setTimeout(()=>lsWrite(LSUI,{activeJob:S.activeJob,calc:S.calc,onlyFav:S.onlyFav,sort:S.sort,view:S.view,editId:S.editId||''}),250);};
+function flushDevice(){clearTimeout(lsT);clearTimeout(uiT);saveLocalNow();lsWrite(LSUI,{activeJob:S.activeJob,calc:S.calc,onlyFav:S.onlyFav,sort:S.sort,view:S.view,editId:S.editId||''});}
 window.addEventListener('pagehide',flushDevice);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushDevice();});
 function applyTheme(theme,persist=true){S.theme=theme;const dark=theme==='dark'||(theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';if(persist){try{localStorage.setItem('rorkassa.theme.v1',theme);}catch(e){}}const b=$('#theme-toggle');if(b){b.innerHTML=icon(dark?'sun':'moon');b.setAttribute('aria-label',dark?'Bytt til lys visning':'Bytt til mørk visning');b.title=dark?'Lys visning':'Mørk visning';}}
@@ -946,6 +971,15 @@ const beforeCatalogueSettings=viewOppsett;
 viewOppsett=function(){return beforeCatalogueSettings().replace('Direktesøket henter offentlige produktopplysninger fra Heidenreich. Hvert treff har lenke til kilden. Sortiment og resultater kan endres.','Søket henter offentlige produktopplysninger fra Heidenreich, Ahlsell, Brødrene Dahl, Kruge, Armatec og ABK-Qviller, samt modeller fra Tycos produktregister. Treff hentes fortløpende, og hver del lenker til riktig kilde. Kruge, Armatec og Ahlsell har valg av varianter i listen. Tycos register oppgir ikke norske NRF-numre eller dimensjonsvarianter.').replace('Priser og din avtale hos grossisten hentes ikke. Legg inn innpris selv når du lager tilbud.','NRF, leverandørens varenummer og produktserier holdes atskilt. Bare et uttrykkelig NRF-felt brukes som NRF. Priser og kundeavtaler hentes ikke. Legg inn innpris når du lager tilbud.');};
 function sourceStatusHTML(){return `<div class="catalog-sources">${SOURCE_KEYS.map(k=>{const p=Fed.sources[k],selected=FF.supplier==='all'||FF.supplier===k;const status={idle:'Klar',loading:'Henter …',done:'Ferdig',error:'Ikke tilgjengelig',partial:'Delvis',paused:'Stoppet',skipped:'Ikke valgt'}[p.status]||'Klar';return `<button class="catalog-source ${selected?'chosen':''} ${p.status}" data-act="select-supplier" data-v="${k}" aria-pressed="${FF.supplier===k}"><span class="catalog-source-name">${catalogLogo(k,'supplier')}${Catalogue.SOURCES[k].name}</span><span class="catalog-source-status">${p.loaded?fmtA(p.loaded)+' deler · ':''}${status}</span></button>`;}).join('')}</div>`;}
 function isLoading(){return SOURCE_KEYS.some(k=>Fed.sources[k].status==='loading');}
+/* 9.9.44: «Relevans» betyr nå at de delene som passer søket best, kommer først – uansett grossist */
+const visibleBeforeRank=visibleItems;const RankCache={sig:'',list:null};
+visibleItems=function(){
+ const list=visibleBeforeRank();const K=globalThis.RorkassaSok;
+ if(!K||FF.sort!=='relevance'||!Fed.query||Fed.query.trim().length<2)return list;
+ const sig=Fed.query+'|'+Fed.items.size+'|'+list.length+'|'+FF.supplier+'|'+FF.onlyNRF;
+ if(RankCache.sig===sig&&RankCache.list&&RankCache.list.length===list.length)return RankCache.list.slice();
+ const ranked=K.rank(Fed.query,list);RankCache.sig=sig;RankCache.list=ranked;return ranked.slice();
+};
 function activeSources(){return FF.supplier==='all'?SOURCE_KEYS:[FF.supplier];}
 function visibleItems(){let values=[...Fed.items.values()].filter(v=>(FF.supplier==='all'||v.source===FF.supplier)&&(!FF.onlyNRF||!!v.nrf));if(FF.sort==='name')values.sort((a,b)=>a.navn.localeCompare(b.navn,'nb'));else if(FF.sort==='nrf')values.sort((a,b)=>(a.nrf||'zz').localeCompare(b.nrf||'zz','nb',{numeric:true}));else if(FF.sort==='supplier')values.sort((a,b)=>a.kilde.localeCompare(b.kilde,'nb')||a.navn.localeCompare(b.navn,'nb'));else if(FF.sort==='brand')values.sort((a,b)=>(a.brand||'øøø').localeCompare(b.brand||'øøø','nb')||a.navn.localeCompare(b.navn,'nb'));else if(FF.supplier==='all'){const groups=SOURCE_KEYS.map(k=>values.filter(v=>v.source===k)),lead=[];for(let i=0;i<12;i++)for(const g of groups)if(g[i])lead.push(g[i]);const keys=new Set(lead.map(v=>v.key));values=lead.concat(values.filter(v=>!keys.has(v.key)));}return values;}
 function progressHTML(){
@@ -1200,7 +1234,7 @@ function enqueuePhoto(item){
  state.queued=true;state.status='loading';PhotoUI.queue.push({item,state,generation:PhotoUI.generation});drainPhotos();
 }
 function drainPhotos(){
- while(PhotoUI.active<2&&PhotoUI.queue.length){
+ while(PhotoUI.active<4&&PhotoUI.queue.length){
   const job=PhotoUI.queue.shift();if(job.generation!==PhotoUI.generation)continue;
   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),9000);PhotoUI.controllers.add(ctl);PhotoUI.active++;
   Catalogue.productImages(job.item,ctl.signal).then(images=>{
@@ -1217,7 +1251,7 @@ function observeProductPhotos(outer){
  if(!('IntersectionObserver' in window)){for(const el of [...outer.querySelectorAll('[data-photo-pending]')].slice(0,8)){const item=record(el.dataset.photoPending);if(item)enqueuePhoto(item);}return;}
  if(!PhotoUI.observer)PhotoUI.observer=new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting){PhotoUI.observer.unobserve(entry.target);const item=record(entry.target.dataset.photoPending);if(item)enqueuePhoto(item);}
- },{rootMargin:'240px 0px'});
+ },{rootMargin:'900px 0px'});
  for(const el of outer.querySelectorAll('[data-photo-pending]'))if(!PhotoUI.observed.has(el)){PhotoUI.observed.add(el);PhotoUI.observer.observe(el);}
 }
 document.addEventListener('error',event=>{
@@ -1235,7 +1269,7 @@ enhancedAction=function(act,button){
  }
  if(act==='catalog-image'){
   const item=record(button.dataset.key);if(!item)return true;const state=photoState(item);if(!state.src)return true;
-  const dialog=$('#product-image-dialog');$('#product-image-title').textContent=item.navn;$('#product-image-large').src=state.src;$('#product-image-large').alt=item.navn;$('#product-image-source').textContent='Produktbilde fra '+item.kilde+'. Bildet kan vise produktserien.';$('#product-image-link').href=item.url;$('#product-image-error').hidden=true;dialog.showModal();return true;
+  const dialog=$('#product-image-dialog');$('#product-image-title').textContent=item.navn;$('#product-image-large').src=imgAt(state.src,1200);$('#product-image-large').alt=item.navn;$('#product-image-source').textContent='Produktbilde fra '+item.kilde+'. Bildet kan vise produktserien.';$('#product-image-link').href=item.url;$('#product-image-error').hidden=true;dialog.showModal();return true;
  }
  if(act==='close-product-image'){$('#product-image-dialog').close();return true;}
  return actionsBeforePhotos(act,button);
@@ -2071,6 +2105,7 @@ if(NoteMod){
   search:q=>searchFor(q,true),
   jobs:()=>sortedJobs().map(j=>({id:j.id,title:jobTitle(j)})),
   activeJob:()=>S.jobs[S.activeJob]?S.activeJob:'',
+  suggest(q){q=String(q||'').trim().toLowerCase();if(q.length<2)return [];const out=[],seen=new Set();for(const v of S.varer){const name=String(v.navn||'').trim();if(!name)continue;const key=name.toLowerCase();if(seen.has(key))continue;if(key.includes(q)||String(v.nrf||'').includes(q)){seen.add(key);out.push(name);if(out.length>=6)break;}}return out;},
   addLines(jobId,title,lines){
    let j=S.jobs[jobId];
    if(!j){j=newJob({title:String(title||'').slice(0,120)});S.jobs[j.id]=j;}
@@ -2093,7 +2128,7 @@ if(NoteMod){
  viewOppsett=function(){const n=NoteMod.count();return settingsBeforeNotes().replace(/(<small>\d+ deler · \d+ jobber[^<]*)<\/small>/,`$1 · ${n} ${n===1?'notat':'notater'}</small>`).replace('Jobber, deler, timer og innstillinger lagres automatisk','Jobber, deler, timer, notater og innstillinger lagres automatisk');};
  const actionsBeforeNotes=enhancedAction;
  enhancedAction=function(act,b){
-  if(act==='backup-export'){flushDevice();downloadFile('Rorkassa-sikkerhetskopi-'+today()+'.json',JSON.stringify({app:'rorkassa',version:2,createdAt:new Date().toISOString(),data:{settings:S.settings,varer:S.varer,jobs:S.jobs,timeforing:TimeMod?TimeMod.exportData():undefined,notater:NoteMod.exportData()}},null,2),'application/json').then(()=>toast('Sikkerhetskopien er lastet ned'));return true;}
+  if(act==='backup-export'){flushDevice();(async()=>{let nd;try{nd=await NoteMod.exportData();}catch(e){nd={notes:[]};}try{await downloadFile('Rorkassa-sikkerhetskopi-'+today()+'.json',JSON.stringify({app:'rorkassa',version:2,createdAt:new Date().toISOString(),data:{settings:S.settings,varer:S.varer,jobs:S.jobs,timeforing:TimeMod?TimeMod.exportData():undefined,notater:nd}}),'application/json');toast('Sikkerhetskopien er lastet ned');}catch(e){}})();return true;}
   return actionsBeforeNotes(act,b);
  };
  const readBackupBeforeNotes=readBackup;
@@ -2373,6 +2408,8 @@ if(globalThis.RorkassaNews){
   if(f){l.image=f.src;l.imgFor=lineKey(l);if(!l.url&&f.url)l.url=f.url;if(!l.source&&f.source)l.source=f.source;if(jid)imgDirty.add(jid);return f.src;}
   return '';
  }
+ /* Bestillingssiden (bestilling.js) viser de samme bildene */
+ window.RorkassaLineImage=(l,jid)=>lineImage(l,jid);window.RorkassaFindImages=j=>queueLookups(j);
  const imgTag=(src,alt)=>`<img src="${esc(src)}" alt="${esc(alt||'')}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
 
  /* Hent bilde for linjer med NRF som ikke har bilde ennå (f.eks. skrevet inn for hånd). */
@@ -2917,6 +2954,8 @@ ${gs.map(g=>`<h2>${esc(g.name)} <small>${KIND_LABEL[g.kind]} · ${g.lines.length
   const solid=(top.match(/#[0-9a-f]{6}/i)||[])[0]||cs.getPropertyValue('--bg').trim();if(solid)m.content=solid;
  }
  window.RorkassaTema={apply:t=>applyTema(t,true),current:()=>document.documentElement.dataset.tema||'dypt'};
+/* Bestillingsknappen (bestilling.js) leser og endrer jobbene gjennom denne */
+window.RorkassaOrder={group:l=>lineGroup(l),kr:n=>kr(n),image:(l,jid)=>{try{return (window.RorkassaLineImage||(()=>''))(l,jid);}catch(e){return '';}},findImages:j=>{try{(window.RorkassaFindImages||(()=>{}))(j);}catch(e){}},fillPrices:j=>fillPrices(j),rememberPrice:(nrf,pris,x)=>rememberPrice(nrf,pris,x),priceFor:nrf=>priceFor(nrf),state:()=>S,jobs:()=>sortedJobs(),num:v=>num(v),field:n=>toField(n),touch:j=>touch(j),save:id=>save(id),saveUI:()=>saveUI(),orderText:j=>orderText(j),copy:(t,ok)=>copyText(t,ok),go:v=>go(v),render:()=>render(),toast:m=>toast(m)};
 function applyTema(t,persist=true){
   if(!TEMA.some(x=>x[0]===t))t='dypt';
   document.documentElement.dataset.tema=t;
@@ -4090,8 +4129,8 @@ function stangText(l){
    if(gone.has(id))continue;
    const r=el.getBoundingClientRect();if(r.bottom<-1600||r.top>vh+1600)continue;
    if(el.matches('li[data-line]')&&gone.size){el.classList.add('row-new');setTimeout(()=>el.classList.remove('row-new'),1000);continue;}
-   if(i>13)continue;
-   const d=i++*34;rowAnim.set(id,now+d);rowIn(el,d);
+   if(i>7)continue;
+   const d=i++*40;rowAnim.set(id,now+d);rowIn(el,d);
   }
  });
  const rowAnim=new Map();
@@ -4839,7 +4878,7 @@ function cabin(JW,hero){
   return t.innerHTML;
  };
  document.addEventListener('click',e=>{
-  const b=e.target.closest&&e.target.closest('[data-src]');if(!b)return;e.preventDefault();
+  const b=e.target.closest&&e.target.closest('.src-chip[data-src]');if(!b)return;e.preventDefault();
   const k=b.dataset.src;
   if(k==='all')picked=[];else{picked=picked.includes(k)?picked.filter(x=>x!==k):[...picked,k];if(picked.length===QUICK.length&&!SOURCE_KEYS.some(x=>!QUICK.find(q=>q[0]===x)))picked=[];}
   try{localStorage.setItem(SRC_KEY,JSON.stringify(picked));}catch(err){}
@@ -5318,6 +5357,584 @@ if(SporMod){
  }
 }
 
+/* ---------- 9.9.48: sørg for at nye stilark og skript er lastet, selv om telefonen har en gammel index.html ---------- */
+{
+ const V='63';
+ const css=['lynsok.css','produkt.css','stille.css','fullbredde.css','kort.css','proff.css'];
+ const has=f=>[...document.querySelectorAll('link[rel=stylesheet],script[src]')].some(e=>(e.getAttribute('href')||e.getAttribute('src')||'').split('?')[0].replace(/^\.?\//,'')===f);
+ for(const f of css)if(!has(f)){const l=document.createElement('link');l.rel='stylesheet';l.href=f+'?v='+V;document.head.append(l);}
+ for(const f of ['sokeord.js','sokemotor.js','produkt-data.js'])if(!has(f)){const sc=document.createElement('script');sc.src=f+'?v='+V;sc.async=false;document.head.append(sc);}
+}
+
+/* ---------- Versjon 9.9.43: lynsøk – deler rett under søkefeltet mens du skriver ----------
+   Hvert tastetrykk viser treff med en gang: først fra Mine varer og delebanken på telefonen,
+   så fylles lista med svar fra grossistene etter hvert som de kommer. */
+{
+ const MAXN=6;let raf=0,dismissed=false;
+ const safeImg=u=>/^https:\/\//i.test(String(u||''))?String(u):'';
+ const same=(a,b)=>String(a||'').trim().toLocaleLowerCase('nb')===String(b||'').trim().toLocaleLowerCase('nb');
+ const bankItems=new Map();globalThis.__rkBank=bankItems;
+ function liveOn(){return S.view==='sok'&&NL.mode!=='needs'&&!NL.active;}
+ function box(){
+  const q=$('#q');if(!q||q.tagName!=='INPUT')return null;
+  const s=q.closest('.search');if(!s)return null;
+  let b=$('#live-hits');
+  if(!b||b.previousElementSibling!==s){b?.remove();b=document.createElement('div');b.id='live-hits';b.className='live-hits';b.hidden=true;s.after(b);}
+  return b;
+ }
+ function gather(q){
+  const src=activeSources(),seen=new Set(),out=[];
+  const take=(v,kind)=>{
+   if(!v||out.length>=MAXN)return;
+   const k=v.nrf?'nrf:'+v.nrf:(v.key||v.id);if(seen.has(k))return;
+   if(kind==='cat'&&v.source&&!src.includes(v.source))return;
+   if(kind==='cat'&&FF.onlyNRF&&!v.nrf)return;
+   seen.add(k);out.push({kind,v});
+  };
+  try{for(const v of searchVarer(q).slice(0,2))take(v,'mine');}catch(e){}
+  if(same(Fed.query,q)&&Fed.items.size){try{for(const v of visibleItems()){take(v,'cat');if(out.length>=MAXN)break;}}catch(e){}}
+  const D=Catalogue.delebank;
+  if(D&&out.length<MAXN){for(const v of D.find(null,q,24)){bankItems.set(v.key,v);take(v,'cat');}}
+  return out;
+ }
+ function rowHTML({kind,v}){
+  const img=imgAt(safeImg(v.image||(Array.isArray(v.images)&&v.images[0])),200);
+  const pic=`<span class="lh-img">${img?`<img src="${esc(img)}" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:icon('box')}</span>`;
+  const sub=kind==='mine'?'Mine varer':(v.kilde||'');
+  const num=v.nrf?`<button class="lh-nrf nrf-tag" data-act="copy-nrf" data-v="${esc(v.nrf)}" aria-label="NRF-nummer ${esc(v.nrf)}. Trykk for å kopiere.">${nrfTagInner(v.nrf)}</button>`:(v.artnr?`<span class="lh-sub">Varenr. ${esc(v.artnr)}</span>`:'');
+  const add=kind==='mine'
+   ?`<button class="btn sm primary lh-add" data-act="item-add" data-id="${esc(v.id)}" aria-label="Legg ${esc(v.navn)} i jobb">+ Jobb</button>`
+   :(needsVariant(v)
+    ?`<button class="btn sm lh-add" data-act="live-go" data-key="${esc(v.key)}">Velg</button>`
+    :`<button class="btn sm primary lh-add" data-act="live-add" data-key="${esc(v.key)}" aria-label="Legg ${esc(v.navn)} i jobb">+ Jobb</button>`);
+  const name=kind==='mine'?`<span class="lh-name">${esc(v.navn||v.nrf||'')}</span>`:`<button type="button" class="lh-name" data-act="product-open" data-key="${esc(v.key)}">${esc(v.navn||v.nrf||'')}</button>`;
+  let facts='';try{const F=globalThis.RorkassaFacts;if(F)facts=F.html(v,'mini');}catch(e){}
+  const sk=kind==='mine'?'':srcKeyOf(v);
+  const subHTML=sk?`<span class="src-tag" data-gr="${sk}">${esc(srcNameOf(v))}</span>`:`<span class="lh-sub">${esc(sub)}</span>`;
+  const brandHTML=v.brand?`<span class="brand-tag"><i>Merke</i> <b>${esc(v.brand)}</b></span>`:'';
+  const stk=kind==='mine'?'':stockLineHTML(v,'mini');
+  return `<li class="lh-row"${sk?` data-gr="${sk}"`:''}>${pic}<div class="lh-main">${name}${facts}${stk}<span class="lh-line">${subHTML}${brandHTML}${num}</span></div>${add}</li>`;
+ }
+ function paintLive(){
+  raf=0;const b=box();if(!b)return;
+  const q=S.q.trim();
+  if(!liveOn()||q.length<2||dismissed){b.hidden=true;b.innerHTML='';return;}
+  const rows=gather(q),loading=isLoading()||!same(Fed.query,q);
+  if(!rows.length){
+   b.hidden=false;
+   b.innerHTML=`<p class="lh-wait" role="status">${loading?`<span class="lh-dot"></span>Henter deler for «${esc(q)}» …`:`Ingen treff for «${esc(q)}».`}</p>`;
+   return;
+  }
+  const total=same(Fed.query,q)?Fed.items.size:0;
+  b.hidden=false;
+  b.innerHTML=`<ul class="lh-list" aria-label="Raske treff">${rows.map(rowHTML).join('')}</ul><button type="button" class="lh-all" data-act="live-all">${loading?'<span class="lh-dot"></span>Henter flere …':`Se alle${total>rows.length?' '+total:''} treff`} ↓</button>`;
+ }
+ function schedule(){if(!raf)raf=requestAnimationFrame(paintLive);}
+ /* Tegn med en gang på hvert tastetrykk – før søket mot grossistene starter */
+ view.addEventListener('input',e=>{if(e.target.id==='q'){dismissed=false;const D=Catalogue.delebank;if(D)D.load();schedule();}});
+ view.addEventListener('focusin',e=>{if(e.target.id==='q'){if(Catalogue.delebank)Catalogue.delebank.load();}});
+ view.addEventListener('keydown',e=>{if((e.key==='Escape'||e.key==='Enter')&&e.target.id==='q'){dismissed=true;const b=$('#live-hits');if(b)b.hidden=true;}},true);
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.search-submit,[data-act="search-submit"],.search button[type="submit"]')){dismissed=true;const b=$('#live-hits');if(b)b.hidden=true;}},true);
+ const paintBeforeLive=paintRemote;
+ paintRemote=function(){const r=paintBeforeLive.apply(this,arguments);schedule();return r;};
+ const renderBeforeLive=render;
+ render=function(){const r=renderBeforeLive.apply(this,arguments);schedule();return r;};
+ /* Kortere ventetid før grossistene spørres */
+ const queryBeforeLive=queryChanged;
+ queryChanged=function(value,immediate=false){
+  const r=queryBeforeLive(value,immediate);
+  if(!immediate&&NL.mode!=='needs'&&!Needs.isRequest(value)&&String(value).trim().length>=2){
+   clearTimeout(searchTimer);searchTimer=setTimeout(()=>runSearch(S.q.trim()),Catalogue.delebank&&Catalogue.delebank.size()>0?90:160);
+  }
+  schedule();return r;
+ };
+ function jumpTo(key){
+  const q=S.q.trim();clearTimeout(searchTimer);
+  if(!same(Fed.query,q)||!Fed.items.size)runSearch(q);
+  dismissed=true;const b=$('#live-hits');if(b)b.hidden=true;$('#q')?.blur();
+  let n=0;const go=()=>{
+   const el=key&&$(`#remote [data-product-key="${CSS.escape(key)}"]`);
+   if(el||n>12){const t=el||$('#remote');t?.scrollIntoView({behavior:'smooth',block:el?'center':'start'});if(el){el.classList.remove('lh-flash');void el.offsetWidth;el.classList.add('lh-flash');}return;}
+   n++;setTimeout(go,120);
+  };go();
+ }
+ const actionsBeforeLive=enhancedAction;
+ enhancedAction=function(act,b){
+  if(act==='live-go'){jumpTo(b.dataset.key);return true;}
+  if(act==='live-all'){jumpTo('');return true;}
+  if(act==='live-add'){
+   const key=b.dataset.key;
+   if(!record(key)){const v=bankItems.get(key);if(!v){toast('Delen er ikke klar ennå. Prøv igjen.');return true;}Fed.items.set(key,{...v,resolved:!(v.source==='ahlsell'||v.hasVariants)});}
+   return actionsBeforeLive('catalog-add',b);
+  }
+  return actionsBeforeLive(act,b);
+ };
+}
+
+/* ---------- Versjon 9.9.46: slett-knapp i søket og produktside inne i appen ---------- */
+{
+ /* Slett-knapp (×) inne i søkefeltet. Vises bare når det står noe der. */
+ function ensureClear(){
+  const q=$('#q');if(!q)return;const wrap=q.closest('.search');if(!wrap)return;
+  let b=wrap.querySelector('.q-clear');
+  if(!b){b=document.createElement('button');b.type='button';b.className='q-clear';b.setAttribute('aria-label','Tøm søket');b.innerHTML=icon('close')+'<span>Tøm</span>';q.after(b);}
+  b.hidden=!q.value;
+  /* Plasser krysset rett til venstre for mikrofon/kamera/Søk – de som faktisk vises */
+  const wr=wrap.getBoundingClientRect();let left=wr.right;
+  for(const el of wrap.children){if(el===b||el===q||el.tagName==='svg')continue;const cs=getComputedStyle(el);if(cs.position!=='absolute'||cs.display==='none'||el.hidden)continue;const r=el.getBoundingClientRect();if(r.width&&r.left<left&&r.left>wr.left+wr.width/3)left=r.left;}
+  const right=Math.max(6,Math.round(wr.right-left+2));b.style.right=right+'px';
+  /* 9.9.60: teksten skal aldri gå under «Tøm» – avstanden settes med !important så ingen annen stil overstyrer den */
+  if(b.hidden){q.style.removeProperty('padding-right');}
+  else{q.style.removeProperty('padding-right');const base=parseFloat(getComputedStyle(q).paddingRight)||0;const qr=q.getBoundingClientRect(),br=b.getBoundingClientRect();
+   /* 9.9.62: står knappen på egen rad under teksten, trengs ingen ekstra plass */
+   const below=br.height&&br.top>=qr.bottom-6;
+   const need=below?0:(br.width&&qr.width?Math.round(qr.right-br.left+8):right+(b.offsetWidth||90)+8);
+   q.style.setProperty('padding-right',Math.max(base,need)+'px','important');}
+ }
+ window.addEventListener('resize',()=>ensureClear());
+ document.addEventListener('input',e=>{if(e.target&&e.target.id==='q')ensureClear();},true);
+ document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('.q-clear');if(!b)return;
+  e.preventDefault();e.stopPropagation();
+  const q=$('#q');if(!q)return;q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));q.focus();ensureClear();try{q.closest('.search').scrollIntoView({block:'nearest',behavior:'smooth'});}catch(err){}
+ },true);
+ const renderBeforeClear=render;
+ render=function(){const r=renderBeforeClear.apply(this,arguments);ensureClear();return r;};
+
+ /* ---------- Produktside: trykk på en vare for å lese om den ---------- */
+ I.pdoc='<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>';
+ const P=globalThis.RorkassaProdukt;
+ const PD={stack:[],ctrl:null};
+ const SRC_NAME={heidenreich:'Heidenreich',dahl:'Brødrene Dahl',ahlsell:'Ahlsell'};
+ const UNIT={kt:'kartong',ki:'kartong',pal:'pall',pk:'pakke',krt:'kartong',esk:'eske',bnt:'bunt',rl:'rull'};
+ const httpsImg=u=>/^https:\/\//i.test(String(u||''))?String(u):'';
+ function sheet(){
+  let d=$('#pd-sheet');
+  if(!d){d=document.createElement('dialog');d.id='pd-sheet';d.className='pd-sheet';d.setAttribute('aria-label','Produkt');document.body.append(d);
+   d.addEventListener('click',e=>{if(e.target===d)closeSheet();});
+   d.addEventListener('cancel',e=>{e.preventDefault();closeSheet();});}
+  return d;
+ }
+ function closeSheet(){const d=$('#pd-sheet');PD.ctrl?.abort();PD.stack=[];if(d&&d.open){d.classList.add('pd-out');setTimeout(()=>{d.classList.remove('pd-out');d.close();},180);}document.documentElement.classList.remove('pd-lock');}
+ /* Varen som «+ Jobb» og «Lagre» skal bruke: det vi fikk fra søket, oppdatert med produktsiden */
+ function concrete(item,d){
+  const nrf=(d&&d.nrf)||item.nrf||'';
+  const key=item.nrf&&item.nrf===nrf?item.key:(item.source+':'+(nrf||item.url));
+  const v={...item,key,nrf,navn:(d&&d.name)||item.navn,brand:(d&&d.brand)||item.brand||'',image:(d&&d.images&&d.images[0])||item.image||'',resolved:true,hasVariants:false,productKind:'variant'};
+  if(!Fed.items.has(key))Fed.variantItems.set(key,v);
+  return v;
+ }
+ const rows=list=>`<dl class="pd-dl">${list.map(a=>`<div><dt>${esc(a.name)}</dt><dd>${esc(a.value)}</dd></div>`).join('')}</dl>`;
+ function bodyHTML(item,d,state){
+  const v=concrete(item,d);
+  const imgs=((d&&d.images&&d.images.length?d.images:[v.image||'',...(Array.isArray(item.images)?item.images.map(x=>typeof x==='string'?x:x&&x.url):[])]).map(httpsImg).filter(Boolean));
+  const pics=[...new Set(imgs.map(u=>imgAt(u,1000)))].slice(0,8);
+  const shop=SRC_NAME[item.source]||item.kilde||'grossisten';
+  const brand=[(d&&d.brand)||item.brand,(d&&d.category)||''].filter(Boolean).join(' · ');
+  let h=`<div class="pd-bar">${PD.stack.length>1?`<button type="button" class="pd-icon" data-pd="back" aria-label="Tilbake">‹</button>`:'<span></span>'}<button type="button" class="pd-icon" data-pd="close" aria-label="Lukk">${icon('close')}</button></div>`;
+  h+=`<div class="pd-scroll">`;
+  h+=pics.length?`<div class="pd-gallery${pics.length>1?' many':''}">${pics.map((u,i)=>`<img src="${esc(u)}" alt="${i?'':esc(v.navn)}" loading="${i?'lazy':'eager'}" decoding="async" referrerpolicy="no-referrer">`).join('')}</div>`:`<div class="pd-gallery none">${icon('box')}</div>`;
+  {const sk=srcKeyOf(item),mk=(d&&d.brand)||item.brand||'';h+=`<div class="pd-head"><p class="pd-who">${sk?`<span class="src-tag" data-gr="${sk}">${esc(srcNameOf(item))}</span>`:''}${mk?`<span class="brand-tag"><i>Merke</i> <b>${esc(mk)}</b></span>`:''}</p>${brand&&brand!==mk?`<p class="pd-brand">${esc(brand)}</p>`:''}<h2 class="pd-name">${esc(v.navn)}</h2>`;}
+  h+=v.nrf?`<button type="button" class="pd-nrf nrf-tag" data-act="copy-nrf" data-v="${esc(v.nrf)}" aria-label="NRF-nummer ${esc(v.nrf)}. Trykk for å kopiere.">${nrfTagInner(v.nrf)}</button>`:'';
+  h+=`${partFactsHTML(v,'pd-facts')}${stockLineHTML(item,'pd-stock')||(srcKeyOf(item)==='ahlsell'?'<p class="stock-line s-none pd-stock"><i aria-hidden="true"></i><span>Lager hos Ahlsell vises bare når du er logget inn der</span></p>':'')}</div><div class="pd-actions"><button type="button" class="btn primary" data-act="catalog-add" data-key="${esc(v.key)}">+ Legg i jobb</button><button type="button" class="btn" data-act="catalog-save" data-key="${esc(v.key)}">Lagre</button></div>`;
+  if(state==='loading')h+=`<div class="pd-loading" role="status"><span class="lh-dot"></span>Henter produktinfo …</div>`;
+  if(d){
+   const text=[d.intro,...(d.text||[])].filter(Boolean);
+   if(text.length)h+=`<section class="pd-sec"><h3>Beskrivelse</h3>${text.map(t=>`<p>${esc(t)}</p>`).join('')}</section>`;
+   const vars=(d.variants||[]).filter(x=>x.url);
+   if(vars.length>1)h+=`<section class="pd-sec"><h3>Størrelser</h3><div class="pd-vars">${vars.map(x=>{const cur=(x.nrf&&x.nrf===d.nrf)||x.name===d.name;return `<button type="button" class="pd-var" data-pd="variant" data-url="${esc(x.url)}" data-nrf="${esc(x.nrf)}" data-name="${esc(x.name)}" aria-pressed="${cur}">${esc(x.name)}</button>`;}).join('')}</div></section>`;
+   if(d.tech&&d.tech.length)h+=`<section class="pd-sec"><h3>Tekniske data</h3>${rows(d.tech)}</section>`;
+   const info=(d.info||[]).concat(d.maker&&!(d.info||[]).some(a=>a.value===d.maker)?[{name:'Produsent',value:d.maker}]:[]);
+   if(info.length)h+=`<section class="pd-sec"><h3>Produktinfo</h3>${rows(info)}</section>`;
+   if(d.packaging&&d.packaging.length)h+=`<section class="pd-sec"><h3>Pakning</h3>${rows(d.packaging.map(p=>{const m=p.match(/^(\d+) (\S+) per (\S+)$/);return m?{name:'1 '+(UNIT[m[3]]||m[3]),value:m[1]+' '+m[2]}:{name:'Pakning',value:p};}))}</section>`;
+   if(d.documents&&d.documents.length)h+=`<section class="pd-sec"><h3>Dokumenter</h3><ul class="pd-docs">${d.documents.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${icon('pdoc')}<span>${esc(x.name)}</span>${icon('external')}</a></li>`).join('')}</ul></section>`;
+  }else if(state!=='loading'&&Array.isArray(item.attributes)&&item.attributes.length){
+   h+=`<section class="pd-sec"><h3>Tekniske data</h3>${rows(item.attributes.filter(a=>a&&a.name&&a.value).map(a=>({name:a.name,value:a.value+(a.unit?' '+a.unit:'')})))}</section>`;
+  }
+  if(state==='error')h+=`<p class="pd-loading">Fikk ikke hentet mer om varen nå.</p>`;
+  h+=similarHTML(v);
+  if(item.url)h+=`<a class="pd-out" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Åpne hos ${esc(shop)} ${icon('external')}</a>`;
+  return h+`</div>`;
+ }
+ function paint(item,d,state){const s=sheet();const sc=s.querySelector('.pd-scroll');const top=sc?sc.scrollTop:0;s.innerHTML=bodyHTML(item,d,state);if(state!=='loading'&&d){const n=s.querySelector('.pd-scroll');if(n)n.scrollTop=top;}}
+ async function show(item,push=true){
+  if(!item)return;
+  if(push)PD.stack.push(item);
+  const s=sheet();PD.ctrl?.abort();const ctrl=PD.ctrl=new AbortController();
+  const can=P&&P.canLoad(item)&&!standalone;
+  paint(item,null,can?'loading':'');
+  if(!s.open){s.showModal();document.documentElement.classList.add('pd-lock');}
+  s.querySelector('.pd-scroll')?.scrollTo(0,0);
+  if(!can)return;
+  try{const d=await P.load(item,ctrl.signal);if(ctrl.signal.aborted)return;paint(item,d,d?'':'error');}
+  catch(e){if(e.name!=='AbortError'&&!ctrl.signal.aborted)paint(item,null,'error');}
+ }
+ document.addEventListener('click',e=>{
+  const t=e.target.closest&&e.target.closest('[data-pd]');
+  if(t&&t.closest('#pd-sheet')){
+   e.preventDefault();const a=t.dataset.pd;
+   if(a==='close')closeSheet();
+   else if(a==='back'){PD.stack.pop();show(PD.stack[PD.stack.length-1],false);}
+   else if(a==='variant'){if(t.getAttribute('aria-pressed')==='true')return;const cur=PD.stack[PD.stack.length-1];show({source:cur.source,kilde:cur.kilde,url:t.dataset.url,nrf:t.dataset.nrf||'',navn:t.dataset.name,key:cur.source+':'+(t.dataset.nrf||t.dataset.url)});}
+   return;
+  }
+  /* I resultatlista: navnet, bildet og «Produktinfo» åpner produktsiden */
+  const hit=e.target.closest&&e.target.closest('#remote .product-name, #remote .product-link, #remote .product-photo, #remote .product-img');
+  if(hit){const li=hit.closest('[data-key],[data-product-key]');const key=li&&(li.dataset.key||li.dataset.productKey);const it=key&&record(key);if(it){e.preventDefault();e.stopPropagation();show(it);}}
+ },true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#pd-sheet')?.open){e.preventDefault();closeSheet();}});
+ const actionsBeforePD=enhancedAction;
+ enhancedAction=function(act,b){
+  if(act==='product-open'){const it=record(b.dataset.key)||(globalThis.__rkBank&&globalThis.__rkBank.get(b.dataset.key));if(it)show(it);return true;}
+  const r=actionsBeforePD(act,b);
+  if((act==='catalog-add'||act==='catalog-save')&&b.closest&&b.closest('#pd-sheet')){
+   const s=b.closest('#pd-sheet .pd-actions');if(s&&act==='catalog-save')b.textContent='Lagret';
+  }
+  return r;
+ };
+ globalThis.RorkassaProduktside={open:show,close:closeSheet};
+}
+
+/* ---------- Versjon 9.9.47: full bredde – bokser som fyller bredden går helt ut til skjermkanten ---------- */
+{
+ const SEL='.card,.library-card,.catalog-filters,.hy-card,.asm-stage-card,.spor-row,.storage-row,.bank-line,.example-list,.result,.formula,.time-day,.backup-preview,.jobcard,.remote-item,details.card,.ct-card,.live-hits,.settings-col>section,.search,.fag,.catalog-intro,.search-empty,.seg,.item,.needs-product-check,.hy-views,.hy-fig';
+ let raf=0;
+ function mark(reset){
+  raf=0;const v=$('#view');if(!v)return;
+  const cs=getComputedStyle(v),inner=v.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  if(reset)for(const el of v.querySelectorAll('.bleed'))el.classList.remove('bleed');
+  for(const el of v.querySelectorAll(SEL)){
+   if(el.classList.contains('bleed')||el.closest('.bleed')||!el.offsetParent)continue;
+   const w=el.getBoundingClientRect().width;
+   if(w>=inner-2)el.classList.add('bleed');
+  }
+ }
+ const later=(reset)=>{if(reset){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>mark(true));}else if(!raf)raf=requestAnimationFrame(()=>mark(false));};
+ const mo=new MutationObserver(()=>later(false));
+ const start=()=>{const v=$('#view');if(v){mo.observe(v,{childList:true,subtree:true});later(true);}};
+ start();
+ let rt=0;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>later(true),120);});
+}
+
+globalThis.__rkSafe={productHTML,progressHTML,visibleItems,variantsHTML};
+/* ---------- 9.9.53: Katalogkort – store bildekort, tydelig nummer, deltype-knapper med antall ---------- */
+if(!I.filter)I.filter='<path d="M4 6h16M7 12h10M10 18h4"/>';
+{
+ const KINDS=[
+  ['t-ror','T-rør',/\bt-rør|t-stykke|grenrør|\bt-kobling/],
+  ['bend','Bend',/bend|albue|vinkel|bøy/],
+  ['overgang','Overganger',/overgang|reduks|redusering/],
+  ['ventil','Ventiler',/ventil|stengekran|\bkran\b/],
+  ['batteri','Batterier',/batteri|blander/],
+  ['kobling','Koblinger',/kobling|union|klemring|press-?kobling|kopling/],
+  ['muffe','Muffer',/muffe|hylse/],
+  ['nippel','Nipler',/nippel/],
+  ['plugg','Plugger og lokk',/plugg|propp|lokk|kappe/],
+  ['pakning','Pakninger',/pakning|o-ring|tetning/],
+  ['feste','Feste',/klammer|holder|braket|brakett|skinne|feste|oppheng|konsoll/],
+  ['sluk','Sluk',/sluk/],
+  ['pumpe','Pumper',/pumpe/],
+  ['isolasjon','Isolasjon',/isolasjon|rørskål/],
+  ['ror','Rør',/rør\b|rør,|\brør/],
+ ];
+ const kindOf=v=>{if(v.__kind!==undefined)return v.__kind;const n=String(v.navn||'').toLowerCase();let k='annet';for(const [id,,re] of KINDS)if(re.test(n)){k=id;break;}try{Object.defineProperty(v,'__kind',{value:k,enumerable:false,configurable:true});}catch(e){}return k;};
+ const K={pick:'',q:null};
+ globalThis.__rkKind={of:kindOf,label:id=>(KINDS.find(k=>k[0]===id)||[0,'Annet'])[1]};
+ const sync=()=>{if(K.q!==Fed.query){K.q=Fed.query;K.pick='';}};
+ const visBeforeKind=visibleItems;
+ visibleItems=function(){const all=visBeforeKind.apply(this,arguments);sync();return K.pick?all.filter(v=>kindOf(v)===K.pick):all;};
+ const progBeforeKind=progressHTML;
+ progressHTML=function(){
+  sync();
+  let html=progBeforeKind.apply(this,arguments);
+  const all=visBeforeKind(),loading=isLoading(),shown=K.pick?all.filter(v=>kindOf(v)===K.pick).length:all.length;
+  const sorted=FF.sort&&FF.sort!=='relevance'?({name:'navn',supplier:'leverandør',brand:'merke',nrf:'NRF'}[FF.sort]||''):'relevans';
+  const sub=loading?(all.length?'Henter flere …':'Henter treff …'):Fed.paused?'Hentingen er stoppet':(all.length?'Sortert etter '+sorted:'');
+  html=html.replace(/<div class="catalog-progress"><div><h2>[^<]*<\/h2><p>[^<]*<\/p><\/div>/,`<div class="catalog-progress kk-head"><div><h2>${all.length?fmtA(shown)+(shown===1?' del':' deler'):'Søkeresultater'}</h2>${sub?`<p>${esc(sub)}</p>`:''}</div><div class="kk-head-btns"><button class="btn sm kk-filter" type="button" data-kk="filter">${icon('filter')||''}<span>Filter</span>${activeFilterCount()?`<b>${activeFilterCount()}</b>`:''}</button>`);
+  html=html.replace(/(<button class="btn sm" data-act="(?:pause-search|resume-search|refresh-catalog)">[^<]*<\/button>)<\/div>/,'$1</div></div>');
+  const counts=new Map();for(const v of all){const k=kindOf(v);counts.set(k,(counts.get(k)||0)+1);}
+  const kinds=[...KINDS.map(([id,label])=>[id,label]),['annet','Annet']].filter(([id])=>counts.get(id)).sort((a,b)=>counts.get(b[0])-counts.get(a[0]));
+  if(K.pick&&!counts.get(K.pick))K.pick='';
+  const row=kinds.length>1?`<div class="kk-kinds" role="group" aria-label="Deltyper"><button type="button" class="kk-kind" data-kk="kind" data-v="" aria-pressed="${!K.pick}">Alle<span>${fmtA(all.length)}</span></button>${kinds.map(([id,label])=>`<button type="button" class="kk-kind" data-kk="kind" data-v="${id}" aria-pressed="${K.pick===id}">${esc(label)}<span>${fmtA(counts.get(id))}</span></button>`).join('')}</div>`:'';
+  return html+row;
+ };
+ document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-kk]');if(!b)return;
+  if(b.dataset.kk==='kind'){
+   const v=b.dataset.v||'';K.pick=K.pick===v?'':v;
+   if(typeof FastUI==='object'&&FastUI){FastUI.limit=80;FastUI.items=null;}
+   paintRemote(true);
+   const head=document.getElementById('catalog-progress');
+   if(head){const y=head.getBoundingClientRect().top+scrollY-90;if(scrollY>y)scrollTo({top:y,behavior:'smooth'});}
+   requestAnimationFrame(()=>{const n=document.querySelector(`.kk-kind[data-v="${CSS.escape(K.pick)}"]`);if(n)n.scrollIntoView({block:'nearest',inline:'center'});});
+   return;
+  }
+  if(b.dataset.kk==='filter'){
+   const box=document.querySelector('.catalog-filters');if(!box)return;
+   const open=!document.documentElement.classList.contains('rk-filt-open');
+   document.documentElement.classList.toggle('rk-filt-open',open);b.setAttribute('aria-expanded',String(open));
+   if(!open)return;
+   const tg=box.querySelector('[data-filters-toggle]');if(tg&&tg.getAttribute('aria-expanded')!=='true')tg.click();
+   box.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+ });
+}
+
+/* ---------- 9.9.54: Tydelig NRF-nummer, knapper med tekst og smartere søk mot grossistene ---------- */
+/* 9.9.63: lagerstatus på en linje. Vises bare når grossisten faktisk har gitt oss svar. */
+function stockLineHTML(v,cls){
+ try{
+  const st=v&&v.stock;if(!st||!st.state)return '';
+  let t='',k=st.state;
+  if(k==='in')t=st.count?`<b>${esc(st.count)}</b> på lager`:'På lager';
+  else if(k==='ext')t='På lager hos leverandør';
+  else if(k==='out'){t='Ikke på lager';if(st.back){const d=new Date(st.back);if(!isNaN(d))t+=` – ventes ${d.getDate()}.${d.getMonth()+1}.`;}}
+  else return '';
+  return `<p class="stock-line s-${k}${cls?' '+cls:''}"><i aria-hidden="true"></i><span>${t}</span></p>`;
+ }catch(e){return '';}
+}
+/* 9.9.61: bilde i riktig størrelse (mindre fil = raskere) */
+function imgAt(u,w){try{const f=globalThis.RorkassaCatalogue&&globalThis.RorkassaCatalogue.imageSized;return u&&f?f(u,w):u;}catch(e){return u;}}
+/* 9.9.59: hvilken grossist en vare kommer fra (fast nøkkel → egen farge) */
+function srcKeyOf(x){try{if(!x)return '';const s=String(x.source||'').toLowerCase();if(s==='heidenreich'||s==='dahl'||s==='ahlsell')return s;const k=String(x.kilde||'').toLowerCase();if(k.includes('heidenreich'))return 'heidenreich';if(k.includes('dahl'))return 'dahl';if(k.includes('ahlsell'))return 'ahlsell';return '';}catch(e){return '';}}
+function srcNameOf(x){const k=srcKeyOf(x);return k==='dahl'?'Brødrene Dahl':k==='ahlsell'?'Ahlsell':k==='heidenreich'?'Heidenreich':String((x&&x.kilde)||'');}
+function nrfTagInner(nrf){return `<span class="nt-l">NRF</span><span class="nt-n">${esc(nrf)}</span><span class="nt-c">${icon('copy')}<i>Kopier</i></span>`;}
+{
+ const NRF_RE=/<button class="nrf" data-act="copy-nrf" data-v="([^"]+)" aria-label="[^"]*">NRF [^<]*(?:<svg[\s\S]*?<\/svg>)?<\/button>/g;
+ const tag=(m,v)=>`<button class="nrf nrf-tag" data-act="copy-nrf" data-v="${v}" aria-label="NRF-nummer ${v}. Trykk for å kopiere.">${nrfTagInner(v.replace(/&amp;/g,'&'))}</button>`;
+ const prodBeforeNrf=productHTML;
+ productHTML=function(v){
+  return prodBeforeNrf.apply(this,arguments).replace(NRF_RE,tag)
+   .replace(/(data-act="catalog-add" data-key="[^"]*">)\+ Jobb<\/button>/,'$1+ Legg i jobb</button>')
+   .replace(/(<button class="icon-only" data-act="catalog-save"[^>]*aria-label="(Lagret|Lagre)[^"]*"[^>]*>)(<svg[\s\S]*?<\/svg>)<\/button>/,(m,open,state,svg)=>`${open}${svg}<span class="kk-lbl">${state==='Lagret'?'Lagret':'Lagre'}</span></button>`);
+ };
+ const varBeforeNrf=variantsHTML;
+ variantsHTML=function(){return varBeforeNrf.apply(this,arguments).replace(NRF_RE,tag);};
+ /* «Kopiert» rett på knappen, så du ser at det gikk */
+ document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('.nrf-tag');if(!b)return;
+  setTimeout(()=>{const i=b.querySelector('.nt-c i');if(!i)return;b.classList.add('is-copied');i.textContent='Kopiert';clearTimeout(b._kt);b._kt=setTimeout(()=>{b.classList.remove('is-copied');i.textContent='Kopier';},2200);},0);
+ },true);
+ /* Søket til grossistene bruker ordene de selv bruker (albue → bend). Det du skrev, står urørt. */
+ if(Catalogue&&typeof Catalogue.searchAll==='function'&&!Catalogue.__rkSupplierWords){
+  const sa=Catalogue.searchAll;
+  Catalogue.searchAll=function(src,q,...rest){const Sk=globalThis.RorkassaSok;const q2=Sk&&Sk.supplierQuery?Sk.supplierQuery(q):q;return sa.call(this,src,q2,...rest);};
+  Catalogue.__rkSupplierWords=true;
+ }
+ /* Søkefeltet forklarer seg selv */
+ const fixPlaceholder=()=>{const q=document.getElementById('q');if(q&&q.placeholder!=='F.eks. kobberrør 22 mm'){q.placeholder='F.eks. kobberrør 22 mm';}};
+ fixPlaceholder();new MutationObserver(fixPlaceholder).observe(document.getElementById('view')||document.body,{childList:true,subtree:true});
+}
+
+/* ---------- 9.9.55: Størrelse og mengde tydelig, «Hvilken mener du?», like og lignende deler, valgfri visning ---------- */
+const INCH_DN={'1/8':6,'1/4':8,'3/8':10,'1/2':15,'3/4':20,'1':25,'1 1/4':32,'5/4':32,'1 1/2':40,'6/4':40,'2':50,'2 1/2':65,'3':80,'4':100,'5':125,'6':150};
+const DN_INCH={6:'1/8',8:'1/4',10:'3/8',15:'1/2',20:'3/4',25:'1',32:'1 1/4',40:'1 1/2',50:'2',65:'2 1/2',80:'3',100:'4',125:'5',150:'6'};
+const MM_INCH={12:'3/8',15:'1/2',18:'1/2',22:'3/4',28:'1',35:'1 1/4',42:'1 1/2',54:'2'};
+const UNIT_TXT={stk:'stk',m:'meter',pk:'pakke',sett:'sett',rull:'rull',l:'liter',kg:'kg',t:'time'};
+/* Leser størrelse, lengde, vinkel, volum og hva du får per kjøp ut av produktnavnet */
+function partFacts(v){
+ if(v&&v.__facts)return v.__facts;
+ const n=String(v&&v.navn||'').replace(/,(\d)/g,'.$1'),low=n.toLowerCase(),out=[];
+ const num=x=>String(x).replace('.',',');
+ const dims=n.match(/\b\d+(?:\.\d+)?(?:\s*[x×*]\s*\d+(?:\.\d+)?)*\s*mm\b/i);
+ const inch=n.match(/(?:^|[\s(x×\-])((?:\d\s)?\d\/\d|\d{1,2}(?:\s\d\/\d)?)\s*(?:"|”|''|tommer\b|tomme\b|tom\b)/i);
+ const dn=n.match(/\bDN\s?(\d{1,3})\b/i);
+ let inchTxt='';
+ if(dims){const t=dims[0].replace(/\s*[x×*]\s*/g,' × ').replace(/\s*mm$/i,' mm');out.push({k:'dim',l:'Størrelse',v:num(t)});}
+ if(inch){inchTxt=inch[1].replace(/\s+/g,' ');const d=INCH_DN[inchTxt];out.push({k:'inch',l:'Tomme',v:inchTxt+'"'+(d?' · DN'+d:'')});}
+ else if(dn){const i=DN_INCH[+dn[1]];out.push({k:'inch',l:'Dimensjon',v:'DN'+dn[1]+(i?' · '+i+'"':'')});}
+ else if(dims&&!/avløp|avlop|\bpp\b|\bpe\b|\bpvc\b|pex|plast|kompositt|alupex|sml|drens|grunn|isolasjon/.test(low)){const first=parseFloat(dims[0]);const i=MM_INCH[first];if(i&&/kobber|press|klem|lodd/.test(low))out.push({k:'inch',l:'Tilsvarer ca.',v:i+'"'});}
+ const len=n.match(/\b(\d+(?:\.\d+)?)\s*(?:m|meter|mtr)\b(?!m)/i);
+ if(len&&!/\bm\d/i.test(len[0]))out.push({k:'len',l:'Lengde',v:num(len[1])+' m'});
+ const ang=n.match(/\b(\d{1,3})\s*(?:°|grader|gr\.)/i);if(ang)out.push({k:'ang',l:'Vinkel',v:ang[1]+'°'});
+ const lit=n.match(/\b(\d{2,4})\s*(?:l|liter)\b/i);if(lit)out.push({k:'vol',l:'Volum',v:lit[1]+' liter'});
+ const pn=n.match(/\bPN\s?(\d{1,3})\b/i);if(pn)out.push({k:'pn',l:'Trykklasse',v:'PN'+pn[1]});
+ const pack=n.match(/\b(\d{1,4})\s*(?:stk|pk|pakk|pcs|st)\b\.?(?!\s*\/)/i);
+ const unit=String(v&&v.enhet||'').toLowerCase();
+ let buy='';
+ if(pack&&+pack[1]>1)buy='Pakke med '+pack[1]+' stk';
+ else if(unit==='m')buy='Selges per meter';
+ else if(len&&(unit==='stk'||!unit)&&/rør|ror|slange|stang|skinne|kabel/.test(low))buy='1 stk = '+num(len[1])+' m';
+ else if(unit&&UNIT_TXT[unit])buy='Selges per '+UNIT_TXT[unit];
+ if(buy)out.push({k:'buy',l:'Du får',v:buy});
+ try{Object.defineProperty(v,'__facts',{value:out,enumerable:false,configurable:true});}catch(e){}
+ return out;
+}
+globalThis.RorkassaFacts={get:v=>partFacts(v),html:(v,cls)=>partFactsHTML(v,cls)};
+function partFactsHTML(v,cls){const f=partFacts(v);return f.length?`<dl class="pfacts ${cls||''}">${f.map(x=>`<div class="pf pf-${x.k}"><dt>${esc(x.l)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl>`:'';}
+const MATS=[['rustfri','Rustfritt stål',/rustfri|inox|syrefast|aisi|\b316l?\b|\b304\b/],['galv','Galvanisert stål',/galv|forsinket/],['pp','PP-plast',/\bpp\b|polypropylen/],['pex','PEX',/\bpex|pe-x/],['komposit','Komposittrør',/kompositt|alupex|multilayer|\bmlc\b/],['pe','PE-plast',/\bpe\b|pe100|pe80|polyetylen/],['pvc','PVC',/\bpvc\b/],['kobber','Kobber',/kobber|\bcu\b/],['messing','Messing',/messing|\bms\b|\bdzr\b|avsinkingsfri/],['rodgods','Rødgods / bronse',/rødgods|bronse|\brg\b/],['stopejern','Støpejern',/støpejern|\bsml\b|\bsmu\b/],['sort','Sort stål',/\bsort\b|svart|sortrør|\bstål\b|stålrør/],['plast','Plast',/plast|\babs\b/]];
+const SYSS=[['press','Press',/press/],['klem','Klemring',/klem/],['lodd','Lodd',/lodd|kapillar/],['stikk','Stikk / push',/stikk|push|instikk|sharkbite/],['sveis','Sveis',/sveis/],['gjenget','Gjenget',/gjeng|\bi\.?g\.?\b|\bu\.?g\.?\b|\bbsp|\d\/\d\s*(?:"|”)|\d\s*(?:"|”)/],['muffe','Muffeskjøt',/muffe(?!.*gjeng)|spissende/]];
+const pickOf=(list,v,prop)=>{if(v[prop]!==undefined)return v[prop];const n=String(v.navn||'').toLowerCase();let k='';for(const [id,,re] of list)if(re.test(n)){k=id;break;}try{Object.defineProperty(v,prop,{value:k,enumerable:false,configurable:true});}catch(e){}return k;};
+const matOf=v=>pickOf(MATS,v,'__mat'),sysOf=v=>pickOf(SYSS,v,'__sys');
+/* Samme NRF hos flere grossister = samme del */
+const SameNRF={size:-1,map:new Map()};
+function sameNrfMap(){
+ const all=[...Fed.items.values()];if(SameNRF.size===all.length)return SameNRF.map;
+ const m=new Map();for(const v of all){if(!v.nrf)continue;let a=m.get(v.nrf);if(!a)m.set(v.nrf,a=[]);a.push(v);}
+ SameNRF.size=all.length;SameNRF.map=m;return m;
+}
+function similarHTML(v){
+ const kindF=globalThis.__rkKind;if(!kindF)return '';
+ const pool=new Map();for(const x of Fed.items.values())pool.set(x.key,x);if(globalThis.__rkBank)for(const [k,x] of globalThis.__rkBank)if(!pool.has(k))pool.set(k,x);
+ const kind=kindF.of(v),mat=matOf(v),dimOf=x=>{const f=partFacts(x);const d=f.find(y=>y.k==='dim'||y.k==='inch');return d?d.v.split(' ')[0]:'';},dim=dimOf(v);
+ const sc=[];
+ for(const x of pool.values()){
+  if(!x||x.key===v.key||!x.navn)continue;
+  let s=0;
+  if(v.nrf&&x.nrf===v.nrf)s=100;
+  else{if(kindF.of(x)!==kind||kind==='annet')continue;s=20;if(dim&&dimOf(x)===dim)s+=30;else if(dim)s-=8;if(mat&&matOf(x)===mat)s+=10;if(sysOf(x)&&sysOf(x)===sysOf(v))s+=6;}
+  sc.push([s,x]);
+ }
+ sc.sort((a,b)=>b[0]-a[0]);const top=sc.slice(0,8);if(!top.length)return '';
+ const thumb=x=>{const u=String(x.image||'');return /^https:\/\//.test(u)?`<img src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:icon('box');};
+ return `<section class="pd-sec pd-sim-sec"><h3>Samme og lignende deler</h3><ul class="pd-sim">${top.map(([s,x])=>`<li${s>=100?' class="is-same"':''}><span class="pd-sim-img">${thumb(x)}</span><div class="pd-sim-main">${s>=100?'<p class="pd-sim-tag">Samme del – annen grossist</p>':''}<button type="button" class="pd-sim-name" data-act="product-open" data-key="${esc(x.key)}">${esc(x.navn)}</button>${partFactsHTML(x,'mini')}<div class="pd-sim-row">${x.nrf?`<button class="nrf-tag" data-act="copy-nrf" data-v="${esc(x.nrf)}" aria-label="NRF-nummer ${esc(x.nrf)}. Trykk for å kopiere.">${nrfTagInner(x.nrf)}</button>`:''}<span class="pd-sim-src">${esc(x.kilde||'')}</span></div></div>${Fed.items.has(x.key)?`<button type="button" class="btn sm primary" data-act="catalog-add" data-key="${esc(x.key)}">+ Jobb</button>`:''}</li>`).join('')}</ul></section>`;
+}
+{
+ /* Kortet: fakta om størrelse og mengde + «samme del hos» */
+ const prodBeforeFacts=productHTML;
+ productHTML=function(v){
+  let h=prodBeforeFacts.apply(this,arguments);
+  const facts=partFactsHTML(v,'card');
+  if(facts)h=h.replace('</span><div class="remote-meta">','</span>'+facts+'<div class="remote-meta">');
+  if(v.nrf){const same=(sameNrfMap().get(v.nrf)||[]).filter(x=>x.source!==v.source);if(same.length){const names=[...new Set(same.map(x=>x.kilde))];h=h.replace('<div class="remote-meta">',`<p class="kk-same">${icon('check')}<span>Samme del finnes også hos <b>${esc(names.join(', '))}</b></span></p><div class="remote-meta">`);}}
+  return h;
+ };
+ /* «Hvilken muffe mener du?» – materiale og koblingstype */
+ const Q={mat:'',sys:'',q:null};
+ const syncQ=()=>{if(Q.q!==Fed.query){Q.q=Fed.query;Q.mat='';Q.sys='';}};
+ const visBeforeQ=visibleItems;
+ visibleItems=function(){const all=visBeforeQ.apply(this,arguments);syncQ();if(!Q.mat&&!Q.sys)return all;return all.filter(v=>(!Q.mat||matOf(v)===Q.mat)&&(!Q.sys||sysOf(v)===Q.sys));};
+ const VIEW_KEY='rorkassa.kortvisning.v1';
+ const view=()=>{try{return localStorage.getItem(VIEW_KEY)||'stor';}catch(e){return 'stor';}};
+ document.documentElement.dataset.kortvisning=view();
+ const progBeforeQ=progressHTML;
+ progressHTML=function(){
+  syncQ();
+  let html=progBeforeQ.apply(this,arguments);
+  const base=visBeforeQ();
+  const cnt=(list,fn)=>{const m=new Map();for(const v of list){const k=fn(v);if(k)m.set(k,(m.get(k)||0)+1);}return m;};
+  const mats=cnt(base.filter(v=>!Q.sys||sysOf(v)===Q.sys),matOf),syss=cnt(base.filter(v=>!Q.mat||matOf(v)===Q.mat),sysOf);
+  if(Q.mat&&!mats.get(Q.mat))Q.mat='';if(Q.sys&&!syss.get(Q.sys))Q.sys='';
+  const chips=(list,m,cur,act)=>list.filter(([id])=>m.get(id)).sort((a,b)=>m.get(b[0])-m.get(a[0])).map(([id,label])=>`<button type="button" class="kk-kind" data-kk="${act}" data-v="${id}" aria-pressed="${cur===id}">${esc(label)}<span>${fmtA(m.get(id))}</span></button>`).join('');
+  const needMat=mats.size>1||Q.mat,needSys=syss.size>1||Q.sys;
+  const word=(String(Fed.query||'').toLowerCase().split(/\s+/).find(w=>w.length>2&&!/\d/.test(w))||'del');
+  const ask=(needMat||needSys)&&base.length>1?`<section class="kk-ask" aria-label="Hva mener du?"><h3>Hvilken ${esc(word)} mener du?</h3>${needMat?`<p class="kk-ask-l">Materiale</p><div class="kk-kinds">${chips(MATS,mats,Q.mat,'mat')}</div>`:''}${needSys?`<p class="kk-ask-l">Kobling</p><div class="kk-kinds">${chips(SYSS,syss,Q.sys,'sys')}</div>`:''}${Q.mat||Q.sys?'<button type="button" class="btn sm kk-ask-all" data-kk="ask-all">Vis alle igjen</button>':''}</section>`:'';
+  const v=view();
+  const viewBtns=`<div class="kk-view" role="group" aria-label="Visning"><span class="kk-view-l">Visning</span>${[['stor','Store kort','<rect x="4" y="4" width="16" height="16"/>'],['rutenett','Rutenett','<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>'],['liste','Liste','<path d="M9 6h11M9 12h11M9 18h11"/><rect x="3.5" y="4.5" width="3" height="3"/><rect x="3.5" y="10.5" width="3" height="3"/><rect x="3.5" y="16.5" width="3" height="3"/>']].map(([id,label,svg])=>`<button type="button" data-kk="view" data-v="${id}" aria-pressed="${v===id}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">${svg}</svg><span>${label}</span></button>`).join('')}</div>`;
+  return html+ask+(base.length?viewBtns:'');
+ };
+ document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-kk]');if(!b)return;const a=b.dataset.kk;
+  if(a==='view'){const v=b.dataset.v;try{localStorage.setItem(VIEW_KEY,v);}catch(err){}document.documentElement.dataset.kortvisning=v;document.querySelectorAll('[data-kk="view"]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===v)));return;}
+  if(a!=='mat'&&a!=='sys'&&a!=='ask-all')return;
+  if(a==='ask-all'){Q.mat='';Q.sys='';}else{const v=b.dataset.v||'';Q[a]=Q[a]===v?'':v;}
+  if(typeof FastUI==='object'&&FastUI){FastUI.limit=80;FastUI.items=null;}
+  paintRemote(true);
+  const head=document.getElementById('catalog-products');if(head){const y=head.getBoundingClientRect().top+scrollY-140;if(a!=='ask-all'&&Math.abs(scrollY-y)>40)scrollTo({top:Math.max(0,y),behavior:'smooth'});}
+ });
+}
+
+/* ---------- 9.9.56: Ingen feil skal synes, navnet først, tydelig søkeboks ---------- */
+{
+ /* Går noe galt i våre tillegg, vises kortet/listen slik det var før – brukeren merker ingenting */
+ const SAFE=globalThis.__rkSafe||{};
+ const quiet=e=>{try{console.warn('[Rørkassa] håndtert feil:',e);}catch(x){}};
+ for(const name of ['productHTML','progressHTML','visibleItems','variantsHTML']){
+  const cur={productHTML,progressHTML,visibleItems,variantsHTML}[name],safe=SAFE[name];if(!cur||!safe||cur===safe)continue;
+  const g=function(){try{return cur.apply(this,arguments);}catch(e){quiet(e);try{return safe.apply(this,arguments);}catch(e2){quiet(e2);return name==='visibleItems'?[]:'';}}};
+  if(name==='productHTML')productHTML=g;else if(name==='progressHTML')progressHTML=g;else if(name==='visibleItems')visibleItems=g;else variantsHTML=g;
+ }
+ window.addEventListener('error',e=>{quiet(e.error||e.message);},true);
+ window.addEventListener('unhandledrejection',e=>{quiet(e.reason);e.preventDefault();});
+ /* Søkeboksen: tydelig merket. Etter et søk markeres ordet når du trykker i feltet, så du bare skriver det neste. */
+ const label=()=>{const q=$('#q');if(!q)return;const w=q.closest('.search');if(!w||w.previousElementSibling&&w.previousElementSibling.classList.contains('q-label'))return;const l=document.createElement('label');l.className='q-label';l.htmlFor='q';l.innerHTML=icon('search')+'<span>Søk etter deler her</span>';w.before(l);};
+ const renderBeforeLabel=render;
+ render=function(){const r=renderBeforeLabel.apply(this,arguments);try{label();}catch(e){quiet(e);}return r;};
+ try{label();}catch(e){}
+ let searched=false;
+ document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='q'&&e.key==='Enter')searched=true;},true);
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.search-submit,[data-act="live-all"]'))searched=true;},true);
+ document.addEventListener('input',e=>{if(e.target&&e.target.id==='q')searched=false;},true);
+ document.addEventListener('focusin',e=>{const q=e.target;if(!q||q.id!=='q'||!searched||!q.value)return;setTimeout(()=>{try{q.select();}catch(err){}},0);searched=false;});
+}
+
+/* 9.9.59: Hver vare viser tydelig hvilken grossist den kommer fra (egen farge per grossist)
+   og hvilket merke/produsent den er. Merket følger med inn i jobben og Bestilling. */
+(function(){
+ try{
+  const before=productHTML;
+  productHTML=function(v){
+   const html=before.apply(this,arguments);
+   try{const sk=srcKeyOf(v);if(!sk)return html;
+    let out=html.replace('<li class="remote-item catalogue-product"',`<li data-gr="${sk}" class="remote-item catalogue-product"`);
+    const sl=stockLineHTML(v);if(sl&&out.includes('<div class="remote-meta">'))out=out.replace('<div class="remote-meta">',sl+'<div class="remote-meta">');
+    out=out.replace(/(<span class="supplier-label supplier-[a-z]+">)([\s\S]*?)(<\/span>)/,(m,a,inner,c)=>a+inner.replace(/>[^<>]*$/,'>'+esc(srcNameOf(v))).replace(/^[^<>]+$/,esc(srcNameOf(v)))+c);
+    return out;}catch(e){return html;}
+  };
+  const addBefore=addToJob;
+  addToJob=function(j,v){
+   const r=addBefore.apply(this,arguments);
+   try{if(v&&v.brand){const line=j.lines.find(l=>(v.nrf&&l.nrf===v.nrf)||(!v.nrf&&l.navn&&String(l.navn).startsWith(String(v.navn||''))&&!l.nrf));if(line&&!line.brand){line.brand=String(v.brand).slice(0,100);save(j.id);}}}catch(e){}
+   return r;
+  };
+ }catch(e){}
+})();
+
+/* 9.9.61: Bildene du ser først, hentes først. De øverste kortene lastes med en gang (høy prioritet),
+   resten mens du blar. Små bilder i hurtiglista og Bestilling. */
+(function(){
+ try{
+  const boost=()=>{try{
+   const imgs=document.querySelectorAll('#catalog-products > li img[data-photo-key]');
+   for(let i=0;i<imgs.length;i++){const im=imgs[i];
+    if(i<4){if(im.loading!=='eager')im.loading='eager';if(im.getAttribute('fetchpriority')!=='high')im.setAttribute('fetchpriority','high');}
+    else if(i<10){if(im.loading!=='eager')im.loading='eager';}
+   }
+  }catch(e){}};
+  const before=paintRemote;
+  paintRemote=function(){const r=before.apply(this,arguments);boost();return r;};
+  globalThis.__rkImgBoost=boost;
+ }catch(e){}
+})();
+
+/* 9.9.63: Lager hos Brødrene Dahl hentes samlet for varene du ser, og legges på kortene når svaret kommer.
+   Feiler det, vises bare ingenting – aldri en feilmelding. */
+(function(){
+ try{
+  const asked=new Map(),facts=new Map();let busy=false,again=false,timer=0;
+  async function pull(){
+   if(busy){again=true;return;}
+   const C=globalThis.RorkassaCatalogue;if(!C||!C.dahlStock)return;
+   const now=Date.now(),want=[];let reused=0;
+   for(const li of document.querySelectorAll('#catalog-products > li[data-gr="dahl"][data-product-key]')){
+    const v=record(li.dataset.productKey);if(!v||!v.stockCtx||v.stock)continue;
+    const mem=facts.get(v.key);if(mem&&now-mem.at<300000){v.stock=mem.f;try{rowMemo.delete(v);}catch(e){}reused++;continue;}
+    const at=asked.get(v.key);if(at&&now-at<300000)continue;
+    want.push(v);if(want.length>=30)break;
+   }
+   if(reused&&!want.length){paintRemote();return;}
+   if(!want.length)return;
+   busy=true;if(asked.size>3000)asked.clear();if(facts.size>3000)facts.clear();want.forEach(v=>asked.set(v.key,now));
+   try{
+    const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),9000);
+    const got=await C.dahlStock(want,ctl.signal);clearTimeout(t);
+    let n=0;for(const v of want){const f=got.get(v.key);if(f){v.stock=f;try{rowMemo.delete(v);}catch(e){}facts.set(v.key,{f,at:Date.now()});n++;}}
+    if(n)paintRemote();
+   }catch(e){}
+   finally{busy=false;if(again){again=false;schedule();}}
+  }
+  function schedule(){clearTimeout(timer);timer=setTimeout(pull,250);}
+  const before=paintRemote;
+  paintRemote=function(){const r=before.apply(this,arguments);try{schedule();}catch(e){}return r;};
+ }catch(e){}
+})();
+
+/* Husk hvor du var sist: hvis ingen side er valgt i URL-en, åpne den du forlot. */
+try{
+ const u=lsRead(LSUI)||{};
+ if(!location.hash && u.view && VIEWS.includes(u.view) && u.view!=='sok'){location.hash=u.view;}
+ if(u.editId && S.jobs[u.editId]) S.editId=u.editId;
+}catch(e){}
 fromHash();
 applyTheme(S.theme,false);
 const initialQuery=new URL(location.href).searchParams.get('q');

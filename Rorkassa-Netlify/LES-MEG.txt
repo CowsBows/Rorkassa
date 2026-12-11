@@ -13,7 +13,7 @@ SLIK LASTER DU OPP
    auth-config.js, auth.js, auth.css,
    assembly-data.js, assembly.js, assembly-3d.js, assembly.css,
    spor.js, spor.css, fiks.css,
-   ui-additions.css, brand.css, ren.css, glass.css, glass.js, glass-bakgrunn.webp, glass-dashbord.webp, hoyder.js, hoyder.css, mobilmeny.js, rydd.css, fag.css, begge bildene av Torbjørn og Magnus
+   ui-additions.css, brand.css, ren.css, glass.css, glass.js, glass-bakgrunn.webp, glass-dashbord.webp, hoyder.js, hoyder.css, mobilmeny.js, lynsok.css, stille.css, fullbredde.css, sokemotor.js, produkt.css, produkt-data.js, rydd.css, fag.css, begge bildene av Torbjørn og Magnus
    (torbjorn-og-magnus*.webp), apple-touch-icon.png, de fire
    rorkassa-ikon-*.png, manifest.webmanifest, mappene logos
    og vendor, _redirects, _headers og veiledningen.
@@ -23,6 +23,81 @@ Du trenger ingen byggekommando, API-nøkler eller ekstra server.
 Netlify håndterer oppslagene via de medfølgende _redirects-reglene.
 Ikke last opp bare HTML-filen. Behold _redirects-navnet nøyaktig.
 Ved en senere oppdatering laster du opp hele den oppdaterte mappen.
+
+
+NYTT I VERSJON 9.9.48 – FEILRETTING I SØKET
+- Når du har skrevet og trykker «Søk» (eller Enter), forsvinner lynlista
+  under søkefeltet, og resultatene tar over. Den kommer tilbake når du
+  skriver igjen.
+- Hvis telefonen (eller iPhone-appen) holder på en gammel index.html,
+  henter Rørkassa selv de nye stilarkene og skriptene. Før kunne
+  lynlista og slett-krysset vises uten stil (med prikk og knapper hulter
+  til bulter).
+- Endret: app.js, index.html.
+
+
+NYTT I VERSJON 9.9.47 – FULL BREDDE, INGEN RUNDE BOKSER
+- Boksene er ikke lenger runde. Flater som fyller bredden, går helt ut
+  til skjermkanten med tynne linjer mellom – som hos grossistene.
+- Søkefeltet, kategoriene, lynlista, resultatene, Mine varer, Timer og
+  Innstillinger bruker hele bredden på mobil.
+- PC: innholdet bruker hele skjermen ved siden av menyen, og toppstripa
+  går fra kant til kant.
+- Litt større tekst og større felt.
+- Knapper og felt har bare små hjørner (4 px).
+- Ny fil: fullbredde.css. Endret: app.js, index.html.
+
+
+NYTT I VERSJON 9.9.46 – SLETT-KNAPP OG PRODUKTSIDE I APPEN
+- Søkefeltet har fått en egen × som tømmer teksten med ett trykk.
+  Den vises bare når det står noe i feltet (også på iPhone).
+- Trykk på en vare (navnet eller bildet, i lynlista eller i resultatlista)
+  for å lese om den inne i Rørkassa, slik som på Heidenreich og
+  Brødrene Dahl: store bilder, NRF (trykk for å kopiere), beskrivelse,
+  andre størrelser, tekniske data, produktinfo (NOBB, produsentens
+  varenr.), pakning og dokumenter (produktdatablad, FDV, godkjenninger).
+  «+ Jobb» og «Lagre» ligger rett under navnet.
+- Fullt innhold for Heidenreich og Brødrene Dahl. For andre kilder vises
+  det søket allerede vet, og en knapp for å åpne hos grossisten.
+- _redirects har fått en ny linje (/_catalog/dahl-product/*). Last opp
+  hele mappen så den kommer med.
+- Nye filer: produkt-data.js, produkt.css. Endret: app.js, index.html, _redirects.
+
+
+NYTT I VERSJON 9.9.45 – STILLE OG MINIMALT
+- Hele siden er ryddet: én rolig boks-stil overalt (myk flate, tynn kant,
+  like hjørner, luft inni). Ingen stiplede kanter.
+- All liten forklaringstekst er fjernet.
+- Ingenting som forstyrrer: nyhetskortet, «I dag»-snarveiene, tips om
+  hjemskjermen, mas om tilbakemelding, velkomst-meldingen og logo-veggen
+  med 100+ leverandører er tatt bort fra arbeidssidene.
+- Torbjørn & Magnus, vitsen, «Hva er nytt» og tilbakemelding står bare
+  på Innstillinger og Mer (og i sidemenyen på PC).
+- Ny fil: stille.css. Endret: auth.js, index.html.
+
+
+NYTT I VERSJON 9.9.44 – BEDRE SØKEMOTOR
+- Treffene rangeres etter hvor godt de passer søket, ikke etter hvilken
+  grossist som svarte først.
+- Kjenner fagord: «albue» finner bend, «tee» finner T-stykke,
+  «cu» finner kobber, «tbs» finner tilbakeslagsventil, osv.
+- Tåler skrivefeil: «kobebr» finner kobber, «kuleventill» finner kuleventil.
+- Forstår dimensjoner skrevet ulikt: 15mm / 15 mm, 22x15, DN 15.
+- Forstår sammensatte ord: «kobber rør» finner «Kobberrør».
+- Ny fil: sokemotor.js. Endret: delebank.js, app.js, index.html.
+
+
+NYTT I VERSJON 9.9.43 – LYNSØK: DELENE RETT UNDER SØKEFELTET
+- Når du skriver i Varesøk, kommer delene opp rett under søkefeltet med en
+  gang, før du har trykket «Søk». Du trenger ikke bla ned for å se dem.
+- De første treffene kommer fra Mine varer og delebanken på telefonen
+  (vises på et par hundredels sekund), så fylles lista med svar fra
+  grossistene etter hvert som de kommer.
+- Hver rad har navn, grossist, NRF (trykk for å kopiere) og «+ Jobb».
+  Trykk på navnet for å hoppe til delen i hele lista. «Se alle treff»
+  går til hele resultatlista. Escape skjuler lista.
+- Søket mot grossistene starter raskere etter at du slutter å skrive.
+- Ny fil: lynsok.css. Endret: app.js, index.html.
 
 
 NYTT I VERSJON 9.9.39 – ETT RØRKASSA-MERKE OVERALT
@@ -1669,3 +1744,94 @@ Hvis du får meldingen om manglende søkeruter, last opp hele mappen igjen
 og kontroller at Netlify har behandlet alle fjorten _redirects-reglene.
 Netlify-domenets nettverksoppslag må kontrolleres etter publisering.
 Katalogene er offentlige nettsideoppslag og kan endres av grossistene.
+
+9.9.49
+- Fjernet beskjedene fra grossistene i søkeresultatet («kunne ikke levere hele søket», «HTTP 500», «Lagrede produktopplysninger fra kl. …», «Tyco: offentlige modeller …»). De vises bare når søket gir null treff, så du ser hvorfor.
+
+9.9.50
+- Notater ligger nå i bunnmenyen på mobil (Varesøk · Jobber · Timer · Notater · Mer). Fagguide er flyttet inn under «Mer».
+
+9.9.51
+- Aktivitet og gjester: automatiserte testnettlesere og lokale kopier (localhost) telles ikke lenger. Besøkene fra «San Francisco · Anthropic, PBC» var Claude sine tester av appen.
+
+9.9.52
+- Fornavn og etternavn kreves før Rørkassa åpnes (minst to ord). Ingen vei forbi navneskjermen.
+- De som allerede har skrevet bare ett navn, blir bedt om etternavn neste gang (navnet står ferdig utfylt).
+- Aktivitet sendes ikke før navnet er skrevet, så det kommer ingen «Gjest» uten navn i oversikten.
+- I Aktivitet står det nå navnet + «Uten konto» / «Konto» i stedet for «Gjest» / «Bruker».
+
+9.9.53 – Katalogkort
+- Treffene i varesøket er store bildekort i rutenett: 2 i bredden på mobil, flere på PC.
+- Bildet øverst på lys flate. Lagre og Bygg ligger oppå bildet.
+- NRF-nummeret er en knapp du trykker på for å kopiere. Under: navn, MERKE og grossist med farget prikk.
+- «+ Jobb» over hele kortets bredde.
+- Over treffene: «8 deler · Sortert etter relevans», Filter-knapp (åpner filtrene) og Oppdater.
+- Deltyper med antall (Rør 4, Bend 1, Ventiler 1 …) – trykk for å vise bare dem. Nullstilles ved nytt søk.
+- Ny fil: kort.css.
+
+9.9.54 – Smartere søk, tydelig NRF, lett å forstå
+- Ny ordliste: sokeord.js med rundt 1000 fagord og synonymer i over 230 grupper (rør, deler, ventiler, sanitær, avløp, varme, sprinkler, feste, tetting, verktøy, forkortelser). Legg til flere linjer der.
+- Bøyninger forstås: ventiler, rørene, bendene, koblingen → grunnordet.
+- Søket som sendes til grossistene bruker deres egne ord: albue → bend, vvb → bereder, tee → t-stykke, cisterne → sisterne, teflon → gjengetape osv. Det du skrev, står urørt.
+- NRF-nummeret er en tydelig merkelapp overalt: [NRF | 1080219 | Kopier]. Blir grønn med «Kopiert» når du trykker.
+- Produktkort: ett kort i bredden på mobil, større tekst, «Merke: …», knapper med ord: «+ Legg i jobb», «Bygg», «Lagre».
+- Søkefeltet: «Skriv hva du trenger – f.eks. kobberrør 22».
+
+9.9.55 – «Hvilken mener du?», like deler, størrelse og mengde, valgfri visning
+- Søk på f.eks. «muffe»: boksen «Hvilken muffe mener du?» med Materiale (Kobber, PP-plast, Messing, Sort stål, Galvanisert …) og Kobling (Press, Gjenget, Klemring …) med antall. Trykk for å vise bare dem.
+- Visning: Store kort · Rutenett · Liste. Valget huskes.
+- Kortet viser størrelse (mm), tomme med DN, lengde, vinkel, volum, trykklasse og «Du får» (per stk / per meter / pakke med 10 stk / 1 stk = 5 m).
+- Samme NRF hos en annen grossist merkes grønt på kortet: «Samme del finnes også hos …».
+- Produktarket: ny seksjon «Samme og lignende deler» (samme NRF først, så samme type og dimensjon).
+
+9.9.56 – Ingen feil skal synes, navnet først, tydelig søkeboks
+- Går noe galt i tilleggene, vises lista slik den var før – brukeren merker ingenting.
+- Kortet: navnet øverst og stort. NRF lite og rolig på siden.
+- Hurtiglista: større navn, mindre NRF.
+- Søkeboksen: «Søk etter deler her», oransje ramme, større skrift og en stor «Tøm»-knapp som tømmer og gjør klar for neste ord.
+- Etter et søk markeres søkeordet når du trykker i feltet, så du bare skriver det neste.
+- Materiale gjettes bare ut fra ord i navnet, aldri ut fra merke. Tomme-omregning fra mm bare for kobber, press, klem og lodd.
+
+9.9.57 – Proffere
+- Ny fil proff.css (lastes sist).
+- Ren, rolig bakgrunn uten bilde og lysflekker.
+- Bunnmenyen står alltid fast – krymper ikke lenger til en «Varesøk»-boble når du blar (bevegelse.js).
+- Samme hjørner overalt (rette, 2 px på knapper og felt). Jevn knappehøyde og skriftskala.
+- Statuslinja «N treff … (5 av 7 kilder svarte ikke)» er borte. Feil vises bare når ingenting kom.
+- Filtrene vises først når du trykker «Filter» (ingen fast «Vis filtre / Nullstill filtre»-linje).
+- Leverandørvalget (Alle / Heidenreich / …) har samme stil som resten.
+
+9.9.58 – Bestilling
+- Velg visning øverst: «Handlekurv» (bilde, navn, − antall +, pris, søppelbøtte) eller «Kompakt».
+- Hver vare viser størrelsen: mm, tomme/DN, lengde, og hva du får (per stk/meter/pakke).
+- Størrelsen vises også i hurtiglista under søket.
+- NRF kan kopieres med ett trykk på hver linje. Søppelbøtte fjerner varen.
+- Bunnlinja (Hent mine priser, Jobben, Ferdig, Kopier alt) er ryddet i to rader.
+
+9.9.59 – Grossist-farger og merke
+- Hver grossist har sin farge: Heidenreich grønn, Brødrene Dahl blå, Ahlsell gul/oransje.
+- Fargen vises som stripe øverst på kortet, som merkelapp med grossistnavnet, i hurtiglista, på produktsiden og i Bestilling.
+- «Merke: Pipelife» (produsenten) står tydelig ved siden av grossisten, og merket følger med inn i Bestilling.
+- Feil rettet: Ahlsell-kort uten NRF fikk varenummer og «Velg størrelse» oppå merket.
+- Fakturanummer-feltet viser ikke lenger avkuttet tekst.
+
+9.9.60 – Feilretting
+- Søketeksten gikk under «Tøm»-knappen. Nå stopper teksten før knappen.
+- «Søk hos»-knappene har samme farger som resten: Heidenreich grønn, Ahlsell gul/oransje, Dahl blå.
+
+9.9.61 – Raskere bilder
+- Bildene hentes i riktig størrelse i stedet for originalen. Heidenreich: ~157 kB → ~28 kB per bilde.
+- De øverste kortene hentes først (høy prioritet), resten mens du blar. Bilder lenger ned starter tidligere.
+- Opptil 4 bilder letes fram samtidig (før 2). Små bilder i hurtiglista og Bestilling.
+- Rask forbindelse til bildeserverne åpnes med en gang siden lastes.
+
+9.9.62 – Større søkefelt
+- Teksten du skriver har hele bredden. «Tøm», mikrofon, kamera og «Søk» står på en egen rad under.
+- Kortere eksempeltekst i tomt felt: «F.eks. kobberrør 22 mm».
+
+9.9.63 – Lagerstatus
+- Brødrene Dahl: antall på lager vises på hvert kort, f.eks. «500+ på lager», «1-10 på lager», eller «Ikke på lager – ventes 19.12.».
+- Heidenreich: «På lager», «På lager hos leverandør» eller «Ikke på lager» (Heidenreich viser bare antall til innloggede kunder).
+- Ahlsell: viser lager bare til innloggede kunder, derfor står det ingenting på kortet. Produktsiden sier fra om dette.
+- Grønn prikk = på lager. Gul = hos leverandør. Grå = ikke på lager.
+- Ny mellomvei i _redirects: /_catalog/dahl-stock (henter lagertall fra Dahl).
