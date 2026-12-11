@@ -2119,7 +2119,7 @@ if(NoteMod){
  viewOppsett=function(){const n=NoteMod.count();return settingsBeforeNotes().replace(/(<small>\d+ deler · \d+ jobber[^<]*)<\/small>/,`$1 · ${n} ${n===1?'notat':'notater'}</small>`).replace('Jobber, deler, timer og innstillinger lagres automatisk','Jobber, deler, timer, notater og innstillinger lagres automatisk');};
  const actionsBeforeNotes=enhancedAction;
  enhancedAction=function(act,b){
-  if(act==='backup-export'){flushDevice();downloadFile('Rorkassa-sikkerhetskopi-'+today()+'.json',JSON.stringify({app:'rorkassa',version:2,createdAt:new Date().toISOString(),data:{settings:S.settings,varer:S.varer,jobs:S.jobs,timeforing:TimeMod?TimeMod.exportData():undefined,notater:NoteMod.exportData()}},null,2),'application/json').then(()=>toast('Sikkerhetskopien er lastet ned'));return true;}
+  if(act==='backup-export'){flushDevice();(async()=>{let nd;try{nd=await NoteMod.exportData();}catch(e){nd={notes:[]};}try{await downloadFile('Rorkassa-sikkerhetskopi-'+today()+'.json',JSON.stringify({app:'rorkassa',version:2,createdAt:new Date().toISOString(),data:{settings:S.settings,varer:S.varer,jobs:S.jobs,timeforing:TimeMod?TimeMod.exportData():undefined,notater:nd}}),'application/json');toast('Sikkerhetskopien er lastet ned');}catch(e){}})();return true;}
   return actionsBeforeNotes(act,b);
  };
  const readBackupBeforeNotes=readBackup;
