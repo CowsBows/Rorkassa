@@ -1,4 +1,4 @@
-/* Rørkassa 9.9.36 – bevegelse og flytende glass (bevegelse.css).
+/* Rørkassa 9.9.65 – bevegelse og flytende glass (bevegelse.css).
    1) Glasset strekker seg litt når du slipper en knapp, og lyset følger fingeren.
    2) Menylinjen på mobil krymper til en liten kapsel når du scroller ned, og vokser ut igjen.
    3) «Mer»-knappen formes om til arket den åpner, og trekker seg tilbake når arket lukkes.
@@ -7,34 +7,48 @@
 (function(){
 'use strict';
 const doc=document,html=doc.documentElement,root=window;
-const T={press:90,fast:180,base:320,slow:450};
-const E={myk:'cubic-bezier(.22,1,.36,1)',fjaer:'cubic-bezier(.34,1.56,.64,1)',ut:'cubic-bezier(.5,0,.75,0)'};
+const T={press:90,fast:200,base:340,slow:480};
+/* 9.9.65: samme rolige kurver som bevegelse.css. Fjæra går bare så vidt forbi målet. */
+const SPRING='linear(0,.044,.149,.284,.428,.565,.687,.789,.871,.933,.977,1.007,1.026,1.035,1.038,1.037,1.034,1.028,1.023,1.018,1.013,1.009,1.006,1.003,1.001,1,.999,.999,.999,.999,.999,.999,.999,.999,1,1,1)';
+const E={myk:'cubic-bezier(.25,1,.5,1)',fjaer:(root.CSS&&CSS.supports&&CSS.supports('transition-timing-function','linear(0,1)'))?SPRING:'cubic-bezier(.3,1.18,.55,1)',ut:'cubic-bezier(.4,0,.8,.2)',ark:'cubic-bezier(.32,.72,0,1)'};
+root.RorkassaFart={T,E};
+/* Utsnitt i stedet for skalering: innholdet strekkes aldri, så teksten står stødig mens flaten vokser */
+function clipFrom(src,dst,rad){
+ const a=src&&src.getBoundingClientRect(),b=dst.getBoundingClientRect();
+ if(!a||!a.width||!a.height||!b.width||!b.height)return null;
+ const t=Math.max(0,a.top-b.top),l=Math.max(0,a.left-b.left),r=Math.max(0,b.right-a.right),bo=Math.max(0,b.bottom-a.bottom);
+ return `inset(${t}px ${r}px ${bo}px ${l}px round ${rad}px)`;
+}
+const CLIP_SUPPORTED=!!(root.CSS&&CSS.supports&&CSS.supports('clip-path','inset(1px round 2px)'));
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile=matchMedia('(max-width: 800px)');
 const fade=(el,from,to)=>el.animate([{opacity:from},{opacity:to}],{duration:150,easing:'linear',fill:'both'});
 
 /* ---------- 1. Slipp: glasset strekker seg og fjærer tilbake ---------- */
 const PRESSABLE='.btn,.chip,.src-chip,.example-chip,.mm-tile,.tabs a.nav-item,.bv-write-tools button';
-doc.addEventListener('pointerup',e=>{
- if(calm())return;
- const el=e.target.closest&&e.target.closest(PRESSABLE);if(!el||el.disabled)return;
- el.classList.remove('bv-release');void el.offsetWidth;el.classList.add('bv-release');
- setTimeout(()=>el.classList.remove('bv-release'),T.base+40);
-},true);
+/* 9.9.65: tatt bort. Strekken tvang nettleseren til å regne ut hele siden på nytt ved hvert trykk
+   (offsetWidth), og det ga et lite hakk akkurat når du slapp. Fjæra i tap-down gjør jobben. */
+void PRESSABLE;
 
 /* Lyset i glasset følger fingeren */
 function addLight(host){
  if(!host||host.querySelector(':scope>.bv-light'))return;
  const l=doc.createElement('i');l.className='bv-light';l.setAttribute('aria-hidden','true');host.prepend(l);
 }
+/* 9.9.65: lyset oppdateres høyst én gang per bilde, og bare mens fingeren er nede,
+   så glasset ikke tegnes på nytt for hver eneste musebevegelse */
+let lit=null,litRect=null,litX=0,litY=0,litRaf=0;
+function paintLight(){litRaf=0;if(!lit||!litRect)return;lit.style.setProperty('--lx',(litX-litRect.left).toFixed(0)+'px');lit.style.setProperty('--ly',(litY-litRect.top).toFixed(0)+'px');}
 function moveLight(e){
- const host=e.target.closest&&e.target.closest('.bv-glass');if(!host)return;
- const r=host.getBoundingClientRect();
- host.style.setProperty('--lx',(e.clientX-r.left)+'px');host.style.setProperty('--ly',(e.clientY-r.top)+'px');
+ if(!lit)return;litX=e.clientX;litY=e.clientY;
+ if(!litRaf)litRaf=requestAnimationFrame(paintLight);
 }
 doc.addEventListener('pointermove',moveLight,{passive:true});
-doc.addEventListener('pointerdown',e=>{moveLight(e);const h=e.target.closest&&e.target.closest('.bv-glass');if(h)h.classList.add('bv-lit');},{passive:true});
-const unlit=()=>doc.querySelectorAll('.bv-lit').forEach(h=>h.classList.remove('bv-lit'));
+doc.addEventListener('pointerdown',e=>{
+ const h=e.target.closest&&e.target.closest('.bv-glass');if(!h)return;
+ lit=h;litRect=h.getBoundingClientRect();litX=e.clientX;litY=e.clientY;paintLight();h.classList.add('bv-lit');
+},{passive:true});
+const unlit=()=>{lit=null;litRect=null;doc.querySelectorAll('.bv-lit').forEach(h=>h.classList.remove('bv-lit'));};
 doc.addEventListener('pointerup',unlit,{passive:true});doc.addEventListener('pointercancel',unlit,{passive:true});
 
 /* ---------- 2. Menylinjen krymper når du scroller ned ---------- */
@@ -95,14 +109,17 @@ function hookSheet(sheet){
  if(sheet._bv)return;sheet._bv=true;
  const close=sheet.close.bind(sheet);
  sheet.close=function(v){
-  const more=doc.querySelector('.tabs .nav-more');
-  const from=more&&!calm()&&mobile.matches&&sheet.open?morphFrom(more,sheet):null;
   if(!sheet.open){close(v);return;}
+  if(sheet._bvClosing)return;
   if(calm()){fade(sheet,1,0).finished.then(()=>{close(v);sheet.getAnimations().forEach(a=>a.cancel());});return;}
-  if(!from){close(v);return;}
-  sheet.querySelectorAll(':scope>*:not(.bv-light)').forEach(k=>k.animate([{opacity:1},{opacity:0}],{duration:T.fast,easing:E.ut,fill:'both'}));
-  const a=sheet.animate([{transform:'none',borderRadius:'32px 32px 0 0',opacity:1},{transform:from,borderRadius:'999px',opacity:.4}],{duration:T.base,easing:E.myk,fill:'both'});
-  a.finished.then(()=>{close(v);sheet.getAnimations({subtree:true}).forEach(x=>x.cancel());});
+  if(!mobile.matches){close(v);return;}
+  /* 9.9.65: arket glir rett ned igjen i ett stykke – ingen skalering, ingen hjørner som tegnes om */
+  sheet._bvClosing=true;
+  sheet.getAnimations().forEach(x=>x.cancel());
+  const a=sheet.animate([{transform:'translateY(0)'},{transform:'translateY(100%)'}],{duration:T.base-60,easing:'cubic-bezier(.4,0,.9,.6)',fill:'both'});
+  try{sheet.animate([{opacity:1},{opacity:0}],{duration:T.base-60,easing:'ease',fill:'both',pseudoElement:'::backdrop'});}catch(e){}
+  const end=()=>{sheet._bvClosing=false;close(v);sheet.getAnimations({subtree:true}).forEach(x=>x.cancel());};
+  a.finished.then(end,end);
  };
  sheet.addEventListener('cancel',e=>{e.preventDefault();sheet.close();});
 }
@@ -110,11 +127,10 @@ function openSheet(sheet){
  hookSheet(sheet);
  sheet.classList.add('bv-glass');addLight(sheet);
  if(calm()){fade(sheet,0,1);return;}
- const more=doc.querySelector('.tabs .nav-more');
- const from=more&&mobile.matches?morphFrom(more,sheet):null;
- if(!from)return;
- sheet.animate([{transform:from,borderRadius:'999px',opacity:.4},{transform:'none',borderRadius:'32px 32px 0 0',opacity:1}],{duration:T.slow,easing:E.fjaer});
- sheet.querySelectorAll(':scope>*:not(.bv-light)').forEach(k=>k.animate([{opacity:0},{opacity:1}],{duration:T.fast,easing:E.myk,delay:150,fill:'backwards'}));
+ if(!mobile.matches)return;
+ /* 9.9.65: glir opp nedenfra med iOS-kurven. Bare transform, så alt går på skjermkortet. */
+ sheet.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],{duration:T.slow,easing:E.ark});
+ sheet.querySelectorAll(':scope>*:not(.bv-light)').forEach((k,i)=>{if(i<6)k.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:T.base,easing:E.myk,delay:90+i*30,fill:'backwards'});});
 }
 new MutationObserver(muts=>{
  for(const m of muts){
@@ -191,10 +207,12 @@ function openWrite(){
  try{ta.setSelectionRange(ta.value.length,ta.value.length);}catch(e){}
 
  if(calm()){fade(el,0,1);return;}
- const from=morphFrom(field,el);
- if(from)el.animate([{transform:from,borderRadius:'14px'},{transform:'none',borderRadius:'0px'}],{duration:T.slow,easing:E.fjaer});
- [head,ta].forEach(k=>k.animate([{opacity:0},{opacity:1}],{duration:T.fast,easing:E.myk,delay:120,fill:'backwards'}));
- tools.animate([{opacity:0,transform:'translateY(20px) scale(.8)'},{opacity:1,transform:'none'}],{duration:T.base,easing:E.fjaer,delay:220,fill:'backwards'});
+ /* 9.9.65: flaten vokser ut fra tekstfeltet som et utsnitt (clip-path) – teksten strekkes ikke */
+ const from=CLIP_SUPPORTED?clipFrom(field,el,14):null;
+ if(from)el.animate([{clipPath:from},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],{duration:T.slow,easing:E.ark});
+ else el.animate([{opacity:0},{opacity:1}],{duration:T.base,easing:E.myk});
+ [head,ta].forEach(k=>k.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:T.base,easing:E.myk,delay:100,fill:'backwards'}));
+ tools.animate([{opacity:0,transform:'translateY(16px) scale(.96)'},{opacity:1,transform:'none'}],{duration:T.slow,easing:E.fjaer,delay:180,fill:'backwards'});
 }
 function isListening(){const b=realMic();return !!(b&&(b.classList.contains('on')||b.dataset.note==='dictate-stop'));}
 function syncMic(){
@@ -213,10 +231,10 @@ function closeWrite(){
  w.ta.blur();
  if(calm()){fade(w.el,1,0).finished.then(done);return;}
  const field=r&&(r.closest('.field')||r);
- const to=field&&field.isConnected?morphFrom(field,w.el):null;
+ const to=CLIP_SUPPORTED&&field&&field.isConnected?clipFrom(field,w.el,14):null;
  if(!to){w.el.animate([{opacity:1},{opacity:0}],{duration:T.fast,easing:E.ut,fill:'both'}).finished.then(done);return;}
- w.el.querySelectorAll('.bv-write-tools,.bv-write-head').forEach(k=>k.animate([{opacity:1},{opacity:0}],{duration:T.fast,easing:E.ut,fill:'both'}));
- w.el.animate([{transform:'none',borderRadius:'0px',opacity:1},{transform:to,borderRadius:'14px',opacity:.6}],{duration:T.base,easing:E.myk,fill:'both'}).finished.then(done);
+ w.el.querySelectorAll('.bv-write-tools,.bv-write-head').forEach(k=>k.animate([{opacity:1},{opacity:0}],{duration:T.fast-60,easing:E.ut,fill:'both'}));
+ w.el.animate([{clipPath:'inset(0px 0px 0px 0px round 0px)',opacity:1},{clipPath:to,opacity:.85}],{duration:T.base,easing:E.myk,fill:'both'}).finished.then(done);
 }
 addEventListener('hashchange',()=>{if(W){const w=W;W=null;clearInterval(w.sync);w.el.remove();html.classList.remove('bv-writing');}});
 

@@ -10,8 +10,18 @@
 (function(){
 'use strict';
 const doc=document,html=doc.documentElement,root=window;
-const T={press:90,fast:180,base:320,slow:450};
-const E={myk:'cubic-bezier(.22,1,.36,1)',fjaer:'cubic-bezier(.34,1.56,.64,1)',ut:'cubic-bezier(.5,0,.75,0)'};
+/* 9.9.65: samme rolige tider og kurver som bevegelse.js */
+const F=root.RorkassaFart||{};
+const T=F.T||{press:90,fast:200,base:340,slow:480};
+const E=F.E||{myk:'cubic-bezier(.25,1,.5,1)',fjaer:'cubic-bezier(.3,1.18,.55,1)',ut:'cubic-bezier(.4,0,.8,.2)',ark:'cubic-bezier(.32,.72,0,1)'};
+const CLIP_OK=!!(root.CSS&&CSS.supports&&CSS.supports('clip-path','inset(1px round 2px)'));
+function clipFrom(src,dst,rad){
+ if(!CLIP_OK||!src)return null;
+ const a=src.getBoundingClientRect(),b=dst.getBoundingClientRect();
+ if(!a.width||!a.height||!b.width||!b.height)return null;
+ return `inset(${Math.max(0,a.top-b.top)}px ${Math.max(0,b.right-a.right)}px ${Math.max(0,b.bottom-a.bottom)}px ${Math.max(0,a.left-b.left)}px round ${rad}px)`;
+}
+const CLIP_FULL='inset(0px 0px 0px 0px round 0px)';
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const A=()=>root.RorkassaOrder||null;
@@ -65,8 +75,8 @@ function refresh(){
   badge.textContent=String(n);badge.hidden=n===0;
   fab.setAttribute('aria-label',`Bestilling: ${n} ${n===1?'vare':'varer'}${j?' i '+(j.title||'jobben'):''}`);
   if(lastN>=0&&n>lastN&&!calm()){
-   badge.animate([{transform:'scale(1)'},{transform:'scale(1.45)'},{transform:'scale(1)'}],{duration:T.slow,easing:E.fjaer});
-   fab.animate([{transform:'none'},{transform:'scale(1.12)'},{transform:'none'}],{duration:T.slow,easing:E.fjaer});
+   badge.animate([{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:T.slow,easing:E.fjaer});
+   fab.animate([{transform:'scale(1.06)'},{transform:'none'}],{duration:T.slow,easing:E.fjaer});
   }
   lastN=n;
  }
@@ -227,11 +237,13 @@ function openPage(){
  bindSwipe(el);
  const first=el.querySelector('.bv-ol-done');if(first)first.focus({preventScroll:true});
  if(calm()){el.animate([{opacity:0},{opacity:1}],{duration:150,easing:'linear'});return;}
- const from=morph(fab,el);
- if(from)el.animate([{transform:from,borderRadius:'28px'},{transform:'none',borderRadius:'0px'}],{duration:T.slow,easing:E.fjaer});
- el.querySelectorAll('.bv-ol-head,.bv-tabs,.bv-ol-empty').forEach(k=>k.animate([{opacity:0},{opacity:1}],{duration:T.fast,easing:E.myk,delay:120,fill:'backwards'}));
+ /* 9.9.65: siden vokser ut fra knappen som et utsnitt – innholdet strekkes ikke */
+ const from=clipFrom(fab,el,28);
+ if(from)el.animate([{clipPath:from},{clipPath:CLIP_FULL}],{duration:T.slow,easing:E.ark});
+ else el.animate([{opacity:0},{opacity:1}],{duration:T.base,easing:E.myk});
+ el.querySelectorAll('.bv-ol-head,.bv-tabs,.bv-ol-empty').forEach(k=>k.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:T.base,easing:E.myk,delay:100,fill:'backwards'}));
  const tools=el.querySelector('.bv-ol-tools');
- if(tools)tools.animate([{opacity:0,transform:'translateY(20px) scale(.8)'},{opacity:1,transform:'none'}],{duration:T.base,easing:E.fjaer,delay:220,fill:'backwards'});
+ if(tools)tools.animate([{opacity:0,transform:'translateY(16px) scale(.96)'},{opacity:1,transform:'none'}],{duration:T.slow,easing:E.fjaer,delay:180,fill:'backwards'});
 }
 function closePage(after){
  if(!P)return;const p=P;P=null;
@@ -239,12 +251,12 @@ function closePage(after){
   if(ok()&&st().view==='jobber')try{A().render();}catch(e){}
   if(after)after();};
  if(calm()){p.el.animate([{opacity:1},{opacity:0}],{duration:150,easing:'linear',fill:'both'}).finished.then(done);return;}
- const to=morph(fab,p.el);
+ const to=fab&&!fab.hidden?clipFrom(fab,p.el,28):null;
  if(!to||after){p.el.animate([{opacity:1},{opacity:0}],{duration:T.fast,easing:E.ut,fill:'both'}).finished.then(done);return;}
- p.el.querySelectorAll('.bv-ol-head,.bv-tabs,.bv-ol-body,.bv-ol-tools').forEach(k=>k.animate([{opacity:1},{opacity:0}],{duration:T.fast,easing:E.ut,fill:'both'}));
- p.el.animate([{transform:'none',borderRadius:'0px'},{transform:to,borderRadius:'28px'}],{duration:T.base,easing:E.myk,fill:'both'}).finished.then(done);
+ p.el.querySelectorAll('.bv-ol-head,.bv-tabs,.bv-ol-body,.bv-ol-tools').forEach(k=>k.animate([{opacity:1},{opacity:0}],{duration:T.fast-60,easing:E.ut,fill:'both'}));
+ p.el.animate([{clipPath:CLIP_FULL},{clipPath:to}],{duration:T.base,easing:E.myk,fill:'both'}).finished.then(done);
 }
-function bump(out){if(!calm())out.animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:T.base,easing:E.fjaer});}
+function bump(out){if(!calm())out.animate([{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:T.base,easing:E.fjaer});}
 /* Summene oppdateres uten å tegne siden på nytt, så du ikke mister feltet du skriver i */
 function updateSums(j){
  if(!P)return;

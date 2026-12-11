@@ -1,4 +1,4 @@
-/* Rørkassa 9.9.36 – bevegelse og flytende glass (bevegelse.js).
+/* Rørkassa 9.9.65 – bevegelse og flytende glass (bevegelse.js).
    Én bevegelse for hele appen: to kurver (myk og fjær), en for det som forsvinner (ut),
    og fire tider. Alt som beveger seg i appen bruker disse. Lastes etter alle andre stilark,
    så de samme animasjonene som før får nye, felles tider.
@@ -8,12 +8,15 @@
 :root,
 html:root[data-glass][data-tema]{
  --m-press:90ms;   /* trykk ned */
- --m-fast:180ms;   /* forsvinne */
- --m-base:320ms;   /* det meste */
- --m-slow:450ms;   /* ark, glass som formes om, skrivemodus */
- --m-myk:cubic-bezier(.22,1,.36,1);
- --m-fjaer:cubic-bezier(.34,1.56,.64,1);
- --m-ut:cubic-bezier(.5,0,.75,0);
+ --m-fast:200ms;   /* forsvinne */
+ --m-base:340ms;   /* det meste */
+ --m-slow:480ms;   /* ark, glass som formes om, skrivemodus */
+ /* 9.9.65: rolige kurver. Den gamle fjæra skjøt 56 % over målet og ristet; nå er det
+    en ekte fjær som bare så vidt går forbi (ca. 4 %) og legger seg mykt. */
+ --m-myk:cubic-bezier(.25,1,.5,1);
+ --m-fjaer:cubic-bezier(.3,1.18,.55,1);
+ --m-ut:cubic-bezier(.4,0,.8,.2);
+ --m-ark:cubic-bezier(.32,.72,0,1); /* ark og helskjerm, som i iOS */
  /* de gamle navnene peker på de nye kurvene */
  --ease-out:var(--m-myk);
  --spring:var(--m-fjaer);
@@ -22,6 +25,10 @@ html:root[data-glass][data-tema]{
  --bv-glass-blur:blur(18px) saturate(1.8);
  --bv-glass-spec:inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.16);
  --bv-glass-drop:0 10px 30px rgba(10,20,16,.18),0 1px 3px rgba(10,20,16,.08);
+}
+
+@supports (transition-timing-function:linear(0,1)){
+ :root,html:root[data-glass][data-tema]{--m-fjaer:linear(0,.044,.149,.284,.428,.565,.687,.789,.871,.933,.977,1.007,1.026,1.035,1.038,1.037,1.034,1.028,1.023,1.018,1.013,1.009,1.006,1.003,1.001,1,.999,.999,.999,.999,.999,.999,.999,.999,1,1,1)}
 }
 
 /* ---------- Bevegelse (bare når redusert bevegelse er av) ---------- */
@@ -33,35 +40,35 @@ html:root[data-glass][data-tema]{
  html:root[data-glass][data-tema] :is(.btn,.src-chip,.example-chip,.mm-tile,.tabs a.nav-item):active{transform:none}
  html:root[data-glass][data-tema] :is(.btn,.src-chip,.example-chip,.mm-tile,.tabs a.nav-item,.idag-row){transition:transform var(--m-base) var(--m-fjaer),scale var(--m-base) var(--m-fjaer),background var(--m-fast),box-shadow var(--m-fast),color var(--m-fast)}
  /* Glasset strekker seg litt når du slipper (bevegelse.js legger på klassen) */
- html .bv-release{animation:bv-release var(--m-base) var(--m-myk)}
- @keyframes bv-release{0%{scale:.96}45%{scale:1.04 1}100%{scale:1}}
+ /* 9.9.65: ingen strekk når du slipper – teksten ble skjev og hakket. Fjæra i tap-down holder. */
+ html .bv-release{animation:none}
 
  /* Bytte side: ny side glir 24 px inn fra den siden du går mot */
  html #view.view-in{animation:bv-view var(--m-base) var(--m-myk) backwards}
  html #view.view-in[data-dir="back"]{animation-name:bv-view-back}
- @keyframes bv-view{from{opacity:0;translate:24px 0}}
- @keyframes bv-view-back{from{opacity:0;translate:-24px 0}}
+ @keyframes bv-view{from{opacity:0;translate:14px 0}}
+ @keyframes bv-view-back{from{opacity:0;translate:-14px 0}}
 
  /* Nye rader glir opp og fjærer på plass, 40 ms mellom hver (app.js) */
- html .row-in{animation:bv-row var(--m-base) var(--m-fjaer) backwards}
- @keyframes bv-row{from{opacity:0;translate:0 14px}}
+ html .row-in{animation:bv-row var(--m-slow) var(--m-myk) backwards}
+ @keyframes bv-row{from{opacity:0;translate:0 10px}}
  html li.row-new{animation-duration:calc(var(--m-slow) * 2)}
 
  /* Meldingen: en glassdråpe som fjærer fram, og glir stille bort */
- html #toast:not([hidden]){animation:bv-drop var(--m-base) var(--m-fjaer) both}
+ html #toast:not([hidden]){animation:bv-drop var(--m-slow) var(--m-fjaer) both}
  html #toast.t-again{animation:toast-again var(--m-base) var(--m-fjaer)}
  html #toast.t-out{animation:bv-out var(--m-fast) var(--m-ut) both}
- @keyframes bv-drop{from{opacity:0;translate:0 18px;scale:.6 .8}}
+ @keyframes bv-drop{from{opacity:0;translate:0 14px;scale:.94}}
  @keyframes bv-out{to{opacity:0;translate:0 8px;scale:.96}}
 
  /* Vinduer og ark */
  html :is(.copy-dialog,.assortment-menu,.product-image-dialog,.nj-dialog,.cal-dialog,.pk-dialog)[open]{animation:dlg-in var(--m-slow) var(--m-myk) backwards}
  html :is(.copy-dialog,.assortment-menu,.product-image-dialog,.nj-dialog,.cal-dialog,.pk-dialog)[open]::backdrop{animation:fade-in var(--m-base) var(--m-myk) backwards}
  @media(max-width:650px){
-  html .nj-dialog[open],html :is(.pk-dialog,.cal-dialog)[open]{animation:sheet-in var(--m-slow) var(--m-myk) backwards}
+  html .nj-dialog[open],html :is(.pk-dialog,.cal-dialog)[open]{animation:sheet-in var(--m-slow) var(--m-ark) backwards}
  }
- .mm-sheet[open]{animation:mm-up var(--m-slow) var(--m-myk)}
- /* «Mer»-knappen formes om til arket (bevegelse.js) – da tar JavaScript over */
+ .mm-sheet[open]{animation:mm-up var(--m-slow) var(--m-ark)}
+ /* «Mer»-arket glir opp nedenfra (bevegelse.js) – da tar JavaScript over */
  html.bv-morph .mm-sheet[open]{animation:none}
 
  /* Små ting */
@@ -71,9 +78,11 @@ html:root[data-glass][data-tema]{
  html details.det-in>:not(summary){animation:det-in var(--m-base) var(--m-myk)}
 
  /* Linsen i menylinjen glir med fjær */
+ /* 9.9.65: posisjon og bredde følger samme kurve, og «klemmen» er liten, så linsen glir i stedet for å riste */
  @media(max-width:800px){
-  html.lg-lens-on .tabs .lg-lens{transition:transform var(--m-slow) var(--m-fjaer)}
-  html.lg-lens-on .tabs .lg-lens.lg-move{animation-duration:var(--m-slow)}
+  html.lg-lens-on .tabs .lg-lens{transition:transform var(--m-slow) var(--m-fjaer),width var(--m-slow) var(--m-fjaer),opacity var(--m-fast) ease}
+  html.lg-lens-on .tabs .lg-lens.lg-move{animation:bv-lens var(--m-slow) var(--m-myk)}
+  @keyframes bv-lens{0%{scale:1}40%{scale:1.06 .96}100%{scale:1}}
  }
 
  /* Dråpen fra røret på forsiden drypper to ganger, ikke i det uendelige */
@@ -232,12 +241,9 @@ html .note-item.bv-arm[data-swipe]::before{color:#fff}
 
 /* ---------- Kort glir mykt opp når de kommer inn på skjermen ---------- */
 @media (prefers-reduced-motion:no-preference){
- @supports (animation-timeline:view()){
-  /* Kort, jobber og leverandørfliser glir opp de første 120 px de er synlige. Hele flisen
-     (med stjernen) beveger seg samlet, og store kort blir fullt synlige med en gang. */
-  html #view :is(.card,.jobcard,.wall-tile,.fag-btn):not(.row-in){animation:bv-reveal linear both;animation-timeline:view();animation-range:entry 0px entry 120px}
-  @keyframes bv-reveal{from{opacity:.5;translate:0 24px}}
- }
+ /* 9.9.65: kortene beveget seg ikke lenger med fingeren mens du blar (scroll-koblet animasjon).
+    Det fikk innholdet til å henge etter og se hakkete ut. Nå ligger innholdet stille når du blar;
+    nye treff toner fortsatt mykt inn (row-in). */
 }
 @media (prefers-reduced-transparency:reduce){
  .bv-ol-tools{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--surface,var(--bg))}

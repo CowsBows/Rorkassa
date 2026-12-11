@@ -1835,3 +1835,14 @@ Katalogene er offentlige nettsideoppslag og kan endres av grossistene.
 - Ahlsell: viser lager bare til innloggede kunder, derfor står det ingenting på kortet. Produktsiden sier fra om dette.
 - Grønn prikk = på lager. Gul = hos leverandør. Grå = ikke på lager.
 - Ny mellomvei i _redirects: /_catalog/dahl-stock (henter lagertall fra Dahl).
+
+9.9.65 – Mykere animasjoner
+- Ny, rolig fjærkurve overalt. Den gamle skjøt over målet og ristet; den nye går bare så vidt forbi og legger seg mykt.
+- Kortene beveger seg ikke lenger mens du blar. Innholdet henger ikke etter fingeren, og blaingen føles jevn.
+- Knappene inne på sidene fjærer mykt når du trykker (før smalt de ned og opp uten overgang).
+- «Mer»-arket glir opp nedenfra og ned igjen i ett stykke, og bakgrunnen toner inn og ut.
+- Skrivemodus og Bestilling vokser ut fra knappen uten at teksten strekkes.
+- Linsen i menylinjen glir mellom fanene i stedet for å klemmes. Ikonet spretter én gang, ikke to.
+- Meldingen nederst toner fram uten å bli skjev. Sideskifte glir kortere og roligere.
+- Ingen ekstra omregning av siden når du slipper en knapp, og lyset i glasset tegnes høyst én gang per bilde.
+- Ny fil: flyt.css (lastes sist).

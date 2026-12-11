@@ -1,0 +1,44 @@
+/* =========================================================
+   Rørkassa 9.9.65 – «Flyt»: mykere og jevnere bevegelse
+   Lastes sist. Retter det som fikk animasjonene til å hakke:
+   - Knappene inne på sidene mistet overgangen på trykk (proff.css tok bort scale),
+     så de smalt ned og opp. Nå fjærer de mykt igjen.
+   - Ikonet i menylinjen spratt til 116 % med en kurve som også skjøt over – dobbelt hopp.
+   - Bakgrunnen bak «Mer»-arket toner inn i stedet for å smelle på.
+   Tider og kurver kommer fra bevegelse.css (--m-*).
+   ========================================================= */
+@media (prefers-reduced-motion:no-preference){
+ /* Trykk inne på sidene: ned på 90 ms, fjærer tilbake */
+ html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) #view :is(.btn,.kk-kind,.src-chip,.nrf-tag){
+  transition:background-color .15s ease,color .15s ease,border-color .15s ease,scale var(--m-base) var(--m-fjaer),translate var(--m-base) var(--m-myk)!important}
+ html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) #view :is(.btn,.kk-kind,.src-chip,.nrf-tag).tap-down{
+  transition:scale var(--m-press) var(--m-myk),background-color var(--m-press) ease!important}
+
+ /* Menylinjen: ikonet vokser rolig fram, streken glir ut */
+ html .tabs a.nav-item[aria-current="page"] svg{animation:fl-nav-pop var(--m-slow) var(--m-fjaer)}
+ html .tabs a.nav-item[aria-current="page"]::before{animation:fl-nav-mark var(--m-base) var(--m-myk)}
+ @keyframes fl-nav-pop{from{scale:.86}}
+ @keyframes fl-nav-mark{from{scale:.5;opacity:0}}
+ html .tabs a.nav-catch svg{animation:fl-nav-catch var(--m-slow) var(--m-fjaer)!important}
+ @keyframes fl-nav-catch{from{scale:1.18}}
+ html .tabs .nav-item svg,html .tabs .nav-item .ico{transition:scale var(--m-base) var(--m-fjaer),translate var(--m-base) var(--m-myk)}
+
+ /* Tall som endrer seg: ett mykt sprett, ikke to */
+ html .num-pop{animation:fl-num var(--m-slow) var(--m-fjaer)}
+ @keyframes fl-num{from{scale:1.12}}
+
+ /* «Mer»-arket: bakgrunnen toner inn */
+ html .mm-sheet[open]::backdrop{animation:fade-in var(--m-base) ease backwards}
+ @keyframes fade-in{from{opacity:0}}
+
+ /* Vinduer: litt kortere vei, samme rolige kurve */
+ html :is(.copy-dialog,.assortment-menu,.product-image-dialog,.nj-dialog,.cal-dialog,.pk-dialog)[open]{animation:fl-dlg var(--m-base) var(--m-myk) backwards}
+ @keyframes fl-dlg{from{opacity:0;scale:.97;translate:0 8px}}
+ @media(max-width:650px){
+  html .nj-dialog[open],html :is(.pk-dialog,.cal-dialog)[open]{animation:sheet-in var(--m-slow) var(--m-ark) backwards}
+ }
+
+ /* Produktarket (produkt.css) bruker samme ark-kurve som resten */
+ .pd-sheet{animation-timing-function:var(--m-ark)!important;animation-duration:var(--m-slow)!important}
+ .pd-sheet.pd-out{animation-timing-function:var(--m-ut)!important;animation-duration:180ms!important}
+}
