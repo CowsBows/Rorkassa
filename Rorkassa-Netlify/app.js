@@ -2465,7 +2465,7 @@ if(globalThis.RorkassaNews){
   return `<li class="line rl${open?' rl-open':''}" data-line="${esc(l.id)}">
    <div class="rl-row">${pic}
     <div class="rl-main">
-     <input class="rl-name" id="${p}-navn" data-l="navn" value="${esc(l.navn)}" placeholder="Hva trenger du?" aria-label="Beskrivelse" autocomplete="off">
+     <textarea class="rl-name" id="${p}-navn" data-l="navn" rows="1" placeholder="Hva trenger du?" aria-label="Beskrivelse" autocomplete="off" enterkeyhint="done">${esc(l.navn)}</textarea>
      <p class="rl-meta-row"><span class="rl-meta" data-rl-meta>${esc(metaText(l))}</span><span class="line-sum">${lineSum(l)}</span></p>
      <div class="rl-ctl">
       <div class="step rl-step"><button type="button" data-act="qty-dec" aria-label="Færre">−</button><input id="${p}-ant" data-l="ant" inputmode="decimal" autocomplete="off" value="${esc(l.ant)}" aria-label="Antall"><button type="button" data-act="qty-inc" aria-label="Flere">+</button></div>
@@ -5322,4 +5322,15 @@ fromHash();
 applyTheme(S.theme,false);
 const initialQuery=new URL(location.href).searchParams.get('q');
 if(initialQuery){S.view='sok';S.q=initialQuery.slice(0,100);render();queryChanged(S.q,true);}
+})();
+
+/* ---------- Hele delenavnet i materiallisten: brytes over flere linjer i stedet for «…» ---------- */
+(function(){
+ const fit=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px';};
+ const fitAll=()=>document.querySelectorAll('textarea.rl-name').forEach(fit);
+ document.addEventListener('input',e=>{const t=e.target;if(t&&t.matches&&t.matches('textarea.rl-name')){if(/\n/.test(t.value)){const c=t.selectionStart;t.value=t.value.replace(/\s*\n\s*/g,' ');t.setSelectionRange(c,c);}fit(t);}});
+ document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t&&t.matches&&t.matches('textarea.rl-name')){e.preventDefault();t.blur();}});
+ new MutationObserver(()=>requestAnimationFrame(fitAll)).observe(document.documentElement,{childList:true,subtree:true});
+ addEventListener('resize',()=>requestAnimationFrame(fitAll));
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
 })();

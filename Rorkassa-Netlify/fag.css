@@ -544,3 +544,10 @@ html body:not(#_a):not(#_b) .side-brand .brand-name { letter-spacing: -.01em; }
 html body:not(#_a):not(#_b) .rk-auth-brand .rk-logo-img { border-radius: 23% !important; box-shadow: 0 4px 14px rgba(0,0,0,.3) !important; }
 /* Sidemenyen sammenfoldet (iPad): bare merket, midtstilt */
 html body:not(#_a):not(#_b) .side-brand img.rk-merke + .brand-name:empty { display: none; }
+
+/* Hele delenavnet i materiallisten: brytes over flere linjer, ingen boks før du trykker */
+html:root #view .rl textarea.rl-name:not(#x):not(#y){display:block;width:calc(100% + 12px)!important;min-height:0!important;height:auto;max-height:none;resize:none!important;overflow:hidden!important;white-space:pre-wrap;overflow-wrap:anywhere;text-overflow:clip;margin:-3px -6px!important;padding:3px 6px!important;font:600 16px/1.35 var(--f-body)!important;color:var(--ink)!important;background:transparent!important;border:1px solid transparent!important;border-radius:8px!important;box-shadow:none!important;-webkit-appearance:none;appearance:none}
+html:root #view .rl textarea.rl-name:not(#x):not(#y):focus{background:var(--surface)!important;border-color:var(--accent)!important}
+html:root[data-glass="dypt"][data-tema="dypt"] #view .rl textarea.rl-name:not(#x):not(#y){color:#fff!important}
+html:root[data-glass="dypt"][data-tema="dypt"] #view .rl textarea.rl-name:not(#x):not(#y):focus{background:rgba(255,255,255,.08)!important}
+html:root #view .rl-zero textarea.rl-name:not(#x):not(#y){color:var(--muted)!important}
